@@ -1,11 +1,10 @@
 # Preventing Duplicate Payments
 
-## Scenario
+## The Problem
 
-You are in a staff engineer interview at a company like Stripe or PayPal. The
-interviewer draws two boxes on the whiteboard — a mobile app and an API — and
-asks a question that sounds simple until you realise how many ways there are to
-get it wrong.
+Start with the simplest possible setup: a mobile app on one side, an API on the
+other. It sounds easy right up until you realise how many ways there are to get
+it wrong.
 
 A user opens the app and taps **Pay $50**.
 
@@ -56,12 +55,10 @@ sequenceDiagram
     Note over User,PSP: Customer charged $100 instead of $50
 ```
 
-## The Question
+## What to Solve For
 
-**How would you design the system to ensure the customer is charged only once,
-even when the user retries the request or multiple requests arrive at the same
-time?**
+**How do you design the system so the customer is charged only once, even when
+the user retries the request or multiple requests arrive at the same time?**
 
-> Before reading on, pause and sketch your own answer using what you already
-> know — HTTP, databases, Redis, whatever you have worked with. Thirty seconds
-> is enough.
+> Before reading on, sketch your own answer using what you already know — HTTP,
+> databases, Redis, whatever you have worked with. Thirty seconds is enough.

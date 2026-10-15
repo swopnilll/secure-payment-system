@@ -1,13 +1,13 @@
 # Solution 1: Check Recent Payments
 
-This is the answer most candidates give — including experienced ones. It is not
-a *bad* answer. It is a smart answer. It is just not a **complete** answer.
+This is the first solution most engineers reach for, experienced ones included.
+It is not a *bad* idea. It is a smart idea. It is just not a **complete** one.
 
 ## Proposed Solution
 
-> "Before processing the payment, I will check whether this user has already
-> made a payment recently. If they have, I reject the second request.
-> Otherwise, I continue."
+> Before processing the payment, check whether this user has already made a
+> payment recently. If they have, reject the second request. Otherwise,
+> continue.
 
 - If a recent payment exists → reject the new request.
 - If no recent payment exists → proceed with the charge.

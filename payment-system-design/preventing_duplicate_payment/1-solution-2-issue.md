@@ -75,8 +75,8 @@ Imagine a user genuinely wants to make two separate $50 payments:
 The "no payments in the last 60 seconds" rule blocks the second payment even
 though it is completely valid.
 
-You have solved one problem by creating another — which is why this is not a
-staff-level answer.
+You have solved one problem by creating another — which is why this design is
+not production-ready.
 
 ## Key Takeaways
 

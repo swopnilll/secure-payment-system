@@ -13,12 +13,12 @@ Personal notes on how agentic coding tools work, from the fundamentals up. Each 
 
 ### [Payment system design](payment-system-design/readme.md)
 
-Staff-engineer interview simulations on money-handling systems.
+A practical guide to designing money-handling systems.
 
 | # | Note | Topics |
 |---|------|--------|
-| 1 | [Interview question: duplicate payments](payment-system-design/preventing_duplicate_payment/question.md) | Flaky network, lost response, the retry that charges twice |
-| 2 | [Solution 1: check recent payments](payment-system-design/preventing_duplicate_payment/1-solution-1.md) | The common answer, time-window query, check-then-act |
+| 1 | [The duplicate payment problem](payment-system-design/preventing_duplicate_payment/question.md) | Flaky network, lost response, the retry that charges twice |
+| 2 | [Solution 1: check recent payments](payment-system-design/preventing_duplicate_payment/1-solution-1.md) | First approach, time-window query, check-then-act |
 | 3 | [Issues with solution 1](payment-system-design/preventing_duplicate_payment/1-solution-2-issue.md) | Race conditions, the race window, false positives |
 
 ## How to read these notes
