@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 450" role="img" aria-label="Three layers of protection: the age check frees a stuck key in about a minute, the gateway key stops a second charge, and the TTL removes every key in the end">
+  <style>
+    text { font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", sans-serif; fill: #231c16; }
+    .m { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; }
+    .t { font-size: 18px; font-weight: 700; }
+    .k { font-size: 11.5px; font-weight: 700; letter-spacing: .07em; fill: #6d635a; }
+    .c { font-size: 13.5px; fill: #4a4239; }
+    .big { font-size: 26px; font-weight: 700; }
+    .b { font-size: 15px; font-weight: 700; text-anchor: middle; fill: #ffffff; }
+  </style>
+  <rect width="1200" height="450" fill="#ffffff"/>
+  <text x="50" y="50" font-size="23" font-weight="700">Recap: three layers, each one catches what the last one missed</text>
+
+  <rect x="50" y="84" width="350" height="280" rx="16" fill="#ffffff" stroke="#6d3fd1" stroke-width="2"/>
+  <circle cx="86" cy="122" r="16" fill="#6d3fd1"/><text x="86" y="127" class="b" style="fill:#ffffff">1</text>
+  <text x="112" y="128" class="t">The age check</text>
+  <text x="74" y="170" class="k">ACTS WITHIN</text>
+  <text x="74" y="204" class="big" style="fill:#4c2a9c">about 1 minute</text>
+  <text x="74" y="242" class="k">WHAT IT FIXES</text>
+  <text x="74" y="268" class="c">A key stuck in STARTED after a crash.</text>
+  <text x="74" y="289" class="c">A retry takes it over and finishes the</text>
+  <text x="74" y="310" class="c">payment.</text>
+
+  <rect x="425" y="84" width="350" height="280" rx="16" fill="#ffffff" stroke="#2b7a4b" stroke-width="2"/>
+  <circle cx="461" cy="122" r="16" fill="#2b7a4b"/><text x="461" y="127" class="b" style="fill:#ffffff">2</text>
+  <text x="487" y="128" class="t">The key at the gateway</text>
+  <text x="449" y="170" class="k">ACTS</text>
+  <text x="449" y="204" class="big" style="fill:#1f5c38">on every charge</text>
+  <text x="449" y="242" class="k">WHAT IT FIXES</text>
+  <text x="449" y="268" class="c">Our guess was wrong: the first server</text>
+  <text x="449" y="289" class="c">was alive, or it had already charged.</text>
+  <text x="449" y="310" class="c">The gateway refuses a second charge.</text>
+
+  <rect x="800" y="84" width="350" height="280" rx="16" fill="#ffffff" stroke="#b97500" stroke-width="2"/>
+  <circle cx="836" cy="122" r="16" fill="#b97500"/><text x="836" y="127" class="b" style="fill:#ffffff">3</text>
+  <text x="862" y="128" class="t">The TTL</text>
+  <text x="824" y="170" class="k">ACTS AFTER</text>
+  <text x="824" y="204" class="big" style="fill:#7a5000">24 hours</text>
+  <text x="824" y="242" class="k">WHAT IT FIXES</text>
+  <text x="824" y="268" class="c">Everything else, including a bug in our</text>
+  <text x="824" y="289" class="c">own recovery code. Redis deletes the</text>
+  <text x="824" y="310" class="c">key. Nothing stays stuck for ever.</text>
+
+  <rect x="50" y="384" width="1100" height="46" rx="12" fill="#231c16"/>
+  <text x="600" y="413" font-size="15.5" font-weight="700" text-anchor="middle" style="fill:#ffffff">Recovery fixes the problem quickly. The TTL guarantees that the system heals in the end.</text>
+</svg>

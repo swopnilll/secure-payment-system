@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 640" role="img" aria-label="The age of a STARTED key decides the answer: under 10 seconds 409, 10 to 60 seconds 409 and keep polling, over 60 seconds the retry takes over">
+  <style>
+    text { font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", sans-serif; fill: #231c16; }
+    .m { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; }
+    .z { font-size: 15px; font-weight: 700; text-anchor: middle; }
+    .tk { font-size: 14px; font-weight: 700; text-anchor: middle; }
+    .h { font-size: 19px; font-weight: 700; }
+    .s { font-size: 14px; }
+    .k { font-size: 11.5px; font-weight: 700; letter-spacing: .07em; }
+    .c { font-size: 13.5px; fill: #4a4239; }
+    .code { font-size: 13.5px; font-weight: 700; }
+    .age { animation: age 9s linear infinite; }
+    @keyframes age { from { transform: translateX(0); } to { transform: translateX(1090px); } }
+    @media (prefers-reduced-motion: reduce) { .age { animation: none; } }
+  </style>
+  <rect width="1200" height="640" fill="#ffffff"/>
+  <text x="50" y="50" font-size="23" font-weight="700">A retry finds a STARTED key. How old is it?</text>
+
+  <!-- the age bar -->
+  <rect x="50" y="92" width="330" height="46" rx="10" fill="#e5f4ea" stroke="#2b7a4b" stroke-width="1.5"/>
+  <rect x="380" y="92" width="400" height="46" fill="#fff4d6" stroke="#b97500" stroke-width="1.5"/>
+  <rect x="780" y="92" width="370" height="46" rx="10" fill="#f0eaff" stroke="#6d3fd1" stroke-width="1.5"/>
+  <text x="215" y="121" class="z" style="fill:#1f5c38">normal</text>
+  <text x="580" y="121" class="z" style="fill:#7a5000">slow: we do not know yet</text>
+  <text x="965" y="121" class="z" style="fill:#4c2a9c">presumed dead</text>
+  <path d="M50 138V156M380 138V156M780 138V156" stroke="#231c16" stroke-width="2"/>
+  <text x="50" y="174" class="tk" text-anchor="start" style="text-anchor:start">0 s</text>
+  <text x="380" y="174" class="tk">10 s</text>
+  <text x="780" y="174" class="tk">60 s</text>
+  <text x="1150" y="174" font-size="13" text-anchor="end" style="fill:#6d635a">age of the key →</text>
+  <g class="age"><path d="M55 80l-8-12h16z" fill="#231c16"/><path d="M55 86V144" stroke="#231c16" stroke-width="2" stroke-dasharray="3 3"/></g>
+
+  <!-- column 1 -->
+  <rect x="50" y="200" width="350" height="410" rx="16" fill="#ffffff" stroke="#2b7a4b" stroke-width="2"/>
+  <text x="74" y="238" class="h" style="fill:#1f5c38">Under 10 seconds</text>
+  <text x="74" y="264" class="s">Probably a normal request that is</text>
+  <text x="74" y="284" class="s">still running.</text>
+  <rect x="74" y="306" width="302" height="128" rx="12" fill="#e5f4ea"/>
+  <text x="92" y="332" class="k" style="fill:#1f5c38">THE SERVER ANSWERS</text>
+  <text x="92" y="360" class="m code" style="fill:#1f5c38">409 Conflict</text>
+  <text x="92" y="382" class="m code" style="fill:#1f5c38">Retry-After: 1</text>
+  <text x="92" y="412" class="c">"Still processing. Ask again soon."</text>
+  <rect x="74" y="446" width="302" height="142" rx="12" fill="#faf7f2"/>
+  <text x="92" y="472" class="k" style="fill:#6d635a">THE APP</text>
+  <text x="92" y="498" class="c">Shows "Processing payment".</text>
+  <text x="92" y="520" class="c">Asks again with the same key after</text>
+  <text x="92" y="542" class="c">1 s, then 2 s, then 4 s.</text>
+
+  <!-- column 2 -->
+  <rect x="425" y="200" width="350" height="410" rx="16" fill="#ffffff" stroke="#b97500" stroke-width="2"/>
+  <text x="449" y="238" class="h" style="fill:#7a5000">10 to 60 seconds</text>
+  <text x="449" y="264" class="s">Maybe the processor is slow. Maybe</text>
+  <text x="449" y="284" class="s">the network is. Too early to act.</text>
+  <rect x="449" y="306" width="302" height="128" rx="12" fill="#fff4d6"/>
+  <text x="467" y="332" class="k" style="fill:#7a5000">THE SERVER ANSWERS</text>
+  <text x="467" y="360" class="m code" style="fill:#7a5000">409 Conflict</text>
+  <text x="467" y="382" class="m code" style="fill:#7a5000">Retry-After: 5</text>
+  <text x="467" y="412" class="c">It does <tspan font-weight="700">not</tspan> take over yet.</text>
+  <rect x="449" y="446" width="302" height="142" rx="12" fill="#faf7f2"/>
+  <text x="467" y="472" class="k" style="fill:#6d635a">THE APP</text>
+  <text x="467" y="498" class="c">Shows "This is taking longer than</text>
+  <text x="467" y="520" class="c">usual". Keeps polling with the same</text>
+  <text x="467" y="542" class="c">key, now every 8 s (backoff).</text>
+  <text x="467" y="564" class="c">The user does nothing.</text>
+
+  <!-- column 3 -->
+  <rect x="800" y="200" width="350" height="410" rx="16" fill="#ffffff" stroke="#6d3fd1" stroke-width="2"/>
+  <text x="824" y="238" class="h" style="fill:#4c2a9c">Over 60 seconds</text>
+  <text x="824" y="264" class="s">No live request takes this long. The</text>
+  <text x="824" y="284" class="s">first server is presumed dead.</text>
+  <rect x="824" y="306" width="302" height="128" rx="12" fill="#f0eaff"/>
+  <text x="842" y="332" class="k" style="fill:#4c2a9c">THE SERVER</text>
+  <text x="842" y="360" class="code" style="fill:#4c2a9c">Lets this retry take over the key</text>
+  <text x="842" y="384" class="c">It runs the payment itself, then</text>
+  <text x="842" y="406" class="c">answers <tspan class="m" font-weight="700">200 OK</tspan> with the receipt.</text>
+  <rect x="824" y="446" width="302" height="142" rx="12" fill="#faf7f2"/>
+  <text x="842" y="472" class="k" style="fill:#6d635a">THE APP</text>
+  <text x="842" y="498" class="c">Its next poll is the one that takes</text>
+  <text x="842" y="520" class="c">over. It gets the receipt and shows</text>
+  <text x="842" y="542" class="c">"Payment successful".</text>
+</svg>

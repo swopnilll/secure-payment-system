@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600" role="img" aria-label="What the user sees: processing, taking longer than usual, payment successful, and the fallback screen when the app gives up">
+  <style>
+    text { font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", sans-serif; fill: #231c16; }
+    .m { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; }
+    .st { font-size: 16px; font-weight: 700; }
+    .sub { font-size: 12.5px; fill: #6d635a; }
+    .p1 { font-size: 15px; font-weight: 700; text-anchor: middle; }
+    .p2 { font-size: 12px; fill: #6d635a; text-anchor: middle; }
+    .cap { font-size: 13.5px; fill: #4a4239; text-anchor: middle; }
+    .spin { transform-box: fill-box; transform-origin: center; animation: spin 1.1s linear infinite; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    @media (prefers-reduced-motion: reduce) { .spin { animation: none; } }
+  </style>
+  <defs>
+    <marker id="ah" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#c9c1b4"/></marker>
+    <g id="phone">
+      <rect width="210" height="360" rx="30" fill="#ffffff" stroke="#231c16" stroke-width="3"/>
+      <rect x="10" y="10" width="190" height="340" rx="22" fill="#faf7f2"/>
+      <rect x="80" y="18" width="50" height="7" rx="3.5" fill="#231c16"/>
+    </g>
+  </defs>
+  <rect width="1200" height="600" fill="#ffffff"/>
+  <text x="50" y="50" font-size="23" font-weight="700">What the user sees while the app polls</text>
+
+  <!-- 1 -->
+  <rect x="60" y="76" width="118" height="26" rx="13" fill="#e5f4ea" stroke="#2b7a4b"/>
+  <text x="119" y="94" font-size="12.5" font-weight="700" text-anchor="middle" style="fill:#1f5c38">0 to 10 s</text>
+  <g transform="translate(60 116)">
+    <use href="#phone"/>
+    <circle cx="105" cy="140" r="26" fill="none" stroke="#e4dccf" stroke-width="6"/>
+    <path class="spin" d="M105 114a26 26 0 0 1 26 26" fill="none" stroke="#c2410c" stroke-width="6" stroke-linecap="round"/>
+    <text x="105" y="206" class="p1">Processing payment</text>
+    <text x="105" y="230" class="p2">Please keep the app open</text>
+  </g>
+  <text x="165" y="506" class="cap">Nothing unusual yet.</text>
+  <text x="165" y="526" class="cap">Polls after 1 s, 2 s, 4 s.</text>
+
+  <path d="M278 296H334" stroke="#c9c1b4" stroke-width="2.5" marker-end="url(#ah)"/>
+
+  <!-- 2 -->
+  <rect x="345" y="76" width="118" height="26" rx="13" fill="#fff4d6" stroke="#b97500"/>
+  <text x="404" y="94" font-size="12.5" font-weight="700" text-anchor="middle" style="fill:#7a5000">10 to 60 s</text>
+  <g transform="translate(345 116)">
+    <use href="#phone"/>
+    <circle cx="105" cy="130" r="26" fill="none" stroke="#e4dccf" stroke-width="6"/>
+    <path class="spin" d="M105 104a26 26 0 0 1 26 26" fill="none" stroke="#b97500" stroke-width="6" stroke-linecap="round"/>
+    <text x="105" y="194" class="p1">This is taking longer</text>
+    <text x="105" y="214" class="p1">than usual</text>
+    <text x="105" y="242" class="p2">We are still checking.</text>
+    <text x="105" y="260" class="p2">You will not be charged twice.</text>
+  </g>
+  <text x="450" y="506" class="cap">The message changes.</text>
+  <text x="450" y="526" class="cap">Polls every 8 s. No Pay button.</text>
+
+  <path d="M563 296H619" stroke="#c9c1b4" stroke-width="2.5" marker-end="url(#ah)"/>
+
+  <!-- 3 -->
+  <rect x="630" y="76" width="118" height="26" rx="13" fill="#f0eaff" stroke="#6d3fd1"/>
+  <text x="689" y="94" font-size="12.5" font-weight="700" text-anchor="middle" style="fill:#4c2a9c">after 60 s</text>
+  <g transform="translate(630 116)">
+    <use href="#phone"/>
+    <circle cx="105" cy="130" r="28" fill="#e5f4ea" stroke="#2b7a4b" stroke-width="3"/>
+    <path d="M93 130l8 9 16-18" fill="none" stroke="#2b7a4b" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="105" y="196" class="p1">Payment successful</text>
+    <text x="105" y="222" font-size="15" text-anchor="middle">$50.00</text>
+    <text x="105" y="254" font-size="12.5" text-anchor="middle" text-decoration="underline" style="fill:#1668b8">View receipt</text>
+  </g>
+  <text x="735" y="506" class="cap">The poll took over the key</text>
+  <text x="735" y="526" class="cap">and finished the payment.</text>
+
+  <!-- 4: fallback -->
+  <rect x="930" y="76" width="150" height="26" rx="13" fill="#f3eee6" stroke="#c9c1b4"/>
+  <text x="1005" y="94" font-size="12.5" font-weight="700" text-anchor="middle" style="fill:#4a4239">no answer by 2 min</text>
+  <g transform="translate(930 116)">
+    <use href="#phone"/>
+    <circle cx="105" cy="120" r="28" fill="#fff4d6" stroke="#b97500" stroke-width="3"/>
+    <path d="M105 106v18M105 134h.01" stroke="#b97500" stroke-width="4" stroke-linecap="round"/>
+    <text x="105" y="184" class="p1">We could not confirm</text>
+    <text x="105" y="204" class="p1">your payment</text>
+    <text x="105" y="232" class="p2">Check your orders before</text>
+    <text x="105" y="250" class="p2">you try again.</text>
+    <rect x="30" y="278" width="150" height="40" rx="10" fill="#231c16"/>
+    <text x="105" y="303" font-size="13.5" font-weight="700" text-anchor="middle" style="fill:#ffffff">Check again</text>
+  </g>
+  <text x="1035" y="506" class="cap">Rare: the whole API is down.</text>
+  <text x="1035" y="526" class="cap">"Check again" reuses the key.</text>
+  <path d="M885 100V540" stroke="#e4dccf" stroke-width="1.5" stroke-dasharray="5 5"/>
+
+  <rect x="50" y="548" width="1100" height="40" rx="12" fill="#e6f1fb"/>
+  <text x="600" y="573" font-size="14" text-anchor="middle" style="fill:#0f4c8a">The user never has to tap Pay a second time. The app keeps the same key and asks for them.</text>
+</svg>

@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 500" role="img" aria-label="The app polls with backoff: after 1, 3, 7, 15 seconds and then every 8 seconds. Every poll gets 409 until the key is 60 seconds old, when the poll takes over and gets 200.">
+  <style>
+    text { font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", sans-serif; fill: #231c16; }
+    .m { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; }
+    .r { font-size: 12px; font-weight: 700; text-anchor: middle; }
+    .tk { font-size: 12.5px; text-anchor: middle; fill: #6d635a; }
+    .g { font-size: 12px; text-anchor: middle; fill: #4a4239; }
+    .t { font-size: 15px; font-weight: 700; }
+    .c { font-size: 13.5px; fill: #4a4239; }
+    .ping { transform-box: fill-box; transform-origin: center; animation: ping 2s ease-out infinite; }
+    @keyframes ping { from { transform: scale(1); opacity: .7; } to { transform: scale(2.6); opacity: 0; } }
+    @media (prefers-reduced-motion: reduce) { .ping { animation: none; } }
+  </style>
+  <rect width="1200" height="500" fill="#ffffff"/>
+  <text x="50" y="50" font-size="23" font-weight="700">Polling with backoff: one crash, ten polls, one payment</text>
+
+  <rect x="90.0" y="96" width="155.0" height="150" fill="#e5f4ea"/>
+  <rect x="245.0" y="96" width="775.0" height="150" fill="#fff4d6"/>
+  <rect x="1020.0" y="96" width="124.0" height="150" fill="#f0eaff"/>
+  <text x="167.5" y="116" class="r" style="fill:#1f5c38">under 10 s</text>
+  <text x="632.5" y="116" class="r" style="fill:#7a5000">10 to 60 s: keep waiting</text>
+  <text x="1082.0" y="116" class="r" style="fill:#4c2a9c">take over</text>
+  <path d="M90.0 200H1144.0" stroke="#231c16" stroke-width="2"/>
+  <path d="M90.0 200V246" stroke="#231c16" stroke-width="1" opacity=".35"/><text x="90.0" y="266" class="tk">0 s</text>
+  <path d="M245.0 200V246" stroke="#231c16" stroke-width="1" opacity=".35"/><text x="245.0" y="266" class="tk">10 s</text>
+  <path d="M400.0 200V246" stroke="#231c16" stroke-width="1" opacity=".35"/><text x="400.0" y="266" class="tk">20 s</text>
+  <path d="M555.0 200V246" stroke="#231c16" stroke-width="1" opacity=".35"/><text x="555.0" y="266" class="tk">30 s</text>
+  <path d="M710.0 200V246" stroke="#231c16" stroke-width="1" opacity=".35"/><text x="710.0" y="266" class="tk">40 s</text>
+  <path d="M865.0 200V246" stroke="#231c16" stroke-width="1" opacity=".35"/><text x="865.0" y="266" class="tk">50 s</text>
+  <path d="M1020.0 200V246" stroke="#231c16" stroke-width="1" opacity=".35"/><text x="1020.0" y="266" class="tk">60 s</text>
+  <g><path d="M81.0 191l18 18M99.0 191l-18 18" stroke="#c0283a" stroke-width="4" stroke-linecap="round"/><text x="74" y="205" class="r" style="fill:#8f1c2a;text-anchor:end">crash</text></g>
+  <circle cx="105.5" cy="200" r="8" fill="#231c16"/>
+  <text x="105.5" y="176" class="r m" style="fill:#8f1c2a">409</text>
+  <circle cx="136.5" cy="200" r="8" fill="#231c16"/>
+  <text x="136.5" y="150" class="r m" style="fill:#8f1c2a">409</text>
+  <circle cx="198.5" cy="200" r="8" fill="#231c16"/>
+  <text x="198.5" y="176" class="r m" style="fill:#8f1c2a">409</text>
+  <circle cx="322.5" cy="200" r="8" fill="#231c16"/>
+  <text x="322.5" y="164" class="r m" style="fill:#8f1c2a">409</text>
+  <circle cx="446.5" cy="200" r="8" fill="#231c16"/>
+  <text x="446.5" y="164" class="r m" style="fill:#8f1c2a">409</text>
+  <circle cx="570.5" cy="200" r="8" fill="#231c16"/>
+  <text x="570.5" y="164" class="r m" style="fill:#8f1c2a">409</text>
+  <circle cx="694.5" cy="200" r="8" fill="#231c16"/>
+  <text x="694.5" y="164" class="r m" style="fill:#8f1c2a">409</text>
+  <circle cx="818.5" cy="200" r="8" fill="#231c16"/>
+  <text x="818.5" y="164" class="r m" style="fill:#8f1c2a">409</text>
+  <circle cx="942.5" cy="200" r="8" fill="#231c16"/>
+  <text x="942.5" y="164" class="r m" style="fill:#8f1c2a">409</text>
+  <circle class="ping" cx="1066.5" cy="200" r="8" fill="#2b7a4b"/>
+  <circle cx="1066.5" cy="200" r="8" fill="#2b7a4b"/>
+  <text x="1066.5" y="164" class="r m" style="fill:#1f5c38">200</text>
+  <path d="M146.5 226H188.5" stroke="#6d635a" stroke-width="1.5"/><path d="M146.5 221v10M188.5 221v10" stroke="#6d635a" stroke-width="1.5"/><text x="167.5" y="221" class="g">4 s</text>
+  <path d="M208.5 226H312.5" stroke="#6d635a" stroke-width="1.5"/><path d="M208.5 221v10M312.5 221v10" stroke="#6d635a" stroke-width="1.5"/><text x="260.5" y="221" class="g">8 s</text>
+  <path d="M332.5 226H436.5" stroke="#6d635a" stroke-width="1.5"/><path d="M332.5 221v10M436.5 221v10" stroke="#6d635a" stroke-width="1.5"/><text x="384.5" y="221" class="g">8 s</text>
+  <path d="M456.5 226H560.5" stroke="#6d635a" stroke-width="1.5"/><path d="M456.5 221v10M560.5 221v10" stroke="#6d635a" stroke-width="1.5"/><text x="508.5" y="221" class="g">8 s</text>
+  <path d="M580.5 226H684.5" stroke="#6d635a" stroke-width="1.5"/><path d="M580.5 221v10M684.5 221v10" stroke="#6d635a" stroke-width="1.5"/><text x="632.5" y="221" class="g">8 s</text>
+  <path d="M704.5 226H808.5" stroke="#6d635a" stroke-width="1.5"/><path d="M704.5 221v10M808.5 221v10" stroke="#6d635a" stroke-width="1.5"/><text x="756.5" y="221" class="g">8 s</text>
+  <path d="M828.5 226H932.5" stroke="#6d635a" stroke-width="1.5"/><path d="M828.5 221v10M932.5 221v10" stroke="#6d635a" stroke-width="1.5"/><text x="880.5" y="221" class="g">8 s</text>
+  <path d="M952.5 226H1056.5" stroke="#6d635a" stroke-width="1.5"/><path d="M952.5 221v10M1056.5 221v10" stroke="#6d635a" stroke-width="1.5"/><text x="1004.5" y="221" class="g">8 s</text>
+  <text x="121.0" y="238" class="g">1 s, 2 s</text>
+
+  <rect x="50" y="296" width="350" height="174" rx="14" fill="#ffffff" stroke="#d5cec2" stroke-width="1.5"/>
+  <text x="72" y="330" class="t">Each dot is the same request</text>
+  <text x="72" y="358" class="c">The poll is the same POST /payments</text>
+  <text x="72" y="379" class="c">with the same key. There is no special</text>
+  <text x="72" y="400" class="c">status endpoint. Because of the key, it</text>
+  <text x="72" y="421" class="c">is safe to send any number of times.</text>
+
+  <rect x="425" y="296" width="350" height="174" rx="14" fill="#ffffff" stroke="#d5cec2" stroke-width="1.5"/>
+  <text x="447" y="330" class="t">The wait doubles, then stops at 8 s</text>
+  <text x="447" y="358" class="c">Quick at first, when a fast answer is</text>
+  <text x="447" y="379" class="c">likely. Slower later, so a struggling</text>
+  <text x="447" y="400" class="c">server is not hit harder. The server's</text>
+  <text x="447" y="421" class="c">Retry-After is the minimum wait.</text>
+
+  <rect x="800" y="296" width="350" height="174" rx="14" fill="#ffffff" stroke="#d5cec2" stroke-width="1.5"/>
+  <text x="822" y="330" class="t">The first poll after 60 s takes over</text>
+  <text x="822" y="358" class="c">Here that is the poll at 63 s. The</text>
+  <text x="822" y="379" class="c">server sees a key older than 60 s, gives</text>
+  <text x="822" y="400" class="c">it to this request, runs the payment and</text>
+  <text x="822" y="421" class="c">answers 200.</text>
+</svg>

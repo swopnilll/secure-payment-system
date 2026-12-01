@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 480" role="img" aria-label="A server takes the key, crashes in the middle of the payment, and leaves the key stuck in STARTED so that every retry gets 409">
+  <style>
+    text { font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", sans-serif; fill: #231c16; }
+    .m { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; }
+    .t { font-size: 17px; font-weight: 700; }
+    .c { font-size: 13.5px; fill: #4a4239; }
+    .b { font-size: 14px; font-weight: 700; text-anchor: middle; }
+    .pulse { transform-box: fill-box; transform-origin: center; animation: pulse 1.6s ease-in-out infinite; }
+    @keyframes pulse { 50% { transform: scale(1.12); opacity: .6; } }
+    @media (prefers-reduced-motion: reduce) { .pulse { animation: none; } }
+  </style>
+  <defs>
+    <marker id="ah" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#231c16"/></marker>
+    <g id="srv" fill="none" stroke-width="2.5" stroke-linecap="round">
+      <rect width="110" height="92" rx="14" fill="#ffffff"/>
+      <rect x="24" y="18" width="62" height="22" rx="5"/>
+      <rect x="24" y="50" width="62" height="22" rx="5"/>
+      <path d="M35 29h.01M35 61h.01M46 29h30M46 61h30"/>
+    </g>
+  </defs>
+  <rect width="1200" height="480" fill="#ffffff"/>
+  <text x="50" y="50" font-size="23" font-weight="700">A crash in the middle leaves the key stuck</text>
+
+  <!-- 1 -->
+  <rect x="50" y="84" width="350" height="300" rx="16" fill="#ffffff" stroke="#d5cec2" stroke-width="1.5"/>
+  <circle cx="88" cy="122" r="14" fill="#231c16"/><text x="88" y="127" class="b" style="fill:#ffffff">1</text>
+  <text x="112" y="128" class="t">The server takes the key</text>
+  <use href="#srv" x="78" y="164" stroke="#231c16"/>
+  <path d="M194 210H236" stroke="#231c16" stroke-width="2.5" marker-end="url(#ah)"/>
+  <text x="215" y="198" font-size="11.5" text-anchor="middle" class="m" style="fill:#6d635a">SET NX</text>
+  <rect x="244" y="176" width="130" height="68" rx="12" fill="#fff4d6" stroke="#b97500" stroke-width="1.5"/>
+  <text x="309" y="200" font-size="11.5" text-anchor="middle" class="m" style="fill:#7a5000">key 7c9e…0ae7</text>
+  <text x="309" y="226" font-size="15" font-weight="700" text-anchor="middle" style="fill:#7a5000">STARTED</text>
+  <text x="74" y="306" class="c">Redis answers OK. This server owns</text>
+  <text x="74" y="327" class="c">the key and starts to charge the card.</text>
+
+  <!-- 2 -->
+  <rect x="425" y="84" width="350" height="300" rx="16" fill="#fdeaec" fill-opacity=".5" stroke="#c0283a" stroke-width="1.5"/>
+  <circle cx="463" cy="122" r="14" fill="#c0283a"/><text x="463" y="127" class="b" style="fill:#ffffff">2</text>
+  <text x="487" y="128" class="t" style="fill:#8f1c2a">The server dies</text>
+  <g opacity=".45"><use href="#srv" x="545" y="164" stroke="#8f1c2a" stroke-dasharray="6 5"/></g>
+  <g class="pulse"><path d="M560 172l80 76M640 172l-80 76" stroke="#c0283a" stroke-width="7" stroke-linecap="round"/></g>
+  <text x="449" y="306" class="c">Out of memory. A bad deploy. The</text>
+  <text x="449" y="327" class="c">machine is gone. The reason does not</text>
+  <text x="449" y="348" class="c">matter: nobody will finish this payment.</text>
+
+  <!-- 3 -->
+  <rect x="800" y="84" width="350" height="300" rx="16" fill="#ffffff" stroke="#d5cec2" stroke-width="1.5"/>
+  <circle cx="838" cy="122" r="14" fill="#231c16"/><text x="838" y="127" class="b" style="fill:#ffffff">3</text>
+  <text x="862" y="128" class="t">The key still says STARTED</text>
+  <rect x="824" y="150" width="302" height="40" rx="10" fill="#fff4d6" stroke="#b97500" stroke-width="1.5"/>
+  <text x="840" y="175" font-size="12.5" class="m" style="fill:#7a5000">key 7c9e…0ae7</text>
+  <text x="1110" y="175" font-size="13.5" font-weight="700" text-anchor="end" style="fill:#7a5000">STARTED</text>
+  <rect x="824" y="204" width="302" height="34" rx="8" fill="#faf7f2" stroke="#e4dccf"/>
+  <text x="840" y="226" font-size="13.5" font-weight="700">Retry 1</text><text x="1110" y="226" font-size="12.5" text-anchor="end" class="m" style="fill:#c0283a">409 still processing</text>
+  <g opacity=".7"><rect x="824" y="246" width="302" height="34" rx="8" fill="#faf7f2" stroke="#e4dccf"/>
+  <text x="840" y="268" font-size="13.5" font-weight="700">Retry 2</text><text x="1110" y="268" font-size="12.5" text-anchor="end" class="m" style="fill:#c0283a">409 still processing</text></g>
+  <g opacity=".4"><rect x="824" y="288" width="302" height="34" rx="8" fill="#faf7f2" stroke="#e4dccf"/>
+  <text x="840" y="310" font-size="13.5" font-weight="700">Retry 3</text><text x="1110" y="310" font-size="12.5" text-anchor="end" class="m" style="fill:#c0283a">409 still processing</text></g>
+  <text x="824" y="356" class="c">…and so on. Nothing is processing.</text>
+
+  <rect x="50" y="404" width="1100" height="50" rx="12" fill="#fdeaec" stroke="#c0283a"/>
+  <text x="600" y="435" font-size="14.5" text-anchor="middle" style="fill:#8f1c2a">We stopped the duplicate payment, but we trapped the customer. No one ever moves the key to COMPLETED or FAILED.</text>
+</svg>
