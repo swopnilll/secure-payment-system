@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 560" role="img" aria-label="In MongoDB request A's insert is saved at once, so request B's insert of the same _id is refused immediately with error E11000. B reads the document, sees STARTED and answers 409.">
+  <style>
+    text { font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", sans-serif; fill: #231c16; }
+    .m { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; }
+    .t { font-size: 17px; font-weight: 700; }
+    .c { font-size: 13.5px; fill: #4a4239; }
+    .k { font-size: 11.5px; font-weight: 700; letter-spacing: .07em; fill: #6d635a; }
+    .b { font-size: 14px; font-weight: 700; text-anchor: middle; }
+    .p { font-size: 12.5px; text-anchor: middle; }
+    .ln { font-size: 15px; font-weight: 700; }
+    .cd { font-size: 12px; fill: #efe7dd; }
+    .pulse { transform-box: fill-box; transform-origin: center; animation: pulse 1.8s ease-in-out infinite; }
+    .march { stroke-dasharray: 8 7; animation: march 1s linear infinite; }
+    .zz { animation: zz 2.4s ease-in-out infinite; }
+    @keyframes pulse { 50% { transform: scale(1.3); opacity: .4; } }
+    @keyframes march { to { stroke-dashoffset: -15; } }
+    @keyframes zz { 0%, 100% { opacity: .25; } 50% { opacity: 1; } }
+    @media (prefers-reduced-motion: reduce) { .pulse, .march, .zz { animation: none; } }
+  </style>
+  <defs>
+    <marker id="ink" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#231c16"/></marker>
+    <marker id="ok" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#2b7a4b"/></marker>
+    <marker id="bad" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#c0283a"/></marker>
+  </defs>
+  <rect width="1200" height="560" fill="#ffffff"/>
+  <text x="50" y="50" font-size="23" font-weight="700">MongoDB: the second insert is refused at once</text>
+
+  <rect x="50" y="78" width="1100" height="346" rx="16" fill="#faf7f2" stroke="#e4dccf"/>
+
+  <text x="74" y="133" class="ln">Request A</text>
+  <rect x="190" y="108" width="150" height="40" rx="8" fill="#e5f4ea" stroke="#2b7a4b" stroke-width="1.500"/>
+  <text x="265" y="133" class="p m" style="fill:#1f5c38">insertOne ✓</text>
+  <rect x="348" y="108" width="330" height="40" rx="8" fill="#ffffff" stroke="#c9c1b4" stroke-width="1.500"/>
+  <text x="513" y="133" class="p">charge $50 at the processor</text>
+  <rect x="686" y="108" width="180" height="40" rx="8" fill="#2b7a4b"/>
+  <text x="776" y="133" class="p m" font-weight="700" style="fill:#ffffff">updateOne: COMPLETED</text>
+
+  <text x="74" y="213" class="ln">Request B</text>
+  <rect x="380" y="188" width="96" height="40" rx="8" fill="#ffffff" stroke="#231c16" stroke-width="1.500"/>
+  <text x="428" y="213" class="p m">insertOne</text>
+  <rect x="484" y="188" width="130" height="40" rx="8" fill="#fdeaec" stroke="#c0283a" stroke-width="1.500"/>
+  <text x="549" y="213" class="p m" font-weight="700" style="fill:#8f1c2a">E11000, at once</text>
+  <rect x="622" y="188" width="140" height="40" rx="8" fill="#fff4d6" stroke="#b97500" stroke-width="1.500"/>
+  <text x="692" y="213" class="p m" style="fill:#7a5000">findOne: STARTED</text>
+  <rect x="770" y="188" width="60" height="40" rx="8" fill="#231c16"/>
+  <text x="800" y="213" class="p m" font-weight="700" style="fill:#ffffff">409</text>
+
+  <text x="74" y="285" class="ln">B asks again</text>
+  <text x="74" y="303" font-size="12" style="fill:#6d635a">1 second later</text>
+  <rect x="884" y="268" width="96" height="40" rx="8" fill="#fdeaec" stroke="#c0283a" stroke-width="1.500"/>
+  <text x="932" y="293" class="p m" style="fill:#8f1c2a">E11000</text>
+  <rect x="988" y="268" width="146" height="40" rx="8" fill="#e6f1fb" stroke="#1668b8" stroke-width="1.500"/>
+  <text x="1061" y="293" class="p" style="fill:#0f4c8a">saved response: 200</text>
+
+  <text x="74" y="371" class="ln">The document</text>
+  <rect x="190" y="350" width="676" height="34" rx="8" fill="#fff4d6" stroke="#b97500" stroke-width="1.500"/>
+  <text x="528" y="372" class="p" style="fill:#7a5000">state: STARTED. Saved at once, and everyone can see it.</text>
+  <rect x="870" y="350" width="264" height="34" rx="8" fill="#e5f4ea" stroke="#2b7a4b" stroke-width="1.500"/>
+  <text x="1002" y="372" class="p" style="fill:#1f5c38">state: COMPLETED, with the response</text>
+  <path d="M868 96V404" stroke="#2b7a4b" stroke-width="2" stroke-dasharray="4 4"/>
+
+  <rect x="50" y="444" width="535" height="92" rx="14" fill="#ffffff" stroke="#d5cec2" stroke-width="1.500"/>
+  <text x="72" y="474" class="t" font-size="15">Why B does not wait</text>
+  <text x="72" y="498" class="c">A's insert is not inside a transaction. MongoDB saves one</text>
+  <text x="72" y="518" class="c">document as one complete step. There is nothing left to wait for.</text>
+  <rect x="615" y="444" width="535" height="92" rx="14" fill="#ffffff" stroke="#d5cec2" stroke-width="1.500"/>
+  <text x="637" y="474" class="t" font-size="15">The price</text>
+  <text x="637" y="498" class="c">The key is visible before the payment is done. So the document</text>
+  <text x="637" y="518" class="c">needs a state (STARTED), and the app has to ask again.</text>
+</svg>

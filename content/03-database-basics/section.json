@@ -1,0 +1,5 @@
+{
+  "title": "Database basics",
+  "blurb": "What the database does under your code: unique keys, locks and transactions, shown in PostgreSQL and MongoDB.",
+  "icon": "postgresql"
+}

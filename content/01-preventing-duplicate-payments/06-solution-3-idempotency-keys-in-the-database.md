@@ -176,6 +176,9 @@ Here it is simpler: the second request **waits**.
 
 ![Request B's INSERT waits for request A, then finds the saved response.](db-3-insert-is-the-lock.svg)
 
+How the database holds B is explained step by step in
+[Two requests, one key: who waits?](/learn/database-basics/two-requests-one-key)
+
 ```flow
 {
   "title": "A double tap: request B waits for request A",

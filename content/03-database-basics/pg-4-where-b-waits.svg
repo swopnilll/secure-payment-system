@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 520" role="img" aria-label="While B waits, Node.js is free to serve other requests, B keeps one pool connection, and B's PostgreSQL session is asleep in the lock queue">
+  <style>
+    text { font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", sans-serif; fill: #231c16; }
+    .m { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; }
+    .t { font-size: 17px; font-weight: 700; }
+    .c { font-size: 13.5px; fill: #4a4239; }
+    .k { font-size: 11.5px; font-weight: 700; letter-spacing: .07em; fill: #6d635a; }
+    .b { font-size: 14px; font-weight: 700; text-anchor: middle; }
+    .p { font-size: 12.5px; text-anchor: middle; }
+    .ln { font-size: 15px; font-weight: 700; }
+    .cd { font-size: 12px; fill: #efe7dd; }
+    .pulse { transform-box: fill-box; transform-origin: center; animation: pulse 1.8s ease-in-out infinite; }
+    .march { stroke-dasharray: 8 7; animation: march 1s linear infinite; }
+    .zz { animation: zz 2.4s ease-in-out infinite; }
+    @keyframes pulse { 50% { transform: scale(1.3); opacity: .4; } }
+    @keyframes march { to { stroke-dashoffset: -15; } }
+    @keyframes zz { 0%, 100% { opacity: .25; } 50% { opacity: 1; } }
+    @media (prefers-reduced-motion: reduce) { .pulse, .march, .zz { animation: none; } }
+  </style>
+  <defs>
+    <marker id="ink" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#231c16"/></marker>
+    <marker id="ok" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#2b7a4b"/></marker>
+    <marker id="bad" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#c0283a"/></marker>
+  </defs>
+  <rect width="1200" height="520" fill="#ffffff"/>
+  <text x="50" y="50" font-size="23" font-weight="700">Where exactly is request B waiting?</text>
+
+  <!-- node -->
+  <rect x="50" y="84" width="1100" height="110" rx="16" fill="#e5f4ea" fill-opacity=".6" stroke="#2b7a4b" stroke-width="1.500"/>
+  <text x="76" y="118" class="k" style="fill:#1f5c38">YOUR NODE.JS SERVER</text>
+  <text x="76" y="146" class="t" style="fill:#1f5c38">Not blocked</text>
+  <text x="76" y="172" class="c">B's handler is paused at one line. The thread is free.</text>
+  <rect x="470" y="104" width="384" height="34" rx="8" fill="#1e1a17"/>
+  <text x="484" y="126" class="m cd"><tspan style="fill:#ff9e64">await</tspan> db.query(<tspan style="fill:#a8d08d">'INSERT … DO NOTHING'</tspan>)</text>
+  <text x="470" y="170" class="c">The promise resolves when PostgreSQL answers.</text>
+  <rect x="884" y="104" width="118" height="34" rx="17" fill="#ffffff" stroke="#2b7a4b"/><text x="943" y="126" class="p" style="fill:#1f5c38">request C ✓</text>
+  <rect x="1012" y="104" width="118" height="34" rx="17" fill="#ffffff" stroke="#2b7a4b"/><text x="1071" y="126" class="p" style="fill:#1f5c38">request D ✓</text>
+  <text x="1007" y="170" class="c" text-anchor="middle">served in the meantime</text>
+
+  <!-- pool -->
+  <rect x="50" y="210" width="1100" height="110" rx="16" fill="#fff4d6" fill-opacity=".6" stroke="#b97500" stroke-width="1.500"/>
+  <text x="76" y="244" class="k" style="fill:#7a5000">THE CONNECTION POOL</text>
+  <text x="76" y="272" class="t" style="fill:#7a5000">One connection is taken</text>
+  <text x="76" y="298" class="c">B keeps it for the whole wait.</text>
+  <g>
+    <circle cx="500" cy="262" r="20" fill="#e5f4ea" stroke="#2b7a4b" stroke-width="2"/><text x="500" y="267" class="b" style="fill:#1f5c38">A</text>
+    <circle cx="552" cy="262" r="20" fill="#fff4d6" stroke="#b97500" stroke-width="2"/><text x="552" y="267" class="b" style="fill:#7a5000">B</text>
+    <g fill="#ffffff" stroke="#c9c1b4" stroke-width="2"><circle cx="604" cy="262" r="20"/><circle cx="656" cy="262" r="20"/><circle cx="708" cy="262" r="20"/><circle cx="760" cy="262" r="20"/><circle cx="812" cy="262" r="20"/><circle cx="864" cy="262" r="20"/><circle cx="916" cy="262" r="20"/><circle cx="968" cy="262" r="20"/></g>
+  </g>
+  <text x="480" y="304" class="c">10 connections. Many duplicates of one slow payment can use them all.</text>
+
+  <!-- postgres -->
+  <rect x="50" y="336" width="1100" height="110" rx="16" fill="#f0eaff" fill-opacity=".6" stroke="#6d3fd1" stroke-width="1.500"/>
+  <text x="76" y="370" class="k" style="fill:#4c2a9c">POSTGRESQL</text>
+  <text x="76" y="398" class="t" style="fill:#4c2a9c">B's session is asleep</text>
+  <text x="76" y="424" class="c">In the queue for the lock "transaction 754".</text>
+  <rect x="470" y="356" width="270" height="34" rx="8" fill="#1e1a17"/>
+  <text x="484" y="378" class="m cd">wait_event: <tspan style="fill:#ffb347">Lock / transactionid</tspan></text>
+  <text x="470" y="424" class="c">No CPU is used and nothing is polled. PostgreSQL wakes B when A ends.</text>
+  <text class="zz" x="1120" y="384" font-size="22" font-weight="700" text-anchor="end" style="fill:#6d3fd1">z z z</text>
+
+  <rect x="50" y="462" width="1100" height="40" rx="12" fill="#231c16"/>
+  <text x="600" y="487" font-size="14" text-anchor="middle" style="fill:#ffffff">By default B waits with no limit. <tspan class="m" style="fill:#ffb347">SET LOCAL lock_timeout = '5s'</tspan> turns a long wait into error 55P03.</text>
+</svg>

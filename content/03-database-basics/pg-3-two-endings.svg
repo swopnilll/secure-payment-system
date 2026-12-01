@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 470" role="img" aria-label="When A commits, B wakes up, finds a real duplicate and inserts 0 rows. When A rolls back, B wakes up, finds no duplicate and inserts 1 row.">
+  <style>
+    text { font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", sans-serif; fill: #231c16; }
+    .m { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; }
+    .t { font-size: 17px; font-weight: 700; }
+    .c { font-size: 13.5px; fill: #4a4239; }
+    .k { font-size: 11.5px; font-weight: 700; letter-spacing: .07em; fill: #6d635a; }
+    .b { font-size: 14px; font-weight: 700; text-anchor: middle; }
+    .p { font-size: 12.5px; text-anchor: middle; }
+    .ln { font-size: 15px; font-weight: 700; }
+    .cd { font-size: 12px; fill: #efe7dd; }
+    .pulse { transform-box: fill-box; transform-origin: center; animation: pulse 1.8s ease-in-out infinite; }
+    .march { stroke-dasharray: 8 7; animation: march 1s linear infinite; }
+    .zz { animation: zz 2.4s ease-in-out infinite; }
+    @keyframes pulse { 50% { transform: scale(1.3); opacity: .4; } }
+    @keyframes march { to { stroke-dashoffset: -15; } }
+    @keyframes zz { 0%, 100% { opacity: .25; } 50% { opacity: 1; } }
+    @media (prefers-reduced-motion: reduce) { .pulse, .march, .zz { animation: none; } }
+  </style>
+  <defs>
+    <marker id="ink" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#231c16"/></marker>
+    <marker id="ok" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#2b7a4b"/></marker>
+    <marker id="bad" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#c0283a"/></marker>
+  </defs>
+  <rect width="1200" height="470" fill="#ffffff"/>
+  <text x="50" y="50" font-size="23" font-weight="700">Step 3: A finishes, B wakes up and looks again</text>
+
+  <rect x="50" y="84" width="535" height="290" rx="16" fill="#e5f4ea" fill-opacity=".55" stroke="#2b7a4b" stroke-width="1.500"/>
+  <text x="76" y="122" font-size="19" font-weight="700" class="m" style="fill:#1f5c38">A sends COMMIT</text>
+  <rect x="76" y="144" width="483" height="46" rx="10" fill="#ffffff" stroke="#2b7a4b"/>
+  <text x="94" y="172" font-size="14">Transaction 754 is <tspan font-weight="700">committed</tspan>. Its lock is released.</text>
+  <path d="M317 192V204" stroke="#2b7a4b" stroke-width="2.500" marker-end="url(#ok)"/>
+  <rect x="76" y="210" width="483" height="46" rx="10" fill="#ffffff" stroke="#2b7a4b"/>
+  <text x="94" y="238" font-size="14">B wakes up. The row is real, so this <tspan font-weight="700">is</tspan> a duplicate.</text>
+  <path d="M317 258V270" stroke="#2b7a4b" stroke-width="2.500" marker-end="url(#ok)"/>
+  <rect x="76" y="276" width="483" height="74" rx="10" fill="#2b7a4b"/>
+  <text x="94" y="306" font-size="16" font-weight="700" style="fill:#ffffff">B's INSERT returns 0 rows</text>
+  <text x="94" y="330" font-size="13.500" style="fill:#ffffff">ON CONFLICT DO NOTHING. B reads what A saved.</text>
+
+  <rect x="615" y="84" width="535" height="290" rx="16" fill="#fdeaec" fill-opacity=".55" stroke="#c0283a" stroke-width="1.500"/>
+  <text x="641" y="122" font-size="19" font-weight="700" class="m" style="fill:#8f1c2a">A sends ROLLBACK (or dies)</text>
+  <rect x="641" y="144" width="483" height="46" rx="10" fill="#ffffff" stroke="#c0283a"/>
+  <text x="659" y="172" font-size="14">Transaction 754 is <tspan font-weight="700">aborted</tspan>. Its lock is released.</text>
+  <path d="M882 192V204" stroke="#c0283a" stroke-width="2.500" marker-end="url(#bad)"/>
+  <rect x="641" y="210" width="483" height="46" rx="10" fill="#ffffff" stroke="#c0283a"/>
+  <text x="659" y="238" font-size="14">B wakes up. The row is dead, so there is <tspan font-weight="700">no</tspan> duplicate.</text>
+  <path d="M882 258V270" stroke="#c0283a" stroke-width="2.500" marker-end="url(#bad)"/>
+  <rect x="641" y="276" width="483" height="74" rx="10" fill="#8f1c2a"/>
+  <text x="659" y="306" font-size="16" font-weight="700" style="fill:#ffffff">B's INSERT returns 1 row</text>
+  <text x="659" y="330" font-size="13.500" style="fill:#ffffff">B now owns the key and runs the payment itself.</text>
+
+  <rect x="50" y="394" width="1100" height="50" rx="12" fill="#e6f1fb"/>
+  <text x="600" y="425" font-size="14.500" text-anchor="middle" style="fill:#0f4c8a">B had to wait because only the end of A's transaction can answer the question "is this a duplicate?"</text>
+</svg>

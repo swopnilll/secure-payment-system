@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600" role="img" aria-label="PostgreSQL and MongoDB compared for two writers of one key">
+  <style>
+    text { font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", sans-serif; fill: #231c16; }
+    .m { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; }
+    .t { font-size: 17px; font-weight: 700; }
+    .c { font-size: 13.5px; fill: #4a4239; }
+    .k { font-size: 11.5px; font-weight: 700; letter-spacing: .07em; fill: #6d635a; }
+    .b { font-size: 14px; font-weight: 700; text-anchor: middle; }
+    .p { font-size: 12.5px; text-anchor: middle; }
+    .ln { font-size: 15px; font-weight: 700; }
+    .cd { font-size: 12px; fill: #efe7dd; }
+    .pulse { transform-box: fill-box; transform-origin: center; animation: pulse 1.8s ease-in-out infinite; }
+    .march { stroke-dasharray: 8 7; animation: march 1s linear infinite; }
+    .zz { animation: zz 2.4s ease-in-out infinite; }
+    @keyframes pulse { 50% { transform: scale(1.3); opacity: .4; } }
+    @keyframes march { to { stroke-dashoffset: -15; } }
+    @keyframes zz { 0%, 100% { opacity: .25; } 50% { opacity: 1; } }
+    @media (prefers-reduced-motion: reduce) { .pulse, .march, .zz { animation: none; } }
+  </style>
+  <defs>
+    <marker id="ink" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#231c16"/></marker>
+    <marker id="ok" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#2b7a4b"/></marker>
+    <marker id="bad" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#c0283a"/></marker>
+  </defs>
+  <rect width="1200" height="600" fill="#ffffff"/>
+  <text x="50" y="50" font-size="23" font-weight="700">Two writers, one key: PostgreSQL and MongoDB side by side</text>
+
+  <rect x="290" y="80" width="420" height="490" rx="16" fill="#e6f1fb" fill-opacity=".6" stroke="#1668b8" stroke-width="1.500"/>
+  <rect x="730" y="80" width="420" height="490" rx="16" fill="#e5f4ea" fill-opacity=".6" stroke="#2b7a4b" stroke-width="1.500"/>
+  <text x="314" y="112" font-size="19" font-weight="700" style="fill:#0f4c8a">PostgreSQL</text>
+  <text x="314" y="131" font-size="12.500" style="fill:#0f4c8a">INSERT inside a transaction</text>
+  <text x="754" y="112" font-size="19" font-weight="700" style="fill:#1f5c38">MongoDB</text>
+  <text x="754" y="131" font-size="12.500" style="fill:#1f5c38">plain insertOne, no transaction</text>
+  <path d="M50 146H1150M50 216H1150M50 286H1150M50 356H1150M50 426H1150M50 496H1150" stroke="#d5cec2" stroke-width="1.500"/>
+
+  <text x="50" y="178" font-size="14" font-weight="700">A's write, as others</text><text x="50" y="197" font-size="14" font-weight="700">see it</text>
+  <text x="314" y="186" font-size="14.500">Invisible until A commits.</text>
+  <text x="754" y="186" font-size="14.500">Visible the moment it is written.</text>
+
+  <text x="50" y="256" font-size="14" font-weight="700">B inserts the same key</text>
+  <text x="314" y="256" font-size="14.500"><tspan font-weight="700">B sleeps</tspan> until A commits or rolls back.</text>
+  <text x="754" y="256" font-size="14.500"><tspan font-weight="700">B fails at once:</tspan> <tspan class="m" font-size="13.500">E11000</tspan>.</text>
+
+  <text x="50" y="318" font-size="14" font-weight="700">What B does next</text>
+  <text x="314" y="326" font-size="14.500">Reads the response that A saved.</text>
+  <text x="754" y="318" font-size="14.500">Reads the state. STARTED: answer 409.</text>
+  <text x="754" y="339" font-size="14.500">COMPLETED: return the response.</text>
+
+  <text x="50" y="388" font-size="14" font-weight="700">A state field?</text>
+  <text x="314" y="396" font-size="14.500">Not needed. A committed row is finished.</text>
+  <text x="754" y="396" font-size="14.500">Needed: STARTED and COMPLETED.</text>
+
+  <text x="50" y="458" font-size="14" font-weight="700">If A's server dies</text>
+  <text x="314" y="458" font-size="14.500">The transaction rolls back. The row</text>
+  <text x="314" y="479" font-size="14.500">is gone and B's insert goes in.</text>
+  <text x="754" y="458" font-size="14.500">The document stays STARTED. You need</text>
+  <text x="754" y="479" font-size="14.500">the age check to take it over.</text>
+
+  <text x="50" y="536" font-size="14" font-weight="700">Old keys</text>
+  <text x="314" y="536" font-size="14.500">A scheduled DELETE.</text>
+  <text x="754" y="536" font-size="14.500">A TTL index removes them.</text>
+</svg>

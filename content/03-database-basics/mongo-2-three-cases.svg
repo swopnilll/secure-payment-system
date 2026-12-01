@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 470" role="img" aria-label="Three MongoDB cases: without transactions B is refused at once; with both in transactions B gets a write conflict at once and the driver retries; with only A in a transaction B waits">
+  <style>
+    text { font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", sans-serif; fill: #231c16; }
+    .m { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; }
+    .t { font-size: 17px; font-weight: 700; }
+    .c { font-size: 13.5px; fill: #4a4239; }
+    .k { font-size: 11.5px; font-weight: 700; letter-spacing: .07em; fill: #6d635a; }
+    .b { font-size: 14px; font-weight: 700; text-anchor: middle; }
+    .p { font-size: 12.5px; text-anchor: middle; }
+    .ln { font-size: 15px; font-weight: 700; }
+    .cd { font-size: 12px; fill: #efe7dd; }
+    .pulse { transform-box: fill-box; transform-origin: center; animation: pulse 1.8s ease-in-out infinite; }
+    .march { stroke-dasharray: 8 7; animation: march 1s linear infinite; }
+    .zz { animation: zz 2.4s ease-in-out infinite; }
+    @keyframes pulse { 50% { transform: scale(1.3); opacity: .4; } }
+    @keyframes march { to { stroke-dashoffset: -15; } }
+    @keyframes zz { 0%, 100% { opacity: .25; } 50% { opacity: 1; } }
+    @media (prefers-reduced-motion: reduce) { .pulse, .march, .zz { animation: none; } }
+  </style>
+  <defs>
+    <marker id="ink" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#231c16"/></marker>
+    <marker id="ok" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#2b7a4b"/></marker>
+    <marker id="bad" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#c0283a"/></marker>
+  </defs>
+  <rect width="1200" height="470" fill="#ffffff"/>
+  <text x="50" y="50" font-size="23" font-weight="700">MongoDB: what B gets depends on who uses a transaction</text>
+
+  <rect x="50" y="84" width="350" height="290" rx="16" fill="#ffffff" stroke="#2b7a4b" stroke-width="2"/>
+  <text x="74" y="118" class="k">CASE 1 · THE USUAL ONE</text>
+  <text x="74" y="146" class="t">No transactions</text>
+  <rect x="74" y="164" width="302" height="62" rx="12" fill="#fdeaec"/>
+  <text x="92" y="190" font-size="14" font-weight="700" class="m" style="fill:#8f1c2a">E11000 duplicate key</text>
+  <text x="92" y="212" font-size="13" style="fill:#8f1c2a">refused at once</text>
+  <text x="74" y="256" class="c">A's insert is already saved, so the</text>
+  <text x="74" y="277" class="c">answer is known immediately.</text>
+  <text x="74" y="340" font-size="12.500" style="fill:#6d635a">In our test B had its answer in <tspan font-weight="700">1 ms</tspan>.</text>
+
+  <rect x="425" y="84" width="350" height="290" rx="16" fill="#ffffff" stroke="#b97500" stroke-width="2"/>
+  <text x="449" y="118" class="k">CASE 2</text>
+  <text x="449" y="146" class="t">A and B both in transactions</text>
+  <rect x="449" y="164" width="302" height="62" rx="12" fill="#fff4d6"/>
+  <text x="467" y="190" font-size="14" font-weight="700" class="m" style="fill:#7a5000">WriteConflict</text>
+  <text x="467" y="212" font-size="13" style="fill:#7a5000">at once: MongoDB does not queue B</text>
+  <text x="449" y="256" class="c">B's transaction is aborted. The driver's</text>
+  <text x="449" y="277" class="c">withTransaction() runs it again, and</text>
+  <text x="449" y="298" class="c">again, until A has finished.</text>
+  <text x="449" y="340" font-size="12.500" style="fill:#6d635a">In our test: <tspan font-weight="700">12 tries in 0.8 s</tspan>, then E11000.</text>
+
+  <rect x="800" y="84" width="350" height="290" rx="16" fill="#ffffff" stroke="#6d3fd1" stroke-width="2"/>
+  <text x="824" y="118" class="k">CASE 3</text>
+  <text x="824" y="146" class="t">Only A in a transaction</text>
+  <rect x="824" y="164" width="302" height="62" rx="12" fill="#f0eaff"/>
+  <text x="842" y="190" font-size="14" font-weight="700" style="fill:#4c2a9c">B waits for A</text>
+  <text x="842" y="212" font-size="13" style="fill:#4c2a9c">the same behaviour as PostgreSQL</text>
+  <text x="824" y="256" class="c">B's plain insert is held until A ends.</text>
+  <text x="824" y="277" class="c">A commits: B gets E11000.</text>
+  <text x="824" y="298" class="c">A aborts: B's insert succeeds.</text>
+  <text x="824" y="340" font-size="12.500" style="fill:#6d635a">In our test B waited <tspan font-weight="700">0.7 s</tspan>: as long as A was open.</text>
+
+  <rect x="50" y="394" width="1100" height="50" rx="12" fill="#e6f1fb"/>
+  <text x="600" y="425" font-size="14.500" text-anchor="middle" style="fill:#0f4c8a">PostgreSQL has one answer: wait. MongoDB prefers to fail fast and let your code, or the driver, try again.</text>
+</svg>
