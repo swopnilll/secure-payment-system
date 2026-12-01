@@ -1,0 +1,5 @@
+{
+  "title": "Preventing duplicate payments",
+  "blurb": "The flaky-network retry that charges a customer twice, the first fix most engineers reach for, and why it breaks under real traffic.",
+  "icon": "duplicate"
+}

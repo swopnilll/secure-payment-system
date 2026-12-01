@@ -1,27 +1,87 @@
-# Agentic Notes
+# Secure Payment System
 
-Personal notes on how agentic coding tools work, from the fundamentals up. Each note is a short lecture-style write-up, organised by level.
+A practical, lesson-by-lesson guide to designing systems that handle money: the
+failure modes that show up in production, and how to design around them.
 
-## Contents
+The notes are plain markdown in `content/`. A Next.js app turns them into a
+tutorial site: a course menu, progress, diagrams, code blocks and quizzes.
 
-### Intro: the agentic loop
+## Run it
 
-| # | Note | Topics |
-|---|------|--------|
-| 1 | [How Claude Code works](agentic-loop/intro/1-how-claude-code-works.md) | Harness vs. model, choosing a model, stateless model, the assembled prompt, the agentic loop |
-| 2 | [Claude.md and Skills](agentic-loop/intro/2-skill-settings.md) | Harness vs. model, choosing a model, stateless model, the assembled prompt, the agentic loop |
+    npm install
+    npm run dev
 
-### [Payment system design](payment-system-design/readme.md)
+Then open http://localhost:3000.
 
-A practical guide to designing money-handling systems.
+## Add a note
 
-| # | Note | Topics |
-|---|------|--------|
-| 1 | [The duplicate payment problem](payment-system-design/preventing_duplicate_payment/question.md) | Flaky network, lost response, the retry that charges twice |
-| 2 | [Solution 1: check recent payments](payment-system-design/preventing_duplicate_payment/1-solution-1.md) | First approach, time-window query, check-then-act |
-| 3 | [Issues with solution 1](payment-system-design/preventing_duplicate_payment/1-solution-2-issue.md) | Race conditions, the race window, false positives |
+1. Put a `.md` file in a section folder under `content/`. That is all: it is
+   now a lesson. The number at the start of the file name sets its place.
+2. Paste pictures next to the note and link them the usual way:
+   `![caption](image.png)`.
 
-## How to read these notes
+```
+content/
+  01-preventing-duplicate-payments/     a section
+    section.json                        its title, blurb and icon
+    01-the-problem.md                   a lesson
+    02-solution-1-check-recent-payments.md
+    image.png                           a picture used by a note
+  02-protecting-money/                  a section with no notes yet: "Coming soon"
+```
 
-- Start with the **Intro** notes and go in numbered order.
-- Each note ends with a quick recap you can use for revision.
+For a new section, add a folder with a `section.json`:
+
+```json
+{ "title": "Protecting money", "blurb": "One line about it.", "icon": "shield" }
+```
+
+`icon` is the name of a file in `public/icons/` or `public/logos/`.
+
+### What a note can use
+
+| Markdown | Becomes |
+|---|---|
+| `# Heading` (the first one) | The lesson title |
+| ```` ```mermaid ```` | A drawn diagram |
+| ```` ```js ````, ```` ```sql ```` ... | A highlighted code block with a copy button |
+| `> text` | A highlighted quote |
+| `> [!NOTE]`, `[!TIP]`, `[!IMPORTANT]`, `[!WARNING]` | A labelled callout |
+| `![caption](image.png)` | A picture that opens full size when clicked |
+| `[next](02-other-note.md)` | A link to that lesson |
+| A table | A scrollable table |
+
+Optional settings go at the top of the note:
+
+```yaml
+---
+title: A title different from the first heading
+lede: One sentence shown under the title.
+mins: 4               # reading time; worked out from the length if left out
+status: draft         # or: planned
+quiz:
+  - q: The question?
+    options: [First answer, Second answer]
+    answer: 1         # counts from 0
+    why: Shown when the reader picks the right one.
+---
+```
+
+## Deploy to Vercel
+
+Import the repository at https://vercel.com/new. Vercel detects Next.js; no
+settings are needed. Every page is built ahead of time from `content/`, so a
+push with a new note publishes it.
+
+## Layout
+
+| Path | What it is |
+|---|---|
+| `content/` | The notes and their pictures |
+| `app/` | Pages: the overview (`page.tsx`) and a lesson (`learn/[section]/[lesson]`) |
+| `components/` | The frame, the markdown renderer, diagrams, quiz, progress |
+| `lib/content.ts` | Reads `content/` into sections and lessons |
+| `public/logos/` | Brand logos (from simple-icons) |
+| `public/icons/` | Section icons |
+
+Progress and the light or dark theme are stored in the browser only.
