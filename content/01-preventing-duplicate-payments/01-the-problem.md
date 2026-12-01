@@ -26,6 +26,40 @@ Start with the simplest possible setup: a mobile app on one side, an API on the
 other. It sounds easy right up until you realise how many ways there are to get
 it wrong.
 
+Press play and watch where the money goes.
+
+```flow
+{
+  "title": "One tap, one lost response, two charges",
+  "counter": { "label": "Customer charged", "prefix": "$", "expected": 50 },
+  "actors": [
+    { "id": "phone", "label": "Mobile app", "icon": "phone" },
+    { "id": "api", "label": "Payment API", "icon": "server" },
+    { "id": "psp", "label": "Payment processor", "icon": "bank" }
+  ],
+  "steps": [
+    { "title": "The user taps Pay $50.", "text": "One tap. The app shows a spinner.", "focus": "phone",
+      "status": { "phone": { "text": "Waiting…", "tone": "info" } } },
+    { "title": "The request reaches the API.", "text": "It leaves the phone and arrives safely.", "from": "phone", "to": "api", "label": "POST /payments",
+      "status": { "api": { "text": "Processing", "tone": "info" } } },
+    { "title": "The processor charges $50.", "text": "The API calls the payment processor, and the charge goes through.", "from": "api", "to": "psp", "label": "Charge $50", "count": 50,
+      "status": { "psp": { "text": "Charged $50", "tone": "ok" } } },
+    { "title": "Success comes back to the API.", "text": "As far as the server knows, the payment is done.", "from": "psp", "to": "api", "label": "Success",
+      "status": { "api": { "text": "Payment succeeded", "tone": "ok" } } },
+    { "title": "The response never arrives.", "text": "The network dropped. The server believes the payment succeeded. The phone knows nothing.", "from": "api", "to": "phone", "label": "200 OK", "lost": true,
+      "status": { "phone": { "text": "Still spinning…", "tone": "warn" } } },
+    { "title": "The user taps Pay $50 again.", "text": "No receipt, no success message. They do what anyone would do.", "focus": "phone",
+      "status": { "phone": { "text": "Retrying", "tone": "warn" } } },
+    { "title": "The API sees a brand new request.", "text": "Nothing tells it this is a retry, and it has no protection.", "from": "phone", "to": "api", "label": "POST /payments",
+      "status": { "api": { "text": "Processing again", "tone": "warn" } } },
+    { "title": "The processor charges another $50.", "text": "The customer has now paid $100 for a $50 purchase.", "from": "api", "to": "psp", "label": "Charge $50", "count": 100,
+      "status": { "psp": { "text": "Charged $50 twice", "tone": "bad" } } },
+    { "title": "This time the response arrives.", "text": "The phone shows one receipt for $50. The bank statement shows two charges.", "from": "api", "to": "phone", "label": "200 OK",
+      "status": { "phone": { "text": "Receipt: $50", "tone": "ok" }, "api": { "text": "Two payments saved", "tone": "bad" } } }
+  ]
+}
+```
+
 A user opens the app and taps **Pay $50**.
 
 1. The request leaves the phone and reaches the payment API.

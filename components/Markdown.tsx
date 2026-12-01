@@ -6,6 +6,7 @@ import remarkGfm from 'remark-gfm';
 import rehypeHighlight from 'rehype-highlight';
 import rehypeSlug from 'rehype-slug';
 import CopyButton from './CopyButton';
+import Flow from './Flow';
 import Mermaid from './Mermaid';
 import ZoomImage from './ZoomImage';
 
@@ -71,7 +72,7 @@ export default function Markdown({ children, assetBase, links }: Props) {
   return (
     <ReactMarkdown
       remarkPlugins={[remarkGfm, remarkCallouts]}
-      rehypePlugins={[rehypeSlug, [rehypeHighlight, { plainText: ['mermaid', 'text'] }]]}
+      rehypePlugins={[rehypeSlug, [rehypeHighlight, { plainText: ['mermaid', 'flow', 'text'] }]]}
       components={{
         pre({ node, children }) {
           const code: any = node?.children?.[0];
@@ -79,6 +80,13 @@ export default function Markdown({ children, assetBase, links }: Props) {
           const lang = classes.find((c) => String(c).startsWith('language-'))?.slice(9) ?? '';
           const text = toText(code).replace(/\n$/, '');
           if (lang === 'mermaid') return <Mermaid chart={text} />;
+          if (lang === 'flow') {
+            try {
+              return <Flow spec={JSON.parse(text)} />;
+            } catch (e) {
+              return <div className="callout gotcha plain"><div>This flow block is not valid JSON: {String(e)}</div></div>;
+            }
+          }
           const info = LANGS[lang] ?? { label: lang || 'Code' };
           return (
             <figure className="code">

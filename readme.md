@@ -44,6 +44,7 @@ For a new section, add a folder with a `section.json`:
 |---|---|
 | `# Heading` (the first one) | The lesson title |
 | ```` ```mermaid ```` | A drawn diagram |
+| ```` ```flow ```` | An animated walk-through with a play button. The format is at the top of `components/Flow.tsx`; `01-the-problem.md` has an example |
 | ```` ```js ````, ```` ```sql ```` ... | A highlighted code block with a copy button |
 | `> text` | A highlighted quote |
 | `> [!NOTE]`, `[!TIP]`, `[!IMPORTANT]`, `[!WARNING]` | A labelled callout |

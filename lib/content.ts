@@ -64,7 +64,8 @@ function readSection(dir: string): Section {
       // The first "# Heading" is the lesson title; it is shown in the page head.
       const h1 = content.match(/^\s*#\s+(.+?)\s*$/m);
       const body = h1 ? content.replace(h1[0], '') : content;
-      const words = body.split(/\s+/).length;
+      // Diagram and animation blocks are watched, not read: leave them out of the reading time.
+      const words = body.replace(/```(flow|mermaid)[\s\S]*?```/g, '').split(/\s+/).length;
       return {
         id: `${id}/${slug}`,
         href: `/learn/${id}/${slug}`,
