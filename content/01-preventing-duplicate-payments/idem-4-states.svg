@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 720" role="img" aria-label="An idempotency key is STARTED, COMPLETED or FAILED, and each state gives a second request a different answer">
+  <style>
+    text { font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", sans-serif; fill: #231c16; }
+    .m { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; }
+    .n { font-size: 21px; font-weight: 700; text-anchor: middle; letter-spacing: .04em; }
+    .d { font-size: 14px; text-anchor: middle; }
+    .l { font-size: 14px; font-weight: 600; }
+    .c { font-size: 14.5px; fill: #4a4239; }
+    .march { stroke-dasharray: 8 7; animation: march 1s linear infinite; }
+    .pulse { transform-box: fill-box; transform-origin: center; animation: pulse 2s ease-in-out infinite; }
+    @keyframes march { to { stroke-dashoffset: -15; } }
+    @keyframes pulse { 50% { transform: scale(1.35); opacity: .35; } }
+    @media (prefers-reduced-motion: reduce) { .march, .pulse { animation: none; } }
+  </style>
+  <defs>
+    <marker id="ink" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#231c16"/></marker>
+    <marker id="ok" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#2b7a4b"/></marker>
+    <marker id="bad" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#c0283a"/></marker>
+    <marker id="vio" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#6d3fd1"/></marker>
+  </defs>
+  <rect width="1200" height="720" fill="#ffffff"/>
+  <text x="50" y="52" font-size="23" font-weight="700">Every key is in exactly one of three states</text>
+
+  <!-- entry -->
+  <circle cx="74" cy="235" r="9" fill="#231c16"/>
+  <path d="M86 235H244" stroke="#231c16" stroke-width="2.500" marker-end="url(#ink)"/>
+  <text x="165" y="222" class="l" text-anchor="middle">first request</text>
+  <text x="165" y="258" font-size="13" text-anchor="middle" class="m" style="fill:#6d635a">SET … NX wins</text>
+
+  <!-- STARTED -->
+  <rect x="250" y="180" width="240" height="110" rx="22" fill="#fff4d6" stroke="#b97500" stroke-width="2.500"/>
+  <circle class="pulse" cx="282" cy="218" r="6" fill="#b97500"/>
+  <text x="370" y="226" class="n" style="fill:#7a5000">STARTED</text>
+  <text x="370" y="254" class="d" style="fill:#7a5000">one request owns the key</text>
+  <text x="370" y="273" class="d" style="fill:#7a5000">and is charging right now</text>
+
+  <!-- COMPLETED (final: double border) -->
+  <rect x="820" y="84" width="260" height="116" rx="22" fill="#e5f4ea" stroke="#2b7a4b" stroke-width="2.500"/>
+  <rect x="827" y="91" width="246" height="102" rx="16" fill="none" stroke="#2b7a4b" stroke-width="1.500"/>
+  <text x="950" y="133" class="n" style="fill:#1f5c38">COMPLETED</text>
+  <text x="950" y="160" class="d" style="fill:#1f5c38">the response is saved</text>
+  <text x="950" y="179" class="d" style="fill:#1f5c38">the end: it never runs again</text>
+
+  <!-- FAILED -->
+  <rect x="820" y="290" width="260" height="110" rx="22" fill="#fdeaec" stroke="#c0283a" stroke-width="2.500"/>
+  <text x="950" y="336" class="n" style="fill:#8f1c2a">FAILED</text>
+  <text x="950" y="363" class="d" style="fill:#8f1c2a">a temporary error stopped it</text>
+  <text x="950" y="382" class="d" style="fill:#8f1c2a">nothing was charged</text>
+
+  <!-- transitions -->
+  <path d="M490 213C620 213 680 142 814 142" fill="none" stroke="#2b7a4b" stroke-width="2.500" marker-end="url(#ok)"/>
+  <text x="500" y="128" class="l" style="fill:#1f5c38">the charge succeeded</text>
+  <text x="500" y="148" font-size="13.500" style="fill:#1f5c38">save the full response</text>
+
+  <path d="M490 257C620 257 680 345 814 345" fill="none" stroke="#c0283a" stroke-width="2.500" marker-end="url(#bad)"/>
+  <text x="520" y="322" class="l" style="fill:#8f1c2a">a temporary error</text>
+  <text x="520" y="342" font-size="13.500" style="fill:#8f1c2a">timeout, processor is down</text>
+
+  <path class="march" d="M950 400C950 478 370 478 370 296" fill="none" stroke="#6d3fd1" stroke-width="2.500" marker-end="url(#vio)"/>
+  <rect x="560" y="432" width="200" height="30" rx="15" fill="#f0eaff" stroke="#6d3fd1"/>
+  <text x="660" y="452" class="l" text-anchor="middle" style="fill:#4c2a9c">retry with the same key</text>
+
+  <!-- what a second request gets -->
+  <path d="M50 506H1150" stroke="#e4dccf" stroke-width="1.500"/>
+  <text x="50" y="544" font-size="18" font-weight="700">A second request arrives with the same key. What does it get?</text>
+
+  <rect x="50" y="566" width="350" height="124" rx="14" fill="#fff4d6" stroke="#b97500" stroke-width="1.500"/>
+  <text x="72" y="596" font-size="13" font-weight="700" style="fill:#7a5000">KEY IS STARTED</text>
+  <text x="72" y="631" font-size="23" font-weight="700" class="m" style="fill:#7a5000">409 Conflict</text>
+  <text x="72" y="664" class="c">Still processing. Ask again in a moment.</text>
+
+  <rect x="425" y="566" width="350" height="124" rx="14" fill="#e5f4ea" stroke="#2b7a4b" stroke-width="1.500"/>
+  <text x="447" y="596" font-size="13" font-weight="700" style="fill:#1f5c38">KEY IS COMPLETED</text>
+  <text x="447" y="631" font-size="23" font-weight="700" class="m" style="fill:#1f5c38">200 OK</text>
+  <text x="447" y="664" class="c">The saved response, receipt and all.</text>
+
+  <rect x="800" y="566" width="350" height="124" rx="14" fill="#fdeaec" stroke="#c0283a" stroke-width="1.500"/>
+  <text x="822" y="596" font-size="13" font-weight="700" style="fill:#8f1c2a">KEY IS FAILED</text>
+  <text x="822" y="631" font-size="23" font-weight="700" style="fill:#8f1c2a">It runs the payment</text>
+  <text x="822" y="664" class="c">This request takes the key and tries again.</text>
+</svg>

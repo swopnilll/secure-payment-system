@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 650" role="img" aria-label="Saving only a flag breaks the app on a retry. Saving the full response gives the retry the same receipt.">
+  <style>
+    text { font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", sans-serif; fill: #231c16; }
+    .m { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; }
+    .col { font-size: 13px; font-weight: 700; letter-spacing: .06em; fill: #6d635a; }
+    .cd { font-size: 13px; fill: #efe7dd; }
+    .cm { font-size: 12px; fill: #b9ada0; }
+    .march { stroke-dasharray: 7 6; animation: march 1s linear infinite; }
+    @keyframes march { to { stroke-dashoffset: -13; } }
+    @media (prefers-reduced-motion: reduce) { .march { animation: none; } }
+  </style>
+  <defs>
+    <marker id="bad" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#c0283a"/></marker>
+    <marker id="ok" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#2b7a4b"/></marker>
+  </defs>
+  <rect width="1200" height="650" fill="#ffffff"/>
+  <text x="50" y="52" font-size="23" font-weight="700">Why save the whole response, and not just a flag?</text>
+
+  <text x="50" y="96" class="col">WHAT REDIS SAVED</text>
+  <text x="450" y="96" class="col">WHAT THE RETRY GETS BACK</text>
+  <g transform="translate(-26 0)"><text x="890" y="96" class="col">WHAT THE USER SEES</text></g>
+
+  <!-- row 1: flag only -->
+  <rect x="50" y="112" width="1100" height="222" rx="16" fill="#fdeaec" fill-opacity=".55" stroke="#c0283a" stroke-width="1.500"/>
+  <rect x="70" y="128" width="112" height="26" rx="13" fill="#c0283a"/>
+  <text x="126" y="146" font-size="12.500" font-weight="700" text-anchor="middle" style="fill:#ffffff">Only a flag</text>
+
+  <rect x="70" y="166" width="320" height="148" rx="12" fill="#1e1a17"/>
+  <text x="88" y="192" class="m cm">idem:u_81:7c9e…0ae7</text>
+  <text x="88" y="232" class="m cd" style="fill:#a8d08d">"done"</text>
+
+  <path class="march" d="M396 240H442" stroke="#c0283a" stroke-width="2.500" marker-end="url(#bad)"/>
+  <rect x="450" y="166" width="340" height="148" rx="12" fill="#1e1a17"/>
+  <text x="468" y="192" class="m cm">200 OK</text>
+  <text x="468" y="232" class="m cd">{ "message": <tspan style="fill:#a8d08d">"already paid"</tspan> }</text>
+  <text x="468" y="290" font-size="12.500" style="fill:#ff9aa5">No transactionId. No receiptUrl.</text>
+
+  <path class="march" d="M796 240H846" stroke="#c0283a" stroke-width="2.500" marker-end="url(#bad)"/>
+  <g transform="translate(-26 0)"><rect x="890" y="128" width="130" height="194" rx="20" fill="#ffffff" stroke="#231c16" stroke-width="2.500"/></g>
+  <g transform="translate(-26 0)"><rect x="898" y="136" width="114" height="178" rx="14" fill="#faf7f2"/></g>
+  <g transform="translate(-26 0)"><circle cx="955" cy="190" r="20" fill="#fdeaec" stroke="#c0283a" stroke-width="2.500"/></g>
+  <g transform="translate(-26 0)"><path d="M947 182l16 16M963 182l-16 16" stroke="#c0283a" stroke-width="3" stroke-linecap="round"/></g>
+  <g transform="translate(-26 0)"><text x="955" y="238" font-size="12.500" font-weight="700" text-anchor="middle">Something</text></g>
+  <g transform="translate(-26 0)"><text x="955" y="254" font-size="12.500" font-weight="700" text-anchor="middle">went wrong</text></g>
+  <g transform="translate(-26 0)"><text x="955" y="286" font-size="9.500" text-anchor="middle" class="m" style="fill:#c0283a">receiptUrl undefined</text></g>
+  <g transform="translate(-26 0)"><text x="1036" y="206" font-size="13.500" font-weight="700" style="fill:#8f1c2a">The app breaks.</text></g>
+  <g transform="translate(-26 0)"><text x="1036" y="228" font-size="13" style="fill:#8f1c2a">It was paid,</text></g>
+  <g transform="translate(-26 0)"><text x="1036" y="246" font-size="13" style="fill:#8f1c2a">but the user</text></g>
+  <g transform="translate(-26 0)"><text x="1036" y="264" font-size="13" style="fill:#8f1c2a">sees an error.</text></g>
+
+  <!-- row 2: full response -->
+  <rect x="50" y="354" width="1100" height="222" rx="16" fill="#e5f4ea" fill-opacity=".55" stroke="#2b7a4b" stroke-width="1.500"/>
+  <rect x="70" y="370" width="150" height="26" rx="13" fill="#2b7a4b"/>
+  <text x="145" y="388" font-size="12.500" font-weight="700" text-anchor="middle" style="fill:#ffffff">The full response</text>
+
+  <rect x="70" y="408" width="320" height="148" rx="12" fill="#1e1a17"/>
+  <text x="88" y="434" class="m cm">idem:u_81:7c9e…0ae7</text>
+  <text x="88" y="464" class="m cd">{ "state": <tspan style="fill:#a8d08d">"COMPLETED"</tspan>,</text>
+  <text x="88" y="486" class="m cd" xml:space="preserve">  "httpStatus": <tspan style="fill:#e6b3ff">200</tspan>,</text>
+  <text x="88" y="508" class="m cd" xml:space="preserve">  "body": { …the receipt… }</text>
+  <text x="88" y="530" class="m cd">}</text>
+
+  <path class="march" d="M396 482H442" stroke="#2b7a4b" stroke-width="2.500" marker-end="url(#ok)"/>
+  <rect x="450" y="408" width="340" height="148" rx="12" fill="#1e1a17"/>
+  <text x="468" y="434" class="m cm">200 OK</text>
+  <text x="468" y="462" class="m cd">{ "status": <tspan style="fill:#a8d08d">"succeeded"</tspan>,</text>
+  <text x="468" y="483" class="m cd" xml:space="preserve">  "transactionId": <tspan style="fill:#a8d08d">"txn_8f3k2"</tspan>,</text>
+  <text x="468" y="504" class="m cd" xml:space="preserve">  "receiptUrl": <tspan style="fill:#a8d08d">"https://…/r/8f3k2"</tspan>,</text>
+  <text x="468" y="525" class="m cd" xml:space="preserve">  "amount": <tspan style="fill:#e6b3ff">5000</tspan>,</text>
+  <text x="468" y="546" class="m cd" xml:space="preserve">  "currency": <tspan style="fill:#a8d08d">"usd"</tspan> }</text>
+
+  <path class="march" d="M796 482H846" stroke="#2b7a4b" stroke-width="2.500" marker-end="url(#ok)"/>
+  <g transform="translate(-26 0)"><rect x="890" y="370" width="130" height="194" rx="20" fill="#ffffff" stroke="#231c16" stroke-width="2.500"/></g>
+  <g transform="translate(-26 0)"><rect x="898" y="378" width="114" height="178" rx="14" fill="#faf7f2"/></g>
+  <g transform="translate(-26 0)"><circle cx="955" cy="426" r="20" fill="#e5f4ea" stroke="#2b7a4b" stroke-width="2.500"/></g>
+  <g transform="translate(-26 0)"><path d="M946 426l6 7 12-14" fill="none" stroke="#2b7a4b" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></g>
+  <g transform="translate(-26 0)"><text x="955" y="470" font-size="12.500" font-weight="700" text-anchor="middle">Payment</text></g>
+  <g transform="translate(-26 0)"><text x="955" y="486" font-size="12.500" font-weight="700" text-anchor="middle">successful</text></g>
+  <g transform="translate(-26 0)"><text x="955" y="510" font-size="13" text-anchor="middle">$50.00</text></g>
+  <g transform="translate(-26 0)"><text x="955" y="536" font-size="11.500" text-anchor="middle" text-decoration="underline" style="fill:#1668b8">View receipt</text></g>
+  <g transform="translate(-26 0)"><text x="1036" y="448" font-size="13.500" font-weight="700" style="fill:#1f5c38">Same receipt</text></g>
+  <g transform="translate(-26 0)"><text x="1036" y="470" font-size="13" style="fill:#1f5c38">as the first</text></g>
+  <g transform="translate(-26 0)"><text x="1036" y="488" font-size="13" style="fill:#1f5c38">time. Nobody</text></g>
+  <g transform="translate(-26 0)"><text x="1036" y="506" font-size="13" style="fill:#1f5c38">can tell it was</text></g>
+  <g transform="translate(-26 0)"><text x="1036" y="524" font-size="13" style="fill:#1f5c38">a retry.</text></g>
+
+  <rect x="50" y="592" width="1100" height="44" rx="12" fill="#e6f1fb"/>
+  <text x="600" y="619" font-size="14.500" text-anchor="middle" style="fill:#0f4c8a">The client cannot tell the first request from a retry. That is what idempotent means.</text>
+</svg>

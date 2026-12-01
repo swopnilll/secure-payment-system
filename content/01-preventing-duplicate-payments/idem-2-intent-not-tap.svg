@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 500" role="img" aria-label="A double tap and an automatic retry reuse the same key. A second order gets a new key.">
+  <style>
+    text { font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", sans-serif; fill: #231c16; }
+    .m { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; }
+    .mu { fill: #6d635a; }
+    .t { font-size: 18px; font-weight: 700; }
+    .s { font-size: 13.5px; fill: #6d635a; }
+    .r { font-size: 13.5px; font-weight: 700; }
+    .p { font-size: 12.5px; fill: #6d635a; }
+    .k { font-size: 12px; text-anchor: middle; }
+  </style>
+  <rect width="1200" height="500" fill="#ffffff"/>
+  <text x="50" y="52" font-size="23" font-weight="700">The key belongs to the intent, not to the tap</text>
+
+  <!-- card 1: double tap -->
+  <rect x="50" y="84" width="350" height="320" rx="16" fill="#ffffff" stroke="#d5cec2" stroke-width="1.5"/>
+  <text x="74" y="124" class="t">A double tap</text>
+  <text x="74" y="147" class="s">Two requests, a few milliseconds apart.</text>
+  <rect x="74" y="168" width="302" height="46" rx="10" fill="#faf7f2" stroke="#e4dccf"/>
+  <text x="90" y="196" class="r">Tap 1</text>
+  <text x="142" y="196" class="p m">POST /payments</text>
+  <rect x="262" y="178" width="102" height="26" rx="13" fill="#fdeede" stroke="#c2410c"/>
+  <text x="313" y="196" class="k m" style="fill:#9a3412">7c9e…0ae7</text>
+  <rect x="74" y="224" width="302" height="46" rx="10" fill="#faf7f2" stroke="#e4dccf"/>
+  <text x="90" y="252" class="r">Tap 2</text>
+  <text x="142" y="252" class="p m">POST /payments</text>
+  <rect x="262" y="234" width="102" height="26" rx="13" fill="#fdeede" stroke="#c2410c"/>
+  <text x="313" y="252" class="k m" style="fill:#9a3412">7c9e…0ae7</text>
+  <rect x="74" y="290" width="302" height="92" rx="10" fill="#e5f4ea"/>
+  <text x="92" y="318" font-size="14.500" font-weight="700" style="fill:#1f5c38">Same intent, same key</text>
+  <text x="92" y="340" font-size="13.500" style="fill:#1f5c38">Only one request gets through.</text>
+  <text x="92" y="364" font-size="14.500" font-weight="700" style="fill:#1f5c38">Charged once: $50</text>
+
+  <!-- card 2: retry -->
+  <rect x="425" y="84" width="350" height="320" rx="16" fill="#ffffff" stroke="#d5cec2" stroke-width="1.5"/>
+  <text x="449" y="124" class="t">A lost response</text>
+  <text x="449" y="147" class="s">The app waits, then tries again by itself.</text>
+  <rect x="449" y="168" width="302" height="46" rx="10" fill="#faf7f2" stroke="#e4dccf"/>
+  <text x="465" y="196" class="r">Try 1</text>
+  <text x="517" y="196" class="p m">POST /payments</text>
+  <rect x="637" y="178" width="102" height="26" rx="13" fill="#fdeede" stroke="#c2410c"/>
+  <text x="688" y="196" class="k m" style="fill:#9a3412">7c9e…0ae7</text>
+  <rect x="449" y="224" width="302" height="46" rx="10" fill="#faf7f2" stroke="#e4dccf"/>
+  <text x="465" y="252" class="r">Retry</text>
+  <text x="517" y="252" class="p m">POST /payments</text>
+  <rect x="637" y="234" width="102" height="26" rx="13" fill="#fdeede" stroke="#c2410c"/>
+  <text x="688" y="252" class="k m" style="fill:#9a3412">7c9e…0ae7</text>
+  <rect x="449" y="290" width="302" height="92" rx="10" fill="#e5f4ea"/>
+  <text x="467" y="318" font-size="14.500" font-weight="700" style="fill:#1f5c38">Same intent, same key</text>
+  <text x="467" y="340" font-size="13.500" style="fill:#1f5c38">The retry gets the first result back.</text>
+  <text x="467" y="364" font-size="14.500" font-weight="700" style="fill:#1f5c38">Charged once: $50</text>
+
+  <!-- card 3: a second order -->
+  <rect x="800" y="84" width="350" height="320" rx="16" fill="#ffffff" stroke="#d5cec2" stroke-width="1.5"/>
+  <text x="824" y="124" class="t">A second order</text>
+  <text x="824" y="147" class="s">The same user buys something else.</text>
+  <rect x="824" y="168" width="302" height="46" rx="10" fill="#faf7f2" stroke="#e4dccf"/>
+  <text x="840" y="196" class="r">Order #1042</text>
+  <text x="936" y="196" class="p">$50</text>
+  <rect x="1012" y="178" width="102" height="26" rx="13" fill="#fdeede" stroke="#c2410c"/>
+  <text x="1063" y="196" class="k m" style="fill:#9a3412">7c9e…0ae7</text>
+  <rect x="824" y="224" width="302" height="46" rx="10" fill="#faf7f2" stroke="#e4dccf"/>
+  <text x="840" y="252" class="r">Order #1043</text>
+  <text x="936" y="252" class="p">$20</text>
+  <rect x="1012" y="234" width="102" height="26" rx="13" fill="#f0eaff" stroke="#6d3fd1"/>
+  <text x="1063" y="252" class="k m" style="fill:#4c2a9c">1b4f…c2a1</text>
+  <rect x="824" y="290" width="302" height="92" rx="10" fill="#f0eaff"/>
+  <text x="842" y="318" font-size="14.500" font-weight="700" style="fill:#4c2a9c">New intent, new key</text>
+  <text x="842" y="340" font-size="13.500" style="fill:#4c2a9c">Each order is its own payment.</text>
+  <text x="842" y="364" font-size="14.500" font-weight="700" style="fill:#4c2a9c">Charged twice, correctly: $50 + $20</text>
+
+  <rect x="50" y="424" width="1100" height="50" rx="12" fill="#e6f1fb"/>
+  <text x="600" y="454" font-size="14.500" text-anchor="middle" style="fill:#0f4c8a">A key names the purchase the user wants to make. How many requests it takes to get there does not matter.</text>
+</svg>

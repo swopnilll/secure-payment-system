@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 540" role="img" aria-label="A version 4 UUID has 122 random bits, which makes two equal keys practically impossible">
+  <style>
+    text { font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", sans-serif; fill: #231c16; }
+    .m { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; }
+    .c { font-size: 14.5px; fill: #4a4239; }
+  </style>
+  <rect width="1200" height="540" fill="#ffffff"/>
+  <text x="50" y="52" font-size="23" font-weight="700">Where the key comes from: a version 4 UUID</text>
+
+  <rect x="50" y="80" width="1100" height="190" rx="16" fill="#faf7f2" stroke="#e4dccf"/>
+  <text x="600" y="116" font-size="15" text-anchor="middle" style="fill:#6d635a">Every other digit is random: <tspan font-weight="700" style="fill:#231c16">122 random bits</tspan> in total</text>
+  <path d="M168 130H1032" stroke="#c9c1b4" stroke-width="1.500"/>
+  <path d="M168 124V136M1032 124V136" stroke="#c9c1b4" stroke-width="1.500"/>
+  <rect x="502" y="143" width="28" height="46" rx="5" fill="#fdeede" stroke="#c2410c"/>
+  <rect x="622" y="143" width="28" height="46" rx="5" fill="#e6f1fb" stroke="#1668b8"/>
+  <text x="168 192 216 240 264 288 312 336 360 384 408 432 456 480 504 528 552 576 600 624 648 672 696 720 744 768 792 816 840 864 888 912 936 960 984 1008" y="180" font-size="40" class="m">7c9e6679-7425-<tspan font-weight="700" style="fill:#c2410c">4</tspan>0de-<tspan font-weight="700" style="fill:#1668b8">9</tspan>44b-e07fc1f90ae7</text>
+  <path d="M516 191V216" stroke="#c2410c" stroke-width="2"/>
+  <path d="M636 191V216" stroke="#1668b8" stroke-width="2"/>
+  <text x="524" y="238" font-size="14.500" text-anchor="end" style="fill:#9a3412">always 4: "this is a random UUID"</text>
+  <text x="628" y="238" font-size="14.500" style="fill:#0f4c8a">always 8, 9, a or b: the layout marker</text>
+
+  <!-- tile 1 -->
+  <rect x="50" y="296" width="350" height="214" rx="16" fill="#ffffff" stroke="#d5cec2" stroke-width="1.500"/>
+  <text x="76" y="352" font-size="36" font-weight="700" style="fill:#c2410c">5.3 × 10³⁶</text>
+  <text x="76" y="386" font-size="15.500" font-weight="700">possible keys</text>
+  <text x="76" y="418" class="c">The random bits come from the</text>
+  <text x="76" y="440" class="c">operating system's secure random</text>
+  <text x="76" y="462" class="c">generator, not from Math.random().</text>
+
+  <!-- tile 2 -->
+  <rect x="425" y="296" width="350" height="214" rx="16" fill="#ffffff" stroke="#d5cec2" stroke-width="1.500"/>
+  <text x="451" y="352" font-size="36" font-weight="700" style="fill:#2b7a4b">86 years</text>
+  <text x="451" y="386" font-size="15.500" font-weight="700">before a repeat is even likely</text>
+  <text x="451" y="418" class="c">Make 1 billion keys every second.</text>
+  <text x="451" y="440" class="c">After 86 years there is a 50% chance</text>
+  <text x="451" y="462" class="c">that two of them are the same.</text>
+
+  <!-- tile 3 -->
+  <rect x="800" y="296" width="350" height="214" rx="16" fill="#ffffff" stroke="#d5cec2" stroke-width="1.500"/>
+  <text x="826" y="350" font-size="25" font-weight="700" class="m" style="fill:#6d3fd1">idem:{userId}:{key}</text>
+  <text x="826" y="386" font-size="15.500" font-weight="700">and the server adds the user</text>
+  <text x="826" y="418" class="c">Every key is filed under the user</text>
+  <text x="826" y="440" class="c">who sent it. Two users can send the</text>
+  <text x="826" y="462" class="c">same key and never meet.</text>
+</svg>

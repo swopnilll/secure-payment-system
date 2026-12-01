@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 456" role="img" aria-label="Recap: a key for every intent, three states, one winner with SET NX, and a saved response">
+  <style>
+    text { font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", sans-serif; fill: #231c16; }
+    .m { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; }
+    .t { font-size: 17px; font-weight: 700; }
+    .c { font-size: 13.5px; fill: #4a4239; }
+    .b { font-size: 15px; font-weight: 700; text-anchor: middle; fill: #ffffff; }
+    .x { font-size: 11.5px; font-weight: 700; text-anchor: middle; }
+  </style>
+  <rect width="1200" height="456" fill="#ffffff"/>
+  <text x="50" y="52" font-size="23" font-weight="700">Recap: four pieces, one payment</text>
+
+  <!-- 1 -->
+  <rect x="50" y="84" width="262" height="278" rx="16" fill="#ffffff" stroke="#d5cec2" stroke-width="1.500"/>
+  <circle cx="84" cy="120" r="16" fill="#c2410c"/><text x="84" y="125" class="b" style="fill:#ffffff">1</text>
+  <text x="110" y="126" class="t">A key per intent</text>
+  <rect x="70" y="152" width="222" height="112" rx="12" fill="#fdeede"/>
+  <text x="181" y="192" font-size="12.500" text-anchor="middle" class="m" style="fill:#9a3412">Idempotency-Key</text>
+  <rect x="96" y="206" width="170" height="32" rx="16" fill="#ffffff" stroke="#c2410c"/>
+  <text x="181" y="227" font-size="13" text-anchor="middle" class="m" style="fill:#9a3412">7c9e6679-…-0ae7</text>
+  <text x="70" y="298" class="c">The app makes one UUID for</text>
+  <text x="70" y="319" class="c">each purchase and sends it</text>
+  <text x="70" y="340" class="c">with every attempt.</text>
+
+  <!-- 2 -->
+  <rect x="329" y="84" width="262" height="278" rx="16" fill="#ffffff" stroke="#d5cec2" stroke-width="1.500"/>
+  <circle cx="363" cy="120" r="16" fill="#b97500"/><text x="363" y="125" class="b" style="fill:#ffffff">2</text>
+  <text x="389" y="126" class="t">Three states</text>
+  <rect x="349" y="152" width="222" height="112" rx="12" fill="#faf7f2"/>
+  <rect x="361" y="192" width="78" height="30" rx="15" fill="#fff4d6" stroke="#b97500"/>
+  <text x="400" y="212" class="x" style="fill:#7a5000">STARTED</text>
+  <rect x="471" y="166" width="90" height="30" rx="15" fill="#e5f4ea" stroke="#2b7a4b"/>
+  <text x="516" y="186" class="x" style="fill:#1f5c38">COMPLETED</text>
+  <rect x="471" y="220" width="90" height="30" rx="15" fill="#fdeaec" stroke="#c0283a"/>
+  <text x="516" y="240" class="x" style="fill:#8f1c2a">FAILED</text>
+  <path d="M441 201L467 185" stroke="#2b7a4b" stroke-width="2"/><path d="M469 184l-8 1 4 6z" fill="#2b7a4b"/>
+  <path d="M441 213L467 230" stroke="#c0283a" stroke-width="2"/><path d="M469 231l-8-1 4-6z" fill="#c0283a"/>
+  <text x="349" y="298" class="c">The server always knows where</text>
+  <text x="349" y="319" class="c">a key is, so it always knows</text>
+  <text x="349" y="340" class="c">what to answer.</text>
+
+  <!-- 3 -->
+  <rect x="608" y="84" width="262" height="278" rx="16" fill="#ffffff" stroke="#d5cec2" stroke-width="1.500"/>
+  <circle cx="642" cy="120" r="16" fill="#6d3fd1"/><text x="642" y="125" class="b" style="fill:#ffffff">3</text>
+  <text x="668" y="126" class="t">SET NX: one winner</text>
+  <rect x="628" y="152" width="222" height="112" rx="12" fill="#f0eaff"/>
+  <rect x="644" y="170" width="54" height="76" rx="10" fill="#e5f4ea" stroke="#2b7a4b"/>
+  <text x="671" y="198" class="x" style="fill:#1f5c38">A</text>
+  <path d="M662 220l6 7 12-14" fill="none" stroke="#2b7a4b" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="712" y="170" width="54" height="76" rx="10" fill="#fdeaec" stroke="#c0283a"/>
+  <text x="739" y="198" class="x" style="fill:#8f1c2a">B</text>
+  <path d="M731 213l16 16M747 213l-16 16" stroke="#c0283a" stroke-width="3" stroke-linecap="round"/>
+  <rect x="780" y="170" width="54" height="76" rx="10" fill="#fdeaec" stroke="#c0283a"/>
+  <text x="807" y="198" class="x" style="fill:#8f1c2a">C</text>
+  <path d="M799 213l16 16M815 213l-16 16" stroke="#c0283a" stroke-width="3" stroke-linecap="round"/>
+  <text x="628" y="298" class="c">Redis checks and writes in one</text>
+  <text x="628" y="319" class="c">command. There is no gap, so</text>
+  <text x="628" y="340" class="c">there is no race.</text>
+
+  <!-- 4 -->
+  <rect x="887" y="84" width="262" height="278" rx="16" fill="#ffffff" stroke="#d5cec2" stroke-width="1.500"/>
+  <circle cx="921" cy="120" r="16" fill="#2b7a4b"/><text x="921" y="125" class="b" style="fill:#ffffff">4</text>
+  <text x="947" y="126" class="t">The saved response</text>
+  <rect x="907" y="152" width="222" height="112" rx="12" fill="#e5f4ea"/>
+  <rect x="923" y="170" width="86" height="76" rx="8" fill="#1e1a17"/>
+  <text x="966" y="196" font-size="11" text-anchor="middle" class="m" style="fill:#b9ada0">first time</text>
+  <text x="966" y="226" font-size="12.500" text-anchor="middle" class="m" style="fill:#a8d08d">200 {…}</text>
+  <text x="1018" y="216" font-size="20" font-weight="700" text-anchor="middle" style="fill:#1f5c38">=</text>
+  <rect x="1027" y="170" width="86" height="76" rx="8" fill="#1e1a17"/>
+  <text x="1070" y="196" font-size="11" text-anchor="middle" class="m" style="fill:#b9ada0">retry</text>
+  <text x="1070" y="226" font-size="12.500" text-anchor="middle" class="m" style="fill:#a8d08d">200 {…}</text>
+  <text x="907" y="298" class="c">A retry gets back exactly what</text>
+  <text x="907" y="319" class="c">the first request got: same</text>
+  <text x="907" y="340" class="c">status, same body.</text>
+
+  <rect x="50" y="380" width="1099" height="50" rx="12" fill="#231c16"/>
+  <text x="600" y="411" font-size="16" font-weight="700" text-anchor="middle" style="fill:#ffffff">Same key in, same result out. The customer is charged once.</text>
+</svg>
