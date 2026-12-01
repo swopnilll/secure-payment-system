@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 560" role="img" aria-label="Redis compared with a SQL database for idempotency keys: speed, durability, how one request wins, what a second request does, cleanup, and when to choose each">
+  <style>
+    text { font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", sans-serif; fill: #231c16; }
+    .m { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; }
+    .q { font-size: 14px; font-weight: 700; }
+    .a { font-size: 14.5px; }
+    .h { font-size: 19px; font-weight: 700; }
+  </style>
+  <rect width="1200" height="560" fill="#ffffff"/>
+  <text x="50" y="50" font-size="23" font-weight="700">Redis or the database? It is a trade-off</text>
+
+  <rect x="290" y="80" width="420" height="446" rx="16" fill="#fdeede" fill-opacity=".6" stroke="#c2410c" stroke-width="1.500"/>
+  <rect x="730" y="80" width="420" height="446" rx="16" fill="#e6f1fb" fill-opacity=".6" stroke="#1668b8" stroke-width="1.500"/>
+  <text x="314" y="118" class="h" style="fill:#9a3412">Redis</text>
+  <text x="374" y="118" font-size="13.500" style="fill:#9a3412">the last lesson</text>
+  <text x="754" y="118" class="h" style="fill:#0f4c8a">SQL database</text>
+  <text x="906" y="118" font-size="13.500" style="fill:#0f4c8a">this lesson</text>
+
+  <g stroke="#d5cec2" stroke-width="1.500">
+    <path d="M50 140H1150M50 204H1150M50 268H1150M50 332H1150M50 396H1150M50 460H1150"/>
+  </g>
+
+  <text x="50" y="178" class="q">Speed</text>
+  <text x="314" y="178" class="a"><tspan font-weight="700">Faster.</tspan> Everything is in memory.</text>
+  <text x="754" y="178" class="a"><tspan font-weight="700">Slower.</tspan> Every commit goes to disk.</text>
+
+  <text x="50" y="242" class="q">After a crash</text>
+  <text x="314" y="242" class="a">A key can be lost before it reaches disk.</text>
+  <text x="754" y="242" class="a"><tspan font-weight="700">A committed row is still there.</tspan></text>
+
+  <text x="50" y="306" class="q">How one request wins</text>
+  <text x="314" y="306" class="a m" font-size="13.500">SET key … NX</text>
+  <text x="754" y="306" class="a m" font-size="13.500">INSERT on the primary key</text>
+
+  <text x="50" y="362" class="q">A second request</text>
+  <text x="50" y="382" font-size="12.500" style="fill:#6d635a">while the first is running</text>
+  <text x="314" y="370" class="a">Gets 409 and asks again later.</text>
+  <text x="754" y="370" class="a">Waits, then gets the saved response.</text>
+
+  <text x="50" y="434" class="q">Cleaning up old keys</text>
+  <text x="314" y="434" class="a">Automatic: every key has an expiry.</text>
+  <text x="754" y="434" class="a">A scheduled job deletes old rows.</text>
+
+  <text x="50" y="498" class="q">Choose it when</text>
+  <text x="314" y="498" class="a" font-weight="700" style="fill:#9a3412">Volume and speed matter most.</text>
+  <text x="754" y="498" class="a" font-weight="700" style="fill:#0f4c8a">Losing a record is not acceptable.</text>
+</svg>

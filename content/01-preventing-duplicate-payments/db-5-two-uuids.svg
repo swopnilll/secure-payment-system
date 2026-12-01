@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 520" role="img" aria-label="Two UUIDs: the idempotency key is made by the app, the payment ID is made by the database">
+  <style>
+    text { font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", sans-serif; fill: #231c16; }
+    .m { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; }
+    .k { font-size: 12px; font-weight: 700; letter-spacing: .06em; fill: #6d635a; }
+    .v { font-size: 14.5px; }
+  </style>
+  <rect width="1200" height="520" fill="#ffffff"/>
+  <text x="50" y="50" font-size="23" font-weight="700">Two UUIDs, made in two places</text>
+
+  <!-- idempotency key -->
+  <rect x="50" y="84" width="535" height="330" rx="16" fill="#ffffff" stroke="#c2410c" stroke-width="2"/>
+  <rect x="50" y="84" width="535" height="84" rx="16" fill="#fdeede"/>
+  <rect x="50" y="140" width="535" height="28" fill="#fdeede"/>
+  <g fill="none" stroke="#c2410c" stroke-width="2.500" stroke-linecap="round"><rect x="80" y="102" width="28" height="48" rx="6"/><path d="M90 142h8"/></g>
+  <text x="126" y="120" font-size="19" font-weight="700" style="fill:#9a3412">The idempotency key</text>
+  <text x="126" y="146" font-size="13.500" class="m" style="fill:#9a3412">7c9e6679-7425-40de-944b-e07fc1f90ae7</text>
+  <text x="76" y="202" class="k">MADE BY</text>
+  <text x="216" y="202" class="v">The app: <tspan class="m" font-size="13.500">crypto.randomUUID()</tspan></text>
+  <text x="76" y="242" class="k">WHEN</text>
+  <text x="216" y="242" class="v">The ready-to-pay screen opens</text>
+  <text x="76" y="282" class="k">IT NAMES</text>
+  <text x="216" y="282" class="v">The <tspan font-weight="700">intent</tspan> to pay</text>
+  <text x="76" y="322" class="k">ON A RETRY</text>
+  <text x="216" y="322" class="v">The same one is sent again</text>
+  <text x="76" y="362" class="k">STORED IN</text>
+  <text x="216" y="362" class="v m" font-size="13.500">idempotency_keys.key</text>
+  <text x="76" y="396" font-size="12.500" style="fill:#6d635a">It exists before the server has heard of the payment.</text>
+
+  <!-- payment id -->
+  <rect x="615" y="84" width="535" height="330" rx="16" fill="#ffffff" stroke="#1668b8" stroke-width="2"/>
+  <rect x="615" y="84" width="535" height="84" rx="16" fill="#e6f1fb"/>
+  <rect x="615" y="140" width="535" height="28" fill="#e6f1fb"/>
+  <g fill="none" stroke="#1668b8" stroke-width="2.500"><ellipse cx="659" cy="110" rx="17" ry="7"/><path d="M642 110v32c0 3.900 7.600 7 17 7s17-3.100 17-7v-32M642 126c0 3.900 7.600 7 17 7s17-3.100 17-7"/></g>
+  <text x="691" y="120" font-size="19" font-weight="700" style="fill:#0f4c8a">The payment ID</text>
+  <text x="691" y="146" font-size="13.500" class="m" style="fill:#0f4c8a">6b483b56-e396-4295-a2da-50fffa528e67</text>
+  <text x="641" y="202" class="k">MADE BY</text>
+  <text x="781" y="202" class="v">The database: <tspan class="m" font-size="13.500">gen_random_uuid()</tspan></text>
+  <text x="641" y="242" class="k">WHEN</text>
+  <text x="781" y="242" class="v">The payment row is inserted</text>
+  <text x="641" y="282" class="k">IT NAMES</text>
+  <text x="781" y="282" class="v">The payment that <tspan font-weight="700">happened</tspan></text>
+  <text x="641" y="322" class="k">ON A RETRY</text>
+  <text x="781" y="322" class="v">No new one is made</text>
+  <text x="641" y="362" class="k">STORED IN</text>
+  <text x="781" y="362" class="v m" font-size="13.500">payments.id</text>
+  <text x="641" y="396" font-size="12.500" style="fill:#6d635a">The app receives it as transactionId in the response.</text>
+
+  <rect x="50" y="436" width="1100" height="58" rx="12" fill="#e6f1fb"/>
+  <text x="72" y="461" font-size="14.500" font-weight="700" style="fill:#0f4c8a">Why can the database not make the key too?</text>
+  <text x="72" y="482" font-size="14" style="fill:#0f4c8a">The server sees every request as new. Only the app knows that two requests are the same purchase, so the app must name it.</text>
+</svg>

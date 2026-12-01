@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 520" role="img" aria-label="A transaction writes the key, the payment and the response together. After COMMIT all three exist. After ROLLBACK or a crash none of them exist.">
+  <style>
+    text { font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", sans-serif; fill: #231c16; }
+    .m { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; }
+    .w { font-size: 14px; }
+    .r { font-size: 13.5px; font-weight: 600; }
+    .march { stroke-dasharray: 7 6; animation: march 1s linear infinite; }
+    @keyframes march { to { stroke-dashoffset: -13; } }
+    @media (prefers-reduced-motion: reduce) { .march { animation: none; } }
+  </style>
+  <defs>
+    <marker id="ok" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#2b7a4b"/></marker>
+    <marker id="bad" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#c0283a"/></marker>
+  </defs>
+  <rect width="1200" height="520" fill="#ffffff"/>
+  <text x="50" y="50" font-size="23" font-weight="700">One transaction: all of it, or none of it</text>
+
+  <!-- the transaction -->
+  <rect x="50" y="84" width="440" height="330" rx="16" fill="#1e1a17"/>
+  <text x="76" y="122" font-size="15" font-weight="700" class="m" style="fill:#ff9e64">BEGIN</text>
+  <path d="M84 138V352" stroke="#5a5048" stroke-width="2"/>
+  <circle cx="84" cy="176" r="13" fill="#efe7dd"/><text x="84" y="181" font-size="13" font-weight="700" text-anchor="middle">1</text>
+  <text x="110" y="172" class="w" style="fill:#efe7dd">Insert the idempotency key</text>
+  <text x="110" y="192" font-size="12" class="m" style="fill:#b9ada0">INSERT INTO idempotency_keys …</text>
+  <circle cx="84" cy="246" r="13" fill="#efe7dd"/><text x="84" y="251" font-size="13" font-weight="700" text-anchor="middle">2</text>
+  <text x="110" y="242" class="w" style="fill:#efe7dd">Charge the card, insert the payment</text>
+  <text x="110" y="262" font-size="12" class="m" style="fill:#b9ada0">INSERT INTO payments … RETURNING id</text>
+  <circle cx="84" cy="316" r="13" fill="#efe7dd"/><text x="84" y="321" font-size="13" font-weight="700" text-anchor="middle">3</text>
+  <text x="110" y="312" class="w" style="fill:#efe7dd">Save the response on the key row</text>
+  <text x="110" y="332" font-size="12" class="m" style="fill:#b9ada0">UPDATE idempotency_keys SET …</text>
+  <text x="76" y="388" font-size="15" font-weight="700" class="m" style="fill:#ff9e64">COMMIT <tspan style="fill:#8f8377" font-weight="400">or</tspan> ROLLBACK</text>
+
+  <!-- commit -->
+  <path class="march" d="M496 190C560 190 560 160 628 160" fill="none" stroke="#2b7a4b" stroke-width="3" marker-end="url(#ok)"/>
+  <rect x="636" y="84" width="514" height="152" rx="16" fill="#e5f4ea" stroke="#2b7a4b" stroke-width="1.500"/>
+  <text x="660" y="118" font-size="16" font-weight="700" class="m" style="fill:#1f5c38">COMMIT</text>
+  <text x="742" y="118" font-size="14" style="fill:#1f5c38">All three writes become real in the same instant.</text>
+  <rect x="660" y="136" width="150" height="34" rx="8" fill="#ffffff" stroke="#2b7a4b"/><text x="735" y="158" class="r" text-anchor="middle" style="fill:#1f5c38">✓ key row</text>
+  <rect x="820" y="136" width="150" height="34" rx="8" fill="#ffffff" stroke="#2b7a4b"/><text x="895" y="158" class="r" text-anchor="middle" style="fill:#1f5c38">✓ payment row</text>
+  <rect x="980" y="136" width="150" height="34" rx="8" fill="#ffffff" stroke="#2b7a4b"/><text x="1055" y="158" class="r" text-anchor="middle" style="fill:#1f5c38">✓ saved response</text>
+  <text x="660" y="206" font-size="13.500" style="fill:#1f5c38">They survive a crash. A retry will find the response.</text>
+
+  <!-- rollback -->
+  <path class="march" d="M496 310C560 310 560 338 628 338" fill="none" stroke="#c0283a" stroke-width="3" marker-end="url(#bad)"/>
+  <rect x="636" y="262" width="514" height="152" rx="16" fill="#fdeaec" stroke="#c0283a" stroke-width="1.500"/>
+  <text x="660" y="296" font-size="16" font-weight="700" class="m" style="fill:#8f1c2a">ROLLBACK</text>
+  <text x="760" y="296" font-size="14" style="fill:#8f1c2a">An error, or the server crashed. Nothing was written.</text>
+  <g opacity=".7">
+    <rect x="660" y="314" width="150" height="34" rx="8" fill="none" stroke="#c0283a" stroke-dasharray="5 4"/><text x="735" y="336" class="r" text-anchor="middle" text-decoration="line-through" style="fill:#8f1c2a">key row</text>
+    <rect x="820" y="314" width="150" height="34" rx="8" fill="none" stroke="#c0283a" stroke-dasharray="5 4"/><text x="895" y="336" class="r" text-anchor="middle" text-decoration="line-through" style="fill:#8f1c2a">payment row</text>
+    <rect x="980" y="314" width="150" height="34" rx="8" fill="none" stroke="#c0283a" stroke-dasharray="5 4"/><text x="1055" y="336" class="r" text-anchor="middle" text-decoration="line-through" style="fill:#8f1c2a">saved response</text>
+  </g>
+  <text x="660" y="384" font-size="13.500" style="fill:#8f1c2a">The key is free again. A retry starts from the beginning.</text>
+
+  <rect x="50" y="440" width="1100" height="52" rx="12" fill="#fff4d6" stroke="#b97500"/>
+  <text x="72" y="471" font-size="14.500" style="fill:#7a5000"><tspan font-weight="700">One thing a rollback cannot undo:</tspan> a charge that the processor already made. That gap is the subject of the next lesson.</text>
+</svg>
