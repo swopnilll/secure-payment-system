@@ -1,0 +1,5 @@
+{
+  "title": "DB Administration",
+  "blurb": "Keeping a production PostgreSQL database available, safe and fast: the jobs you do to run it, and the settings that control how it behaves.",
+  "icon": "admin"
+}

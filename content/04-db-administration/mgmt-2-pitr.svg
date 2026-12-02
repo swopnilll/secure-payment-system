@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600" role="img" aria-label="Point-in-time recovery: a full backup at 3 AM plus the saved changes are replayed and stopped at 1:59 PM, one minute before a wrong DELETE">
+  <style>
+    text { font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", sans-serif; fill: #231c16; }
+    .m { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; }
+    .t { font-size: 17px; font-weight: 700; }
+    .c { font-size: 13.5px; fill: #4a4239; }
+    .k { font-size: 11.5px; font-weight: 700; letter-spacing: .07em; fill: #6d635a; }
+    .b { font-size: 14px; font-weight: 700; text-anchor: middle; }
+    .p { font-size: 12.5px; text-anchor: middle; }
+    .ln { font-size: 15px; font-weight: 700; }
+    .cd { font-size: 12px; fill: #efe7dd; }
+    .pulse { transform-box: fill-box; transform-origin: center; animation: pulse 1.8s ease-in-out infinite; }
+    .march { stroke-dasharray: 8 7; animation: march 1s linear infinite; }
+    .zz { animation: zz 2.4s ease-in-out infinite; }
+    @keyframes pulse { 50% { transform: scale(1.3); opacity: .4; } }
+    @keyframes march { to { stroke-dashoffset: -15; } }
+    @keyframes zz { 0%, 100% { opacity: .25; } 50% { opacity: 1; } }
+    @media (prefers-reduced-motion: reduce) { .pulse, .march, .zz { animation: none; } }
+  </style>
+  <defs>
+    <marker id="ink" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#231c16"/></marker>
+    <marker id="ok" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#2b7a4b"/></marker>
+    <marker id="bad" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#c0283a"/></marker>
+  </defs>
+  <rect width="1200" height="600" fill="#ffffff"/>
+  <text x="50" y="50" font-size="23" font-weight="700">Point-in-time recovery: go back to 1:59 PM</text>
+
+  <path d="M90 200H1110" stroke="#d5cec2" stroke-width="4" stroke-linecap="round"/>
+  <path d="M130 200H744" fill="none" stroke="#2b7a4b" stroke-width="5" class="march" marker-end="url(#ok)"/>
+  <circle cx="130" cy="200" r="12" fill="#2b7a4b"/>
+  <text x="100" y="138" class="ln" style="fill:#1f5c38">3:00 AM</text>
+  <text x="100" y="159" class="c">Full backup</text>
+  <text x="440" y="184" class="p" style="fill:#1f5c38">every change after the backup is saved in the write-ahead log</text>
+  <path d="M760 150V186" stroke="#2b7a4b" stroke-width="2"/>
+  <circle class="pulse" cx="760" cy="200" r="10" fill="#ffffff" stroke="#2b7a4b" stroke-width="4"/>
+  <text x="772" y="118" class="ln" text-anchor="end" style="fill:#1f5c38">1:59 PM</text>
+  <text x="772" y="139" class="c" text-anchor="end">Restore to here</text>
+  <circle cx="830" cy="200" r="10" fill="#c0283a"/>
+  <path d="M830 214V228" stroke="#c0283a" stroke-width="2"/>
+  <text x="818" y="248" class="ln" style="fill:#8f1c2a">2:00 PM</text>
+  <text x="818" y="269" class="c">A wrong DELETE removes 500 orders</text>
+  <circle cx="1040" cy="200" r="8" fill="#6d635a"/>
+  <text x="1040" y="150" class="ln" text-anchor="middle">2:20 PM</text>
+  <text x="1040" y="171" class="c" text-anchor="middle">Somebody notices</text>
+  <rect x="50" y="310" width="350" height="140" rx="16" fill="#ffffff" stroke="#d5cec2" stroke-width="1.5"/>
+  <circle cx="86" cy="346" r="14" fill="#231c16"/><text x="86" y="351" class="b" style="fill:#ffffff">1</text>
+  <text x="110" y="352" class="t" style="fill:#231c16">Start from the full backup</text>
+  <text x="74" y="390" class="c">The service makes a new server and</text>
+  <text x="74" y="411" class="c">loads the 3:00 AM backup into it.</text>
+  <path d="M404 380H418" fill="none" stroke="#231c16" stroke-width="2.5" marker-end="url(#ink)"/>
+  <rect x="425" y="310" width="350" height="140" rx="16" fill="#ffffff" stroke="#d5cec2" stroke-width="1.5"/>
+  <circle cx="461" cy="346" r="14" fill="#231c16"/><text x="461" y="351" class="b" style="fill:#ffffff">2</text>
+  <text x="485" y="352" class="t" style="fill:#231c16">Replay the saved changes</text>
+  <text x="449" y="390" class="c">It applies every change from the</text>
+  <text x="449" y="411" class="c">write-ahead log, in the same order.</text>
+  <path d="M779 380H793" fill="none" stroke="#231c16" stroke-width="2.5" marker-end="url(#ink)"/>
+  <rect x="800" y="310" width="350" height="140" rx="16" fill="#e5f4ea" stroke="#2b7a4b" stroke-width="1.5"/>
+  <circle cx="836" cy="346" r="14" fill="#2b7a4b"/><text x="836" y="351" class="b" style="fill:#ffffff">3</text>
+  <text x="860" y="352" class="t" style="fill:#1f5c38">Stop at 1:59 PM</text>
+  <text x="824" y="390" class="c">One minute before the DELETE. The</text>
+  <text x="824" y="411" class="c">500 orders are in the new server.</text>
+  <rect x="50" y="480" width="1100" height="90" rx="16" fill="#fff4d6" stroke="#b97500" stroke-width="1.5"/>
+  <text x="74" y="516" font-size="14.5" style="fill:#7a5000" font-weight="700">The restore makes a new server. The live server is not changed, and it keeps the orders made after 2:00 PM.</text>
+  <text x="74" y="542" font-size="14.5" style="fill:#7a5000">Copy the 500 missing orders from the new server into the live one. Then delete the new server.</text>
+</svg>

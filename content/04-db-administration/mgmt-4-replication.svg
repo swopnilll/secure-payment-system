@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600" role="img" aria-label="Two kinds of copy: a synchronous standby used for failover and an asynchronous read replica used for reports. A replica is not a backup.">
+  <style>
+    text { font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", sans-serif; fill: #231c16; }
+    .m { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; }
+    .t { font-size: 17px; font-weight: 700; }
+    .c { font-size: 13.5px; fill: #4a4239; }
+    .k { font-size: 11.5px; font-weight: 700; letter-spacing: .07em; fill: #6d635a; }
+    .b { font-size: 14px; font-weight: 700; text-anchor: middle; }
+    .p { font-size: 12.5px; text-anchor: middle; }
+    .ln { font-size: 15px; font-weight: 700; }
+    .cd { font-size: 12px; fill: #efe7dd; }
+    .pulse { transform-box: fill-box; transform-origin: center; animation: pulse 1.8s ease-in-out infinite; }
+    .march { stroke-dasharray: 8 7; animation: march 1s linear infinite; }
+    .zz { animation: zz 2.4s ease-in-out infinite; }
+    @keyframes pulse { 50% { transform: scale(1.3); opacity: .4; } }
+    @keyframes march { to { stroke-dashoffset: -15; } }
+    @keyframes zz { 0%, 100% { opacity: .25; } 50% { opacity: 1; } }
+    @media (prefers-reduced-motion: reduce) { .pulse, .march, .zz { animation: none; } }
+  </style>
+  <defs>
+    <marker id="ink" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#231c16"/></marker>
+    <marker id="ok" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#2b7a4b"/></marker>
+    <marker id="bad" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#c0283a"/></marker>
+  </defs>
+  <rect width="1200" height="600" fill="#ffffff"/>
+  <text x="50" y="50" font-size="23" font-weight="700">Replication: two kinds of copy</text>
+
+  <rect x="50" y="200" width="260" height="130" rx="16" fill="#e5f4ea" stroke="#2b7a4b" stroke-width="1.5"/>
+  <text x="74" y="238" class="t" style="fill:#1f5c38">Primary</text>
+  <text x="74" y="268" class="c">Takes every write.</text>
+  <text x="74" y="289" class="c">Sends each change onward.</text>
+  <path d="M310 245C420 245 400 165 514 165" fill="none" stroke="#2b7a4b" stroke-width="2.5" class="march" marker-end="url(#ok)"/>
+  <path d="M310 285C420 285 400 385 514 385" fill="none" stroke="#2b7a4b" stroke-width="2.5" class="march" marker-end="url(#ok)"/>
+  <text x="340" y="176" class="k">SYNCHRONOUS</text>
+  <text x="340" y="388" class="k">ASYNCHRONOUS</text>
+  <rect x="520" y="100" width="300" height="130" rx="16" fill="#e6f1fb" stroke="#1668b8" stroke-width="1.5"/>
+  <text x="544" y="138" class="t" style="fill:#0f4c8a">Standby</text>
+  <text x="544" y="166" class="c">The commit waits until this server</text>
+  <text x="544" y="187" class="c">has the change. So nothing is lost</text>
+  <text x="544" y="208" class="c">when it takes over.</text>
+  <rect x="520" y="320" width="300" height="130" rx="16" fill="#f0eaff" stroke="#6d3fd1" stroke-width="1.5"/>
+  <text x="544" y="358" class="t" style="fill:#4c2a9c">Read replica</text>
+  <text x="544" y="386" class="c">Gets each change a moment later.</text>
+  <text x="544" y="407" class="c">It can be a little behind.</text>
+  <circle class="pulse" cx="552" cy="428" r="5" fill="#6d3fd1"/>
+  <text x="566" y="433" class="m" font-size="12.5" style="fill:#4c2a9c">behind by 0.2 s</text>
+  <path d="M822 165H872" fill="none" stroke="#231c16" stroke-width="2.5" marker-end="url(#ink)"/>
+  <path d="M822 385H872" fill="none" stroke="#231c16" stroke-width="2.5" marker-end="url(#ink)"/>
+  <rect x="880" y="100" width="270" height="130" rx="16" fill="#ffffff" stroke="#d5cec2" stroke-width="1.5"/>
+  <text x="904" y="132" class="k">USED FOR</text>
+  <text x="904" y="160" class="t">Failover</text>
+  <text x="904" y="188" class="c">Takes over if the primary fails.</text>
+  <rect x="880" y="320" width="270" height="130" rx="16" fill="#ffffff" stroke="#d5cec2" stroke-width="1.5"/>
+  <text x="904" y="352" class="k">USED FOR</text>
+  <text x="904" y="380" class="t">Read workloads</text>
+  <text x="904" y="408" class="c">Reports and dashboards read</text>
+  <text x="904" y="429" class="c">here, not on the primary.</text>
+  <rect x="50" y="485" width="1100" height="85" rx="16" fill="#fdeaec" stroke="#c0283a" stroke-width="1.5"/>
+  <text x="74" y="520" font-size="15.5" style="fill:#8f1c2a" font-weight="700">A replica is not a backup.</text>
+  <text x="74" y="546" font-size="14.5" style="fill:#8f1c2a">A wrong DELETE is copied to every replica in less than a second. Only a backup can bring the rows back.</text>
+</svg>

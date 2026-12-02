@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600" role="img" aria-label="shared_buffers is one block of memory taken once. work_mem is multiplied by the number of connections and the number of sorts in each query.">
+  <style>
+    text { font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", sans-serif; fill: #231c16; }
+    .m { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; }
+    .t { font-size: 17px; font-weight: 700; }
+    .c { font-size: 13.5px; fill: #4a4239; }
+    .k { font-size: 11.5px; font-weight: 700; letter-spacing: .07em; fill: #6d635a; }
+    .b { font-size: 14px; font-weight: 700; text-anchor: middle; }
+    .p { font-size: 12.5px; text-anchor: middle; }
+    .ln { font-size: 15px; font-weight: 700; }
+    .cd { font-size: 12px; fill: #efe7dd; }
+    .pulse { transform-box: fill-box; transform-origin: center; animation: pulse 1.8s ease-in-out infinite; }
+    .march { stroke-dasharray: 8 7; animation: march 1s linear infinite; }
+    .zz { animation: zz 2.4s ease-in-out infinite; }
+    @keyframes pulse { 50% { transform: scale(1.3); opacity: .4; } }
+    @keyframes march { to { stroke-dashoffset: -15; } }
+    @keyframes zz { 0%, 100% { opacity: .25; } 50% { opacity: 1; } }
+    @media (prefers-reduced-motion: reduce) { .pulse, .march, .zz { animation: none; } }
+  </style>
+  <defs>
+    <marker id="ink" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#231c16"/></marker>
+    <marker id="ok" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#2b7a4b"/></marker>
+    <marker id="bad" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#c0283a"/></marker>
+  </defs>
+  <rect width="1200" height="600" fill="#ffffff"/>
+  <text x="50" y="50" font-size="23" font-weight="700">shared_buffers is one block. work_mem is multiplied.</text>
+
+  <text x="50" y="104" class="k">A SERVER WITH 16 GB OF MEMORY</text>
+  <rect x="50" y="116" width="1100" height="64" rx="12" fill="#eee6da"/>
+  <path d="M62 116H325V180H62a12 12 0 0 1-12-12V128a12 12 0 0 1 12-12z" fill="#6d3fd1"/>
+  <rect class="zz" x="325" y="116" width="220" height="64" fill="#e0a021"/>
+  <text x="187" y="153" class="b" style="fill:#ffffff">shared_buffers · 4 GB</text>
+  <text x="435" y="153" class="b" style="fill:#3d2800">work_mem in use · 3.2 GB</text>
+  <text x="847" y="153" class="p" font-size="13.5" style="fill:#4a4239">file cache of the operating system, and the rest</text>
+  <path d="M187 184V236" stroke="#6d3fd1" stroke-width="2"/>
+  <path d="M435 184V210H700V236" fill="none" stroke="#b97500" stroke-width="2"/>
+  <rect x="50" y="240" width="440" height="330" rx="16" fill="#f0eaff" stroke="#6d3fd1" stroke-width="1.5"/>
+  <text x="74" y="280" class="m" font-size="17" style="fill:#4c2a9c" font-weight="700">shared_buffers = 4GB</text>
+  <text x="74" y="318" class="t" style="fill:#4c2a9c">One block. Taken one time.</text>
+  <text x="74" y="352" class="c">PostgreSQL takes it when the server starts.</text>
+  <text x="74" y="373" class="c">Every connection uses the same block.</text>
+  <text x="74" y="394" class="c"></text>
+  <text x="74" y="415" class="c">A common start is 25% of the memory.</text>
+  <text x="74" y="436" class="c">The default is only 128MB, which is too small</text>
+  <text x="74" y="457" class="c">for a real server.</text>
+  <text x="74" y="546" font-size="12.5" style="fill:#4c2a9c" font-weight="700">A change needs a restart.</text>
+  <rect x="520" y="240" width="630" height="330" rx="16" fill="#fff4d6" stroke="#b97500" stroke-width="1.5"/>
+  <text x="544" y="280" class="m" font-size="17" style="fill:#7a5000" font-weight="700">work_mem = 16MB</text>
+  <text x="544" y="318" class="t" style="fill:#7a5000">Not one block. It is multiplied.</text>
+  <text x="544" y="352" class="c">Each sort or hash, in each query, on each connection, can take this much.</text>
+  <rect x="544" y="374" width="582" height="50" rx="10" fill="#ffffff" stroke="#2b7a4b" stroke-width="1.5"/>
+  <text x="560" y="404" class="m" font-size="13.5">100 connections × 2 sorts × 16MB</text>
+  <text x="1110" y="404" class="m" font-size="14" text-anchor="end" style="fill:#1f5c38" font-weight="700">= 3.2 GB</text>
+  <rect x="544" y="436" width="582" height="50" rx="10" fill="#fdeaec" stroke="#c0283a" stroke-width="1.5"/>
+  <text x="560" y="466" class="m" font-size="13.5" style="fill:#8f1c2a">100 connections × 2 sorts × 256MB</text>
+  <text x="1110" y="466" class="m" font-size="14" text-anchor="end" style="fill:#8f1c2a" font-weight="700">= 51 GB</text>
+  <text x="544" y="516" class="c">The second line is more than the server has. PostgreSQL does not stop you.</text>
+  <text x="544" y="546" font-size="12.5" style="fill:#7a5000" font-weight="700">Give more to one report, not to the whole server.</text>
+</svg>

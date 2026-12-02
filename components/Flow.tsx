@@ -18,7 +18,7 @@
 //     }]
 //   }
 //
-// icon: phone, server, bank, database, user.   tone: ok, bad, warn, info.
+// icon: phone, server, bank, database, user, cloud, log.   tone: ok, bad, warn, info.
 import { useEffect, useState } from 'react';
 
 type Tone = 'ok' | 'bad' | 'warn' | 'info';
@@ -52,7 +52,9 @@ function Icon({ name }: { name?: string }) {
       {name === 'bank' && (<><rect x="4" y="8" width="24" height="16" rx="3" /><path d="M4 13h24M8 19h6" /></>)}
       {name === 'database' && (<><ellipse cx="16" cy="8" rx="10" ry="4" /><path d="M6 8v16c0 2.200 4.500 4 10 4s10-1.800 10-4V8M6 16c0 2.200 4.500 4 10 4s10-1.800 10-4" /></>)}
       {name === 'user' && (<><circle cx="16" cy="11" r="5" /><path d="M6 27c1.500-5 5.500-7 10-7s8.500 2 10 7" /></>)}
-      {!['phone', 'server', 'bank', 'database', 'user'].includes(name ?? '') && <rect x="6" y="6" width="20" height="20" rx="4" />}
+      {name === 'cloud' && <path d="M9.500 25h14a5.500 5.500 0 0 0 .8-10.900 8 8 0 0 0-15.400 1.500A4.800 4.800 0 0 0 9.500 25z" />}
+      {name === 'log' && (<><path d="M9 4h10l5 5v19H9z" /><path d="M19 4v5h5M13 15h7M13 19h7M13 23h4" /></>)}
+      {!['phone', 'server', 'bank', 'database', 'user', 'cloud', 'log'].includes(name ?? '') && <rect x="6" y="6" width="20" height="20" rx="4" />}
     </svg>
   );
 }

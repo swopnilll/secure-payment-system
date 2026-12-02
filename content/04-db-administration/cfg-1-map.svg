@@ -1,0 +1,98 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600" role="img" aria-label="A map of a PostgreSQL server that shows where each of the eight settings acts: connections, backend processes, shared memory, the write-ahead log, autovacuum and the server log">
+  <style>
+    text { font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", sans-serif; fill: #231c16; }
+    .m { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; }
+    .t { font-size: 17px; font-weight: 700; }
+    .c { font-size: 13.5px; fill: #4a4239; }
+    .k { font-size: 11.5px; font-weight: 700; letter-spacing: .07em; fill: #6d635a; }
+    .b { font-size: 14px; font-weight: 700; text-anchor: middle; }
+    .p { font-size: 12.5px; text-anchor: middle; }
+    .ln { font-size: 15px; font-weight: 700; }
+    .cd { font-size: 12px; fill: #efe7dd; }
+    .pulse { transform-box: fill-box; transform-origin: center; animation: pulse 1.8s ease-in-out infinite; }
+    .march { stroke-dasharray: 8 7; animation: march 1s linear infinite; }
+    .zz { animation: zz 2.4s ease-in-out infinite; }
+    @keyframes pulse { 50% { transform: scale(1.3); opacity: .4; } }
+    @keyframes march { to { stroke-dashoffset: -15; } }
+    @keyframes zz { 0%, 100% { opacity: .25; } 50% { opacity: 1; } }
+    @media (prefers-reduced-motion: reduce) { .pulse, .march, .zz { animation: none; } }
+  </style>
+  <defs>
+    <marker id="ink" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#231c16"/></marker>
+    <marker id="ok" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#2b7a4b"/></marker>
+    <marker id="bad" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#c0283a"/></marker>
+  </defs>
+  <rect width="1200" height="600" fill="#ffffff"/>
+  <text x="50" y="50" font-size="23" font-weight="700">Where each setting acts inside PostgreSQL</text>
+
+  <rect x="250" y="84" width="900" height="486" rx="16" fill="#faf7f2" stroke="#d5cec2" stroke-width="1.5"/>
+  <text x="274" y="112" class="k">ONE POSTGRESQL SERVER</text>
+  <rect x="50" y="190" width="140" height="110" rx="16" fill="#ffffff" stroke="#d5cec2" stroke-width="1.5"/>
+  <text x="120" y="232" class="b">App servers</text>
+  <text x="120" y="256" class="p">ask for</text>
+  <text x="120" y="273" class="p">connections</text>
+  <path d="M192 245H274" fill="none" stroke="#231c16" stroke-width="2.5" class="march" marker-end="url(#ink)"/>
+  <rect x="50" y="318" width="128" height="24" rx="6" fill="#1e1a17"/><text x="59" y="334.5" class="m" font-size="12" style="fill:#efe7dd">max_connections</text>
+  <text x="50" y="362" class="c" font-size="12.5">how many may come in</text>
+  <rect x="280" y="130" width="280" height="250" rx="16" fill="#e6f1fb" stroke="#1668b8" stroke-width="1.5"/>
+  <text x="304" y="162" class="t" style="fill:#0f4c8a">Backend processes</text>
+  <text x="304" y="183" class="c" font-size="12.5">One process for each connection.</text>
+  <rect x="304" y="200" width="76" height="24" rx="6" fill="#1e1a17"/><text x="313" y="216.5" class="m" font-size="12" style="fill:#efe7dd">work_mem</text>
+  <text x="304" y="242" class="c" font-size="12.5">memory for one sort or one hash</text>
+  <rect x="304" y="256" width="142" height="24" rx="6" fill="#1e1a17"/><text x="313" y="272.5" class="m" font-size="12" style="fill:#efe7dd">statement_timeout</text>
+  <text x="304" y="298" class="c" font-size="12.5">stops a statement that runs too long</text>
+  <rect x="304" y="312" width="208" height="24" rx="6" fill="#1e1a17"/><text x="313" y="328.5" class="m" font-size="12" style="fill:#efe7dd">log_min_duration_statement</text>
+  <text x="304" y="354" class="c" font-size="12.5">writes a slow statement to the log</text>
+  <rect x="600" y="130" width="260" height="250" rx="16" fill="#f0eaff" stroke="#6d3fd1" stroke-width="1.5"/>
+  <text x="624" y="162" class="t" style="fill:#4c2a9c">Shared memory</text>
+  <text x="624" y="183" class="c" font-size="12.5">All backends use it together.</text>
+  <rect x="624" y="200" width="120" height="24" rx="6" fill="#1e1a17"/><text x="633" y="216.5" class="m" font-size="12" style="fill:#efe7dd">shared_buffers</text>
+  <text x="624" y="244" class="c" font-size="12.5">a cache of table and index pages</text>
+  <rect x="624" y="266" width="24" height="24" rx="4" fill="#ffffff" stroke="#6d3fd1" stroke-width="1.5"/>
+  <rect x="655" y="266" width="24" height="24" rx="4" fill="#ffffff" stroke="#6d3fd1" stroke-width="1.5"/>
+  <rect class="pulse" x="686" y="266" width="24" height="24" rx="4" fill="#6d3fd1" stroke="#6d3fd1" stroke-width="1.5"/>
+  <rect x="717" y="266" width="24" height="24" rx="4" fill="#ffffff" stroke="#6d3fd1" stroke-width="1.5"/>
+  <rect x="748" y="266" width="24" height="24" rx="4" fill="#ffffff" stroke="#6d3fd1" stroke-width="1.5"/>
+  <rect x="779" y="266" width="24" height="24" rx="4" fill="#ffffff" stroke="#6d3fd1" stroke-width="1.5"/>
+  <rect x="810" y="266" width="24" height="24" rx="4" fill="#ffffff" stroke="#6d3fd1" stroke-width="1.5"/>
+  <rect x="624" y="297" width="24" height="24" rx="4" fill="#ffffff" stroke="#6d3fd1" stroke-width="1.5"/>
+  <rect x="655" y="297" width="24" height="24" rx="4" fill="#ffffff" stroke="#6d3fd1" stroke-width="1.5"/>
+  <rect x="686" y="297" width="24" height="24" rx="4" fill="#ffffff" stroke="#6d3fd1" stroke-width="1.5"/>
+  <rect class="pulse" x="717" y="297" width="24" height="24" rx="4" fill="#6d3fd1" stroke="#6d3fd1" stroke-width="1.5"/>
+  <rect x="748" y="297" width="24" height="24" rx="4" fill="#ffffff" stroke="#6d3fd1" stroke-width="1.5"/>
+  <rect class="pulse" x="779" y="297" width="24" height="24" rx="4" fill="#6d3fd1" stroke="#6d3fd1" stroke-width="1.5"/>
+  <rect x="810" y="297" width="24" height="24" rx="4" fill="#ffffff" stroke="#6d3fd1" stroke-width="1.5"/>
+  <rect x="624" y="328" width="24" height="24" rx="4" fill="#ffffff" stroke="#6d3fd1" stroke-width="1.5"/>
+  <rect x="655" y="328" width="24" height="24" rx="4" fill="#ffffff" stroke="#6d3fd1" stroke-width="1.5"/>
+  <rect x="686" y="328" width="24" height="24" rx="4" fill="#ffffff" stroke="#6d3fd1" stroke-width="1.5"/>
+  <rect class="pulse" x="717" y="328" width="24" height="24" rx="4" fill="#6d3fd1" stroke="#6d3fd1" stroke-width="1.5"/>
+  <rect x="748" y="328" width="24" height="24" rx="4" fill="#ffffff" stroke="#6d3fd1" stroke-width="1.5"/>
+  <rect x="779" y="328" width="24" height="24" rx="4" fill="#ffffff" stroke="#6d3fd1" stroke-width="1.5"/>
+  <rect x="810" y="328" width="24" height="24" rx="4" fill="#ffffff" stroke="#6d3fd1" stroke-width="1.5"/>
+  <path d="M562 255H594" fill="none" stroke="#231c16" stroke-width="2.5" marker-end="url(#ink)"/>
+  <rect x="900" y="130" width="220" height="250" rx="16" fill="#fff4d6" stroke="#b97500" stroke-width="1.5"/>
+  <text x="924" y="162" class="t" style="fill:#7a5000">Write-ahead log</text>
+  <text x="924" y="183" class="c" font-size="12.5">Changes go here first.</text>
+  <rect x="924" y="200" width="84" height="24" rx="6" fill="#1e1a17"/><text x="933" y="216.5" class="m" font-size="12" style="fill:#efe7dd">wal_level</text>
+  <text x="924" y="244" class="c" font-size="12.5">how much detail is</text>
+  <text x="924" y="262" class="c" font-size="12.5">written: enough for a</text>
+  <text x="924" y="280" class="c" font-size="12.5">crash, for a replica, or</text>
+  <text x="924" y="298" class="c" font-size="12.5">for logical decoding</text>
+  <path d="M862 255H894" fill="none" stroke="#231c16" stroke-width="2.5" marker-end="url(#ink)"/>
+  <rect x="280" y="410" width="280" height="136" rx="16" fill="#e5f4ea" stroke="#2b7a4b" stroke-width="1.5"/>
+  <text x="304" y="442" class="t" style="fill:#1f5c38">Autovacuum workers</text>
+  <rect x="304" y="458" width="91" height="24" rx="6" fill="#1e1a17"/><text x="313" y="474.5" class="m" font-size="12" style="fill:#efe7dd">autovacuum</text>
+  <rect x="304" y="490" width="164" height="24" rx="6" fill="#1e1a17"/><text x="313" y="506.5" class="m" font-size="12" style="fill:#efe7dd">maintenance_work_mem</text>
+  <text x="304" y="534" class="c" font-size="12.5">clean up old row versions</text>
+  <path d="M562 478H594" fill="none" stroke="#2b7a4b" stroke-width="2.5" class="march" marker-end="url(#ok)"/>
+  <rect x="600" y="410" width="260" height="136" rx="16" fill="#ffffff" stroke="#d5cec2" stroke-width="1.5"/>
+  <text x="624" y="442" class="t">Data files on disk</text>
+  <text x="624" y="470" class="c" font-size="12.5">The tables and the indexes.</text>
+  <text x="624" y="489" class="c" font-size="12.5">Pages are read from here</text>
+  <text x="624" y="508" class="c" font-size="12.5">into the cache.</text>
+  <path d="M730 404V386" fill="none" stroke="#231c16" stroke-width="2.5" marker-end="url(#ink)"/>
+  <rect x="900" y="410" width="220" height="136" rx="16" fill="#ffffff" stroke="#d5cec2" stroke-width="1.5"/>
+  <text x="924" y="442" class="t">Server log</text>
+  <text x="924" y="470" class="c" font-size="12.5">Slow statements and</text>
+  <text x="924" y="489" class="c" font-size="12.5">errors are written here.</text>
+</svg>

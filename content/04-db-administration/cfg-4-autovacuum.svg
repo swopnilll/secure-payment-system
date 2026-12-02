@@ -1,0 +1,99 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600" role="img" aria-label="An UPDATE leaves the old row version in the table. Dead versions pile up. Autovacuum marks their space as free, and new rows use it.">
+  <style>
+    text { font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", sans-serif; fill: #231c16; }
+    .m { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; }
+    .t { font-size: 17px; font-weight: 700; }
+    .c { font-size: 13.5px; fill: #4a4239; }
+    .k { font-size: 11.5px; font-weight: 700; letter-spacing: .07em; fill: #6d635a; }
+    .b { font-size: 14px; font-weight: 700; text-anchor: middle; }
+    .p { font-size: 12.5px; text-anchor: middle; }
+    .ln { font-size: 15px; font-weight: 700; }
+    .cd { font-size: 12px; fill: #efe7dd; }
+    .pulse { transform-box: fill-box; transform-origin: center; animation: pulse 1.8s ease-in-out infinite; }
+    .march { stroke-dasharray: 8 7; animation: march 1s linear infinite; }
+    .zz { animation: zz 2.4s ease-in-out infinite; }
+    @keyframes pulse { 50% { transform: scale(1.3); opacity: .4; } }
+    @keyframes march { to { stroke-dashoffset: -15; } }
+    @keyframes zz { 0%, 100% { opacity: .25; } 50% { opacity: 1; } }
+    @media (prefers-reduced-motion: reduce) { .pulse, .march, .zz { animation: none; } }
+  </style>
+  <defs>
+    <marker id="ink" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#231c16"/></marker>
+    <marker id="ok" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#2b7a4b"/></marker>
+    <marker id="bad" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#c0283a"/></marker>
+  </defs>
+  <rect width="1200" height="600" fill="#ffffff"/>
+  <text x="50" y="50" font-size="23" font-weight="700">autovacuum: cleaning up old row versions</text>
+
+  <rect x="50" y="84" width="350" height="376" rx="16" fill="#ffffff" stroke="#d5cec2" stroke-width="1.5"/>
+  <circle cx="86" cy="120" r="14" fill="#231c16"/><text x="86" y="125" class="b" style="fill:#ffffff">1</text>
+  <text x="110" y="126" class="t" style="fill:#231c16">UPDATE adds a new version</text>
+  <text x="74" y="160" class="c">The old version stays in the table.</text>
+  <text x="74" y="181" class="c">Other transactions may still need it.</text>
+  <text x="74" y="216" class="k">TABLE orders</text>
+  <rect x="74" y="228" width="302" height="30" rx="6" fill="#efeae3" stroke="#b9ada0" stroke-width="1.5"/>
+  <text x="86" y="248" class="m" font-size="12.5" style="fill:#8f8377" xml:space="preserve" text-decoration="line-through">41  paid</text>
+  <text x="364" y="248" font-size="12" text-anchor="end" style="fill:#8f8377" font-weight="700">dead</text>
+  <rect x="74" y="264" width="302" height="30" rx="6" fill="#e5f4ea" stroke="#2b7a4b" stroke-width="1.5"/>
+  <text x="86" y="284" class="m" font-size="12.5" style="fill:#1f5c38" xml:space="preserve">41  collected</text>
+  <text x="364" y="284" font-size="12" text-anchor="end" style="fill:#1f5c38" font-weight="700">live</text>
+  <rect x="74" y="300" width="302" height="30" rx="6" fill="#e5f4ea" stroke="#2b7a4b" stroke-width="1.5"/>
+  <text x="86" y="320" class="m" font-size="12.5" style="fill:#1f5c38" xml:space="preserve">42  paid</text>
+  <text x="364" y="320" font-size="12" text-anchor="end" style="fill:#1f5c38" font-weight="700">live</text>
+  <rect x="74" y="336" width="302" height="30" rx="6" fill="#e5f4ea" stroke="#2b7a4b" stroke-width="1.5"/>
+  <text x="86" y="356" class="m" font-size="12.5" style="fill:#1f5c38" xml:space="preserve">43  paid</text>
+  <text x="364" y="356" font-size="12" text-anchor="end" style="fill:#1f5c38" font-weight="700">live</text>
+  <path d="M404 270H418" fill="none" stroke="#231c16" stroke-width="2.5" marker-end="url(#ink)"/>
+  <rect x="425" y="84" width="350" height="376" rx="16" fill="#fff4d6" stroke="#b97500" stroke-width="1.5" fill-opacity=".6"/>
+  <circle cx="461" cy="120" r="14" fill="#b97500"/><text x="461" y="125" class="b" style="fill:#ffffff">2</text>
+  <text x="485" y="126" class="t" style="fill:#7a5000">Dead versions pile up</text>
+  <text x="449" y="160" class="c">Nobody can see them any more, but</text>
+  <text x="449" y="181" class="c">they still take space.</text>
+  <text x="449" y="216" class="k">TABLE orders</text>
+  <rect x="449" y="228" width="302" height="30" rx="6" fill="#efeae3" stroke="#b9ada0" stroke-width="1.5"/>
+  <text x="461" y="248" class="m" font-size="12.5" style="fill:#8f8377" xml:space="preserve" text-decoration="line-through">41  paid</text>
+  <text x="739" y="248" font-size="12" text-anchor="end" style="fill:#8f8377" font-weight="700">dead</text>
+  <rect x="449" y="264" width="302" height="30" rx="6" fill="#efeae3" stroke="#b9ada0" stroke-width="1.5"/>
+  <text x="461" y="284" class="m" font-size="12.5" style="fill:#8f8377" xml:space="preserve" text-decoration="line-through">42  paid</text>
+  <text x="739" y="284" font-size="12" text-anchor="end" style="fill:#8f8377" font-weight="700">dead</text>
+  <rect x="449" y="300" width="302" height="30" rx="6" fill="#efeae3" stroke="#b9ada0" stroke-width="1.5"/>
+  <text x="461" y="320" class="m" font-size="12.5" style="fill:#8f8377" xml:space="preserve" text-decoration="line-through">43  paid</text>
+  <text x="739" y="320" font-size="12" text-anchor="end" style="fill:#8f8377" font-weight="700">dead</text>
+  <rect x="449" y="336" width="302" height="30" rx="6" fill="#e5f4ea" stroke="#2b7a4b" stroke-width="1.5"/>
+  <text x="461" y="356" class="m" font-size="12.5" style="fill:#1f5c38" xml:space="preserve">41  collected</text>
+  <text x="739" y="356" font-size="12" text-anchor="end" style="fill:#1f5c38" font-weight="700">live</text>
+  <rect x="449" y="372" width="302" height="30" rx="6" fill="#e5f4ea" stroke="#2b7a4b" stroke-width="1.5"/>
+  <text x="461" y="392" class="m" font-size="12.5" style="fill:#1f5c38" xml:space="preserve">42  collected</text>
+  <text x="739" y="392" font-size="12" text-anchor="end" style="fill:#1f5c38" font-weight="700">live</text>
+  <rect x="449" y="408" width="302" height="30" rx="6" fill="#e5f4ea" stroke="#2b7a4b" stroke-width="1.5"/>
+  <text x="461" y="428" class="m" font-size="12.5" style="fill:#1f5c38" xml:space="preserve">43  collected</text>
+  <text x="739" y="428" font-size="12" text-anchor="end" style="fill:#1f5c38" font-weight="700">live</text>
+  <path d="M779 270H793" fill="none" stroke="#231c16" stroke-width="2.5" marker-end="url(#ink)"/>
+  <rect x="800" y="84" width="350" height="376" rx="16" fill="#e5f4ea" stroke="#2b7a4b" stroke-width="1.5" fill-opacity=".6"/>
+  <circle cx="836" cy="120" r="14" fill="#2b7a4b"/><text x="836" y="125" class="b" style="fill:#ffffff">3</text>
+  <text x="860" y="126" class="t" style="fill:#1f5c38">Autovacuum frees the space</text>
+  <text x="824" y="160" class="c">The space stays in the table. New</text>
+  <text x="824" y="181" class="c">rows go into it.</text>
+  <text x="824" y="216" class="k">TABLE orders</text>
+  <rect x="824" y="228" width="302" height="30" rx="6" fill="#ffffff" stroke="#b9ada0" stroke-width="1.5" stroke-dasharray="5 5"/>
+  <text x="975" y="248" font-size="12" text-anchor="middle" style="fill:#8f8377">free space</text>
+  <rect class="zz" x="824" y="264" width="302" height="30" rx="6" fill="#e6f1fb" stroke="#1668b8" stroke-width="1.5"/>
+  <text x="836" y="284" class="m" font-size="12.5" style="fill:#0f4c8a" xml:space="preserve">57  paid</text>
+  <text x="1114" y="284" font-size="12" text-anchor="end" style="fill:#0f4c8a" font-weight="700">new row</text>
+  <rect x="824" y="300" width="302" height="30" rx="6" fill="#ffffff" stroke="#b9ada0" stroke-width="1.5" stroke-dasharray="5 5"/>
+  <text x="975" y="320" font-size="12" text-anchor="middle" style="fill:#8f8377">free space</text>
+  <rect x="824" y="336" width="302" height="30" rx="6" fill="#e5f4ea" stroke="#2b7a4b" stroke-width="1.5"/>
+  <text x="836" y="356" class="m" font-size="12.5" style="fill:#1f5c38" xml:space="preserve">41  collected</text>
+  <text x="1114" y="356" font-size="12" text-anchor="end" style="fill:#1f5c38" font-weight="700">live</text>
+  <rect x="824" y="372" width="302" height="30" rx="6" fill="#e5f4ea" stroke="#2b7a4b" stroke-width="1.5"/>
+  <text x="836" y="392" class="m" font-size="12.5" style="fill:#1f5c38" xml:space="preserve">42  collected</text>
+  <text x="1114" y="392" font-size="12" text-anchor="end" style="fill:#1f5c38" font-weight="700">live</text>
+  <rect x="824" y="408" width="302" height="30" rx="6" fill="#e5f4ea" stroke="#2b7a4b" stroke-width="1.5"/>
+  <text x="836" y="428" class="m" font-size="12.5" style="fill:#1f5c38" xml:space="preserve">43  collected</text>
+  <text x="1114" y="428" font-size="12" text-anchor="end" style="fill:#1f5c38" font-weight="700">live</text>
+  <rect x="50" y="480" width="1100" height="90" rx="16" fill="#ffffff" stroke="#d5cec2" stroke-width="1.5"/>
+  <text x="74" y="514" class="t">When does it run?</text>
+  <text x="74" y="544" class="c">By default, when the dead rows in a table are more than 50 + 20% of its rows.</text>
+  <text x="1126" y="514" class="m" font-size="13" text-anchor="end" xml:space="preserve">1,000 rows  →  after 250 dead rows</text>
+  <text x="1126" y="544" class="m" font-size="13" text-anchor="end" style="fill:#7a5000" xml:space="preserve" font-weight="700">1,000,000 rows  →  after 200,050 dead rows</text>
+</svg>

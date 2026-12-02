@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600" role="img" aria-label="Four gates in front of the data: network, encryption, identity and privileges, with one role for each job">
+  <style>
+    text { font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", sans-serif; fill: #231c16; }
+    .m { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; }
+    .t { font-size: 17px; font-weight: 700; }
+    .c { font-size: 13.5px; fill: #4a4239; }
+    .k { font-size: 11.5px; font-weight: 700; letter-spacing: .07em; fill: #6d635a; }
+    .b { font-size: 14px; font-weight: 700; text-anchor: middle; }
+    .p { font-size: 12.5px; text-anchor: middle; }
+    .ln { font-size: 15px; font-weight: 700; }
+    .cd { font-size: 12px; fill: #efe7dd; }
+    .pulse { transform-box: fill-box; transform-origin: center; animation: pulse 1.8s ease-in-out infinite; }
+    .march { stroke-dasharray: 8 7; animation: march 1s linear infinite; }
+    .zz { animation: zz 2.4s ease-in-out infinite; }
+    @keyframes pulse { 50% { transform: scale(1.3); opacity: .4; } }
+    @keyframes march { to { stroke-dashoffset: -15; } }
+    @keyframes zz { 0%, 100% { opacity: .25; } 50% { opacity: 1; } }
+    @media (prefers-reduced-motion: reduce) { .pulse, .march, .zz { animation: none; } }
+  </style>
+  <defs>
+    <marker id="ink" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#231c16"/></marker>
+    <marker id="ok" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#2b7a4b"/></marker>
+    <marker id="bad" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#c0283a"/></marker>
+  </defs>
+  <rect width="1200" height="600" fill="#ffffff"/>
+  <text x="50" y="50" font-size="23" font-weight="700">Security: four gates in front of the data</text>
+
+  <rect x="50" y="84" width="260" height="206" rx="16" fill="#ffffff" stroke="#d5cec2" stroke-width="1.5"/>
+  <circle cx="86" cy="120" r="14" fill="#231c16"/><text x="86" y="125" class="b" style="fill:#ffffff">1</text>
+  <text x="110" y="126" class="t" style="fill:#231c16">Network</text>
+  <text x="74" y="164" class="c">Only the private network of</text>
+  <text x="74" y="185" class="c">the app can reach the</text>
+  <text x="74" y="206" class="c">database. It has no public</text>
+  <text x="74" y="227" class="c">address.</text>
+  <path d="M313 187H325" fill="none" stroke="#231c16" stroke-width="2.5" marker-end="url(#ink)"/>
+  <rect x="330" y="84" width="260" height="206" rx="16" fill="#ffffff" stroke="#d5cec2" stroke-width="1.5"/>
+  <circle cx="366" cy="120" r="14" fill="#231c16"/><text x="366" y="125" class="b" style="fill:#ffffff">2</text>
+  <text x="390" y="126" class="t" style="fill:#231c16">Encryption</text>
+  <text x="354" y="164" class="c">Every connection uses TLS.</text>
+  <text x="354" y="185" class="c">The data on disk and in the</text>
+  <text x="354" y="206" class="c">backups is encrypted too.</text>
+  <path d="M593 187H605" fill="none" stroke="#231c16" stroke-width="2.5" marker-end="url(#ink)"/>
+  <rect x="610" y="84" width="260" height="206" rx="16" fill="#ffffff" stroke="#d5cec2" stroke-width="1.5"/>
+  <circle cx="646" cy="120" r="14" fill="#231c16"/><text x="646" y="125" class="b" style="fill:#ffffff">3</text>
+  <text x="670" y="126" class="t" style="fill:#231c16">Identity</text>
+  <text x="634" y="164" class="c">Each service signs in as its</text>
+  <text x="634" y="185" class="c">own role, with its own</text>
+  <text x="634" y="206" class="c">secret.</text>
+  <path d="M873 187H885" fill="none" stroke="#231c16" stroke-width="2.5" marker-end="url(#ink)"/>
+  <rect x="890" y="84" width="260" height="206" rx="16" fill="#e5f4ea" stroke="#2b7a4b" stroke-width="1.5"/>
+  <circle cx="926" cy="120" r="14" fill="#2b7a4b"/><text x="926" y="125" class="b" style="fill:#ffffff">4</text>
+  <text x="950" y="126" class="t" style="fill:#1f5c38">Privileges</text>
+  <text x="914" y="164" class="c">A role can do only what it</text>
+  <text x="914" y="185" class="c">was granted. Nothing more.</text>
+  <rect x="50" y="315" width="520" height="255" rx="16" fill="#ffffff" stroke="#d5cec2" stroke-width="1.5"/>
+  <text x="74" y="349" class="k">ROLE</text>
+  <text x="214" y="349" class="k">USED BY</text>
+  <text x="364" y="349" class="k">ALLOWED TO</text>
+  <path d="M74 366H546" stroke="#d5cec2" stroke-width="1.5"/>
+  <text x="74" y="394" class="m" font-size="13.5" font-weight="700">app_api</text>
+  <text x="214" y="394" font-size="14">The API</text>
+  <text x="364" y="394" font-size="14">Read and write orders</text>
+  <path d="M74 412H546" stroke="#d5cec2" stroke-width="1.5"/>
+  <text x="74" y="440" class="m" font-size="13.5" font-weight="700">reporting</text>
+  <text x="214" y="440" font-size="14">Report jobs</text>
+  <text x="364" y="440" font-size="14">Read only</text>
+  <path d="M74 458H546" stroke="#d5cec2" stroke-width="1.5"/>
+  <text x="74" y="486" class="m" font-size="13.5" font-weight="700">migrator</text>
+  <text x="214" y="486" font-size="14">Deployments</text>
+  <text x="364" y="486" font-size="14">Change the tables</text>
+  <path d="M74 504H546" stroke="#d5cec2" stroke-width="1.5"/>
+  <text x="74" y="532" class="m" font-size="13.5" font-weight="700">admin</text>
+  <text x="214" y="532" font-size="14">Two people</text>
+  <text x="364" y="532" font-size="14">Everything</text>
+  <rect x="600" y="315" width="550" height="255" rx="16" fill="#1e1a17"/>
+  <text x="624" y="347" class="m" font-size="12" style="fill:#b9ada0">One role for the report jobs</text>
+  <text x="624" y="381" class="m cd"><tspan style="fill:#ff9e64">CREATE ROLE</tspan> reporting <tspan style="fill:#ff9e64">LOGIN</tspan>;</text>
+  <text x="624" y="403" class="m cd"><tspan style="fill:#ff9e64">GRANT SELECT ON</tspan> orders, listings <tspan style="fill:#ff9e64">TO</tspan> reporting;</text>
+  <text x="624" y="447" class="m cd" style="fill:#8f8377">-- later, a report job tries to change a row</text>
+  <text x="624" y="469" class="m cd"><tspan style="fill:#ff9e64">UPDATE</tspan> orders <tspan style="fill:#ff9e64">SET</tspan> status = <tspan style="fill:#a8d08d">'refunded'</tspan>;</text>
+  <text x="624" y="503" class="m cd" style="fill:#ff8a8a">ERROR:  permission denied for table orders</text>
+  <text x="624" y="544" font-size="12.5" style="fill:#8f8377">A bug in a report cannot damage the orders.</text>
+</svg>

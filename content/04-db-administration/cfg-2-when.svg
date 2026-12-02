@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600" role="img" aria-label="Three kinds of setting: three need a server restart, two need only a reload, and three can be set for one session. The context column of pg_settings tells which is which.">
+  <style>
+    text { font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", sans-serif; fill: #231c16; }
+    .m { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; }
+    .t { font-size: 17px; font-weight: 700; }
+    .c { font-size: 13.5px; fill: #4a4239; }
+    .k { font-size: 11.5px; font-weight: 700; letter-spacing: .07em; fill: #6d635a; }
+    .b { font-size: 14px; font-weight: 700; text-anchor: middle; }
+    .p { font-size: 12.5px; text-anchor: middle; }
+    .ln { font-size: 15px; font-weight: 700; }
+    .cd { font-size: 12px; fill: #efe7dd; }
+    .pulse { transform-box: fill-box; transform-origin: center; animation: pulse 1.8s ease-in-out infinite; }
+    .march { stroke-dasharray: 8 7; animation: march 1s linear infinite; }
+    .zz { animation: zz 2.4s ease-in-out infinite; }
+    @keyframes pulse { 50% { transform: scale(1.3); opacity: .4; } }
+    @keyframes march { to { stroke-dashoffset: -15; } }
+    @keyframes zz { 0%, 100% { opacity: .25; } 50% { opacity: 1; } }
+    @media (prefers-reduced-motion: reduce) { .pulse, .march, .zz { animation: none; } }
+  </style>
+  <defs>
+    <marker id="ink" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#231c16"/></marker>
+    <marker id="ok" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#2b7a4b"/></marker>
+    <marker id="bad" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#c0283a"/></marker>
+  </defs>
+  <rect width="1200" height="600" fill="#ffffff"/>
+  <text x="50" y="50" font-size="23" font-weight="700">When does a change take effect?</text>
+
+  <rect x="50" y="84" width="350" height="212" rx="16" fill="#fff4d6" stroke="#b97500" stroke-width="1.5" fill-opacity=".6"/>
+  <text x="74" y="116" class="k" style="fill:#7a5000">RESTART THE SERVER</text>
+  <rect x="74" y="132" width="128" height="24" rx="6" fill="#1e1a17"/><text x="83" y="148.5" class="m" font-size="12" style="fill:#efe7dd">max_connections</text>
+  <rect x="74" y="164" width="120" height="24" rx="6" fill="#1e1a17"/><text x="83" y="180.5" class="m" font-size="12" style="fill:#efe7dd">shared_buffers</text>
+  <rect x="74" y="196" width="84" height="24" rx="6" fill="#1e1a17"/><text x="83" y="212.5" class="m" font-size="12" style="fill:#efe7dd">wal_level</text>
+  <text x="74" y="254" class="c" style="fill:#7a5000">Every connection drops for a moment.</text>
+  <text x="74" y="275" class="c" style="fill:#7a5000">Plan it for a quiet hour.</text>
+  <rect x="425" y="84" width="350" height="212" rx="16" fill="#e6f1fb" stroke="#1668b8" stroke-width="1.5" fill-opacity=".6"/>
+  <text x="449" y="116" class="k" style="fill:#0f4c8a">RELOAD, NO RESTART</text>
+  <rect x="449" y="132" width="91" height="24" rx="6" fill="#1e1a17"/><text x="458" y="148.5" class="m" font-size="12" style="fill:#efe7dd">autovacuum</text>
+  <rect x="449" y="164" width="208" height="24" rx="6" fill="#1e1a17"/><text x="458" y="180.5" class="m" font-size="12" style="fill:#efe7dd">log_min_duration_statement</text>
+  <text x="449" y="254" class="c" style="fill:#0f4c8a">Takes effect in a second or two.</text>
+  <text x="449" y="275" class="c" style="fill:#0f4c8a">Nobody is disconnected.</text>
+  <rect x="800" y="84" width="350" height="212" rx="16" fill="#e5f4ea" stroke="#2b7a4b" stroke-width="1.5" fill-opacity=".6"/>
+  <text x="824" y="116" class="k" style="fill:#1f5c38">SET IT FOR ONE SESSION</text>
+  <rect x="824" y="132" width="76" height="24" rx="6" fill="#1e1a17"/><text x="833" y="148.5" class="m" font-size="12" style="fill:#efe7dd">work_mem</text>
+  <rect x="824" y="164" width="164" height="24" rx="6" fill="#1e1a17"/><text x="833" y="180.5" class="m" font-size="12" style="fill:#efe7dd">maintenance_work_mem</text>
+  <rect x="824" y="196" width="142" height="24" rx="6" fill="#1e1a17"/><text x="833" y="212.5" class="m" font-size="12" style="fill:#efe7dd">statement_timeout</text>
+  <text x="824" y="254" class="c" style="fill:#1f5c38">One role, one session or one</text>
+  <text x="824" y="275" class="c" style="fill:#1f5c38">transaction can have its own value.</text>
+  <rect x="50" y="316" width="650" height="264" rx="16" fill="#1e1a17"/>
+  <text x="74" y="346" class="m" font-size="12" style="fill:#b9ada0">The context column tells you which kind it is</text>
+  <text x="74" y="370" class="m cd" style="fill:#b9ada0" xml:space="preserve">            name            | setting | unit |  context   </text>
+  <text x="74" y="389" class="m cd" style="fill:#5a5048" xml:space="preserve">----------------------------+---------+------+------------</text>
+  <text x="74" y="408" class="m cd" xml:space="preserve"> autovacuum                 | on      |      | <tspan style="fill:#8cc4ff">sighup</tspan></text>
+  <text x="74" y="427" class="m cd" xml:space="preserve"> log_min_duration_statement | -1      | ms   | <tspan style="fill:#8cc4ff">superuser</tspan></text>
+  <text x="74" y="446" class="m cd" xml:space="preserve"> maintenance_work_mem       | 65536   | kB   | <tspan style="fill:#a8d08d">user</tspan></text>
+  <text x="74" y="465" class="m cd" xml:space="preserve"> max_connections            | 100     |      | <tspan style="fill:#ffb347">postmaster</tspan></text>
+  <text x="74" y="484" class="m cd" xml:space="preserve"> shared_buffers             | 16384   | 8kB  | <tspan style="fill:#ffb347">postmaster</tspan></text>
+  <text x="74" y="503" class="m cd" xml:space="preserve"> statement_timeout          | 0       | ms   | <tspan style="fill:#a8d08d">user</tspan></text>
+  <text x="74" y="522" class="m cd" xml:space="preserve"> wal_level                  | replica |      | <tspan style="fill:#ffb347">postmaster</tspan></text>
+  <text x="74" y="541" class="m cd" xml:space="preserve"> work_mem                   | 4096    | kB   | <tspan style="fill:#a8d08d">user</tspan></text>
+  <text x="74" y="566" font-size="12.5" style="fill:#8f8377">Real output from PostgreSQL 18 with its default settings.</text>
+  <rect x="730" y="316" width="420" height="264" rx="16" fill="#ffffff" stroke="#d5cec2" stroke-width="1.5"/>
+  <text x="754" y="350" class="t">How to read "context"</text>
+  <text x="754" y="388" class="m" font-size="13.5" style="fill:#7a5000" font-weight="700">postmaster</text>
+  <text x="754" y="408" class="c">Read only when the server starts: restart.</text>
+  <text x="754" y="444" class="m" font-size="13.5" style="fill:#0f4c8a" font-weight="700">sighup</text>
+  <text x="754" y="464" class="c">Read again on a reload signal: no restart.</text>
+  <text x="754" y="500" class="m" font-size="13.5" style="fill:#1f5c38" font-weight="700">superuser, user</text>
+  <text x="754" y="520" class="c">Can also be set with SET, for one session.</text>
+  <text x="754" y="541" class="c">"superuser" needs a privileged role to do it.</text>
+</svg>
