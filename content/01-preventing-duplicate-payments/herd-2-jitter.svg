@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600" role="img" aria-label="Two charts with the same scale. With a fixed wait, 10,000 retries arrive in one instant. With a random extra wait of up to half a second, they arrive as about 1,000 in each 50 milliseconds.">
+  <style>
+    text { font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", sans-serif; fill: #231c16; }
+    .m { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; }
+    .t { font-size: 17px; font-weight: 700; }
+    .c { font-size: 13.5px; fill: #4a4239; }
+    .k { font-size: 11.5px; font-weight: 700; letter-spacing: .07em; fill: #6d635a; }
+    .b { font-size: 14px; font-weight: 700; text-anchor: middle; }
+    .p { font-size: 12.5px; text-anchor: middle; }
+    .ln { font-size: 15px; font-weight: 700; }
+    .cd { font-size: 12px; fill: #efe7dd; }
+    .pulse { transform-box: fill-box; transform-origin: center; animation: pulse 1.8s ease-in-out infinite; }
+    .march { stroke-dasharray: 8 7; animation: march 1s linear infinite; }
+    .zz { animation: zz 2.4s ease-in-out infinite; }
+    @keyframes pulse { 50% { transform: scale(1.3); opacity: .4; } }
+    @keyframes march { to { stroke-dashoffset: -15; } }
+    @keyframes zz { 0%, 100% { opacity: .25; } 50% { opacity: 1; } }
+    @media (prefers-reduced-motion: reduce) { .pulse, .march, .zz { animation: none; } }
+  </style>
+  <defs>
+    <marker id="ink" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#231c16"/></marker>
+    <marker id="ok" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#2b7a4b"/></marker>
+    <marker id="bad" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#c0283a"/></marker>
+  </defs>
+  <rect width="1200" height="600" fill="#ffffff"/>
+  <text x="50" y="50" font-size="23" font-weight="700">The same 10,000 retries: a wall, or a wave</text>
+
+  <rect x="50" y="84" width="540" height="386" rx="16" fill="#ffffff" stroke="#d5cec2" stroke-width="1.5"/>
+  <text x="74" y="116" class="k" style="fill:#8f1c2a">EVERY APP WAITS EXACTLY 1 S</text>
+  <path d="M80 420H560" stroke="#231c16" stroke-width="2"/>
+  <path d="M192 420V428" stroke="#231c16" stroke-width="2"/>
+  <text x="192" y="446" class="m" font-size="12" text-anchor="middle">1.0 s</text>
+  <path d="M448 420V428" stroke="#231c16" stroke-width="2"/>
+  <text x="448" y="446" class="m" font-size="12" text-anchor="middle">1.5 s</text>
+  <rect x="182" y="170" width="20" height="250" rx="4" fill="#c0283a"/>
+  <text x="214" y="190" class="ln" style="fill:#8f1c2a">10,000 requests</text>
+  <text x="214" y="211" class="c">in one instant</text>
+  <rect x="610" y="84" width="540" height="386" rx="16" fill="#ffffff" stroke="#d5cec2" stroke-width="1.5"/>
+  <text x="634" y="116" class="k" style="fill:#1f5c38">EVERY APP WAITS 1 S + A RANDOM 0 TO 0.5 S</text>
+  <path d="M640 420H1120" stroke="#231c16" stroke-width="2"/>
+  <path d="M752 420V428" stroke="#231c16" stroke-width="2"/>
+  <text x="752" y="446" class="m" font-size="12" text-anchor="middle">1.0 s</text>
+  <path d="M1008 420V428" stroke="#231c16" stroke-width="2"/>
+  <text x="1008" y="446" class="m" font-size="12" text-anchor="middle">1.5 s</text>
+  <rect class="zz" style="animation-delay:0.00s" x="755" y="395" width="20" height="25" rx="4" fill="#2b7a4b"/>
+  <rect class="zz" style="animation-delay:0.12s" x="781" y="393" width="20" height="27" rx="4" fill="#2b7a4b"/>
+  <rect class="zz" style="animation-delay:0.24s" x="806" y="396" width="20" height="24" rx="4" fill="#2b7a4b"/>
+  <rect class="zz" style="animation-delay:0.36s" x="832" y="394" width="20" height="26" rx="4" fill="#2b7a4b"/>
+  <rect class="zz" style="animation-delay:0.48s" x="857" y="394" width="20" height="26" rx="4" fill="#2b7a4b"/>
+  <rect class="zz" style="animation-delay:0.60s" x="883" y="395" width="20" height="25" rx="4" fill="#2b7a4b"/>
+  <rect class="zz" style="animation-delay:0.72s" x="908" y="396" width="20" height="24" rx="4" fill="#2b7a4b"/>
+  <rect class="zz" style="animation-delay:0.84s" x="934" y="396" width="20" height="24" rx="4" fill="#2b7a4b"/>
+  <rect class="zz" style="animation-delay:0.96s" x="960" y="394" width="20" height="26" rx="4" fill="#2b7a4b"/>
+  <rect class="zz" style="animation-delay:1.08s" x="985" y="395" width="20" height="25" rx="4" fill="#2b7a4b"/>
+  <text x="880" y="350" class="ln" text-anchor="middle" style="fill:#1f5c38">the same 10,000 requests</text>
+  <text x="880" y="371" class="c" text-anchor="middle">about 1,000 in each 50 ms (largest: 1,066)</text>
+  <rect x="50" y="490" width="1100" height="80" rx="16" fill="#e5f4ea" stroke="#2b7a4b" stroke-width="1.5"/>
+  <text x="74" y="524" font-size="15" style="fill:#1f5c38" font-weight="700">The same phones. The same number of requests. Only the timing is different.</text>
+  <text x="74" y="549" font-size="14" style="fill:#1f5c38">The wall becomes a wave. The bars on the right are one real run of 10,000 random waits.</text>
+</svg>

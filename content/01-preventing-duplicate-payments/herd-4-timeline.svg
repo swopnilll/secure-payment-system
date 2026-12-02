@@ -1,0 +1,99 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600" role="img" aria-label="A timeline of one payment. Request A inserts the key row at 11 ms, the key is STARTED until A saves the response at 201 ms. Request B is refused with 409 at 63 ms, retries at 1,213 ms and gets the saved response.">
+  <style>
+    text { font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", sans-serif; fill: #231c16; }
+    .m { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; }
+    .t { font-size: 17px; font-weight: 700; }
+    .c { font-size: 13.5px; fill: #4a4239; }
+    .k { font-size: 11.5px; font-weight: 700; letter-spacing: .07em; fill: #6d635a; }
+    .b { font-size: 14px; font-weight: 700; text-anchor: middle; }
+    .p { font-size: 12.5px; text-anchor: middle; }
+    .ln { font-size: 15px; font-weight: 700; }
+    .cd { font-size: 12px; fill: #efe7dd; }
+    .pulse { transform-box: fill-box; transform-origin: center; animation: pulse 1.8s ease-in-out infinite; }
+    .march { stroke-dasharray: 8 7; animation: march 1s linear infinite; }
+    .zz { animation: zz 2.4s ease-in-out infinite; }
+    @keyframes pulse { 50% { transform: scale(1.3); opacity: .4; } }
+    @keyframes march { to { stroke-dashoffset: -15; } }
+    @keyframes zz { 0%, 100% { opacity: .25; } 50% { opacity: 1; } }
+    @media (prefers-reduced-motion: reduce) { .pulse, .march, .zz { animation: none; } }
+  </style>
+  <defs>
+    <marker id="ink" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#231c16"/></marker>
+    <marker id="ok" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#2b7a4b"/></marker>
+    <marker id="bad" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#c0283a"/></marker>
+  </defs>
+  <rect width="1200" height="600" fill="#ffffff"/>
+  <text x="50" y="50" font-size="23" font-weight="700">One payment, two requests, from start to finish</text>
+
+  <text x="1150" y="50" class="c" font-size="12.5" text-anchor="end">time in milliseconds, not to scale</text>
+  <text x="300" y="120" class="k" style="fill:#0f4c8a">REQUEST A · THE FIRST TAP</text>
+  <path d="M50 215H1150" stroke="#1668b8" stroke-width="2.5"/>
+  <text x="50" y="440" class="k" style="fill:#4c2a9c">REQUEST B · THE SECOND TAP</text>
+  <path d="M50 375H1150" stroke="#6d3fd1" stroke-width="2.5"/>
+  <rect x="50" y="258" width="160" height="62" rx="10" fill="#ffffff" stroke="#b9ada0" stroke-width="1.5" stroke-dasharray="5 5"/>
+  <text x="130" y="285" class="k" text-anchor="middle">THE KEY ROW</text>
+  <text x="130" y="305" class="p">no key yet</text>
+  <rect x="210" y="258" width="480" height="62" rx="10" fill="#fff4d6" stroke="#b97500" stroke-width="1.5"/>
+  <text x="450" y="295" class="m" font-size="15" text-anchor="middle" style="fill:#7a5000" font-weight="700">STARTED</text>
+  <rect x="690" y="258" width="460" height="62" rx="10" fill="#e5f4ea" stroke="#2b7a4b" stroke-width="1.5"/>
+  <text x="920" y="295" class="m" font-size="15" text-anchor="middle" style="fill:#1f5c38" font-weight="700">COMPLETED · the response is saved</text>
+  <path d="M210 242V256M690 242V256" stroke="#1668b8" stroke-width="1.5" stroke-dasharray="3 3"/>
+  <path d="M410 322V350M990 322V350" stroke="#6d3fd1" stroke-width="1.5" stroke-dasharray="3 3"/>
+  <path d="M130 152V207" stroke="#1668b8" stroke-width="1.5"/>
+  <text x="130" y="237" class="m" font-size="11.5" text-anchor="middle" style="fill:#6d635a">t = 0</text>
+  <circle cx="130" cy="215" r="7" fill="#1668b8"/>
+  <text x="130" y="128" class="p" style="fill:#0f4c8a" font-weight="700">The app sends</text>
+  <text x="130" y="145" class="p" style="fill:#0f4c8a">POST /payments</text>
+  <path d="M210 192V207" stroke="#1668b8" stroke-width="1.5"/>
+  <text x="210" y="237" class="m" font-size="11.5" text-anchor="middle" style="fill:#6d635a">11</text>
+  <circle cx="210" cy="215" r="7" fill="#1668b8"/>
+  <text x="210" y="168" class="p" style="fill:#0f4c8a" font-weight="700">INSERT adds 1 row:</text>
+  <text x="210" y="185" class="p" style="fill:#0f4c8a">A owns the key</text>
+  <path d="M610 152V207" stroke="#1668b8" stroke-width="1.5"/>
+  <text x="610" y="237" class="m" font-size="11.5" text-anchor="middle" style="fill:#6d635a">200</text>
+  <circle cx="610" cy="215" r="7" fill="#1668b8"/>
+  <text x="610" y="128" class="p" style="fill:#0f4c8a" font-weight="700">The gateway</text>
+  <text x="610" y="145" class="p" style="fill:#0f4c8a">confirms the charge</text>
+  <path d="M690 192V207" stroke="#1668b8" stroke-width="1.5"/>
+  <text x="690" y="237" class="m" font-size="11.5" text-anchor="middle" style="fill:#6d635a">201</text>
+  <circle cx="690" cy="215" r="7" fill="#1668b8"/>
+  <text x="690" y="168" class="p" style="fill:#0f4c8a" font-weight="700">A saves the</text>
+  <text x="690" y="185" class="p" style="fill:#0f4c8a">response</text>
+  <path d="M770 152V207" stroke="#1668b8" stroke-width="1.5"/>
+  <text x="770" y="237" class="m" font-size="11.5" text-anchor="middle" style="fill:#6d635a">202</text>
+  <circle cx="770" cy="215" r="7" fill="#1668b8"/>
+  <text x="770" y="128" class="p" style="fill:#0f4c8a" font-weight="700">A answers</text>
+  <text x="770" y="145" class="p" style="fill:#0f4c8a">201 + the receipt</text>
+  <path d="M330 383V394" stroke="#6d3fd1" stroke-width="1.5"/>
+  <text x="330" y="361" class="m" font-size="11.5" text-anchor="middle" style="fill:#6d635a">50</text>
+  <circle cx="330" cy="375" r="7" fill="#6d3fd1"/>
+  <text x="330" y="408" class="p" style="fill:#4c2a9c" font-weight="700">The user taps</text>
+  <text x="330" y="425" class="p" style="fill:#4c2a9c">again: same key</text>
+  <path d="M410 383V436" stroke="#6d3fd1" stroke-width="1.5"/>
+  <text x="410" y="361" class="m" font-size="11.5" text-anchor="middle" style="fill:#6d635a">61</text>
+  <circle cx="410" cy="375" r="7" fill="#6d3fd1"/>
+  <text x="410" y="450" class="p" style="fill:#4c2a9c" font-weight="700">INSERT adds 0 rows:</text>
+  <text x="410" y="467" class="p" style="fill:#4c2a9c">the key exists</text>
+  <path d="M490 383V394" stroke="#6d3fd1" stroke-width="1.5"/>
+  <text x="490" y="361" class="m" font-size="11.5" text-anchor="middle" style="fill:#6d635a">63</text>
+  <circle cx="490" cy="375" r="7" fill="#6d3fd1"/>
+  <text x="490" y="408" class="p" style="fill:#4c2a9c" font-weight="700">B answers 409,</text>
+  <text x="490" y="425" class="p" style="fill:#4c2a9c">wait 1,150 ms</text>
+  <path d="M900 383V394" stroke="#6d3fd1" stroke-width="1.5"/>
+  <text x="900" y="361" class="m" font-size="11.5" text-anchor="middle" style="fill:#6d635a">1,213</text>
+  <circle cx="900" cy="375" r="7" fill="#6d3fd1"/>
+  <text x="900" y="408" class="p" style="fill:#4c2a9c" font-weight="700">The app retries</text>
+  <text x="900" y="425" class="p" style="fill:#4c2a9c">after 1,150 ms</text>
+  <path d="M990 383V436" stroke="#6d3fd1" stroke-width="1.5"/>
+  <text x="990" y="361" class="m" font-size="11.5" text-anchor="middle" style="fill:#6d635a">1,224</text>
+  <circle cx="990" cy="375" r="7" fill="#6d3fd1"/>
+  <text x="990" y="450" class="p" style="fill:#4c2a9c" font-weight="700">B reads the row:</text>
+  <text x="990" y="467" class="p" style="fill:#4c2a9c">COMPLETED</text>
+  <path d="M1080 383V394" stroke="#2b7a4b" stroke-width="1.5"/>
+  <text x="1080" y="361" class="m" font-size="11.5" text-anchor="middle" style="fill:#6d635a">1,226</text>
+  <circle cx="1080" cy="375" r="7" fill="#2b7a4b"/>
+  <text x="1080" y="408" class="p" style="fill:#1f5c38" font-weight="700">B answers 201,</text>
+  <text x="1080" y="425" class="p" style="fill:#1f5c38">the same receipt</text>
+  <rect x="50" y="505" width="1100" height="70" rx="16" fill="#e5f4ea" stroke="#2b7a4b" stroke-width="1.5"/>
+  <text x="74" y="547" font-size="15.5" style="fill:#1f5c38" font-weight="700">Two requests, one conflict and one retry. The customer sees one payment and one receipt.</text>
+</svg>

@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600" role="img" aria-label="A bar chart of requests per second. Normal traffic is 1,000. After a one-second gateway pause, 10,000 retries arrive in the same second, far above what the servers can take, and again in the next seconds.">
+  <style>
+    text { font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", sans-serif; fill: #231c16; }
+    .m { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; }
+    .t { font-size: 17px; font-weight: 700; }
+    .c { font-size: 13.5px; fill: #4a4239; }
+    .k { font-size: 11.5px; font-weight: 700; letter-spacing: .07em; fill: #6d635a; }
+    .b { font-size: 14px; font-weight: 700; text-anchor: middle; }
+    .p { font-size: 12.5px; text-anchor: middle; }
+    .ln { font-size: 15px; font-weight: 700; }
+    .cd { font-size: 12px; fill: #efe7dd; }
+    .pulse { transform-box: fill-box; transform-origin: center; animation: pulse 1.8s ease-in-out infinite; }
+    .march { stroke-dasharray: 8 7; animation: march 1s linear infinite; }
+    .zz { animation: zz 2.4s ease-in-out infinite; }
+    @keyframes pulse { 50% { transform: scale(1.3); opacity: .4; } }
+    @keyframes march { to { stroke-dashoffset: -15; } }
+    @keyframes zz { 0%, 100% { opacity: .25; } 50% { opacity: 1; } }
+    @media (prefers-reduced-motion: reduce) { .pulse, .march, .zz { animation: none; } }
+  </style>
+  <defs>
+    <marker id="ink" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#231c16"/></marker>
+    <marker id="ok" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#2b7a4b"/></marker>
+    <marker id="bad" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#c0283a"/></marker>
+  </defs>
+  <rect width="1200" height="600" fill="#ffffff"/>
+  <text x="50" y="50" font-size="23" font-weight="700">A pause of one second becomes a wall of retries</text>
+
+  <text x="90" y="110" class="k">REQUESTS PER SECOND</text>
+  <path d="M90 470H750" stroke="#231c16" stroke-width="2"/>
+  <rect x="110" y="443" width="64" height="27" rx="6" fill="#2b7a4b"/>
+  <text x="142" y="433" class="b" style="fill:#1f5c38">1,000</text>
+  <text x="142" y="493" class="m" font-size="12" text-anchor="middle">11:59:58</text>
+  <rect x="215" y="443" width="64" height="27" rx="6" fill="#2b7a4b"/>
+  <text x="247" y="433" class="b" style="fill:#1f5c38">1,000</text>
+  <text x="247" y="493" class="m" font-size="12" text-anchor="middle">11:59:59</text>
+  <rect x="320" y="443" width="64" height="27" rx="6" fill="#2b7a4b"/>
+  <text x="352" y="433" class="b" style="fill:#1f5c38">1,000</text>
+  <text x="352" y="493" class="m" font-size="12" text-anchor="middle">12:00:00</text>
+  <rect x="425" y="170" width="64" height="300" rx="6" fill="#c0283a"/>
+  <text x="457" y="160" class="b" style="fill:#8f1c2a">11,000</text>
+  <text x="457" y="493" class="m" font-size="12" text-anchor="middle">12:00:01</text>
+  <rect x="530" y="170" width="64" height="300" rx="6" fill="#c0283a"/>
+  <text x="562" y="160" class="b" style="fill:#8f1c2a">11,000</text>
+  <text x="562" y="493" class="m" font-size="12" text-anchor="middle">12:00:02</text>
+  <rect x="635" y="170" width="64" height="300" rx="6" fill="#c0283a"/>
+  <text x="667" y="160" class="b" style="fill:#8f1c2a">11,000</text>
+  <text x="667" y="493" class="m" font-size="12" text-anchor="middle">12:00:03</text>
+  <path class="march" d="M90 388H750" stroke="#b97500" stroke-width="2.5"/>
+  <text x="96" y="378" font-size="12.5" style="fill:#7a5000" font-weight="700">the servers can take 3,000 / s</text>
+  <circle class="pulse" cx="352" cy="410" r="6" fill="#c0283a"/>
+  <text x="352" y="335" class="p" style="fill:#8f1c2a">the gateway</text>
+  <text x="352" y="352" class="p" style="fill:#8f1c2a">pauses for 1 s</text>
+  <path d="M352 360V398" stroke="#c0283a" stroke-width="2"/>
+  <rect x="790" y="84" width="360" height="106" rx="16" fill="#ffffff" stroke="#d5cec2" stroke-width="1.5"/>
+  <text x="814" y="120" class="m" font-size="15" style="fill:#231c16" font-weight="700">12:00:00</text>
+  <text x="814" y="148" class="c">The gateway pauses for one second.</text>
+  <text x="814" y="169" class="c">10,000 payments in flight fail together.</text>
+  <rect x="790" y="206" width="360" height="106" rx="16" fill="#fdeaec" stroke="#c0283a" stroke-width="1.5"/>
+  <text x="814" y="242" class="m" font-size="15" style="fill:#8f1c2a" font-weight="700">12:00:01</text>
+  <text x="814" y="270" class="c" style="fill:#8f1c2a">Every app waits exactly 1 second.</text>
+  <text x="814" y="291" class="c" style="fill:#8f1c2a">10,000 retries arrive in the same instant.</text>
+  <rect x="790" y="328" width="360" height="106" rx="16" fill="#fdeaec" stroke="#c0283a" stroke-width="1.5"/>
+  <text x="814" y="364" class="m" font-size="15" style="fill:#8f1c2a" font-weight="700">12:00:02</text>
+  <text x="814" y="392" class="c" style="fill:#8f1c2a">The servers cannot answer them all. The</text>
+  <text x="814" y="413" class="c" style="fill:#8f1c2a">failed ones retry. Again all together.</text>
+  <rect x="50" y="515" width="1100" height="60" rx="16" fill="#fdeaec" stroke="#c0283a" stroke-width="1.5"/>
+  <text x="74" y="551" font-size="15" style="fill:#8f1c2a" font-weight="700">The pause lasted one second. The retries, all at the same instant, keep the overload alive.</text>
+</svg>

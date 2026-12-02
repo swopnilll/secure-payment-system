@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600" role="img" aria-label="The seven problems of this section and the mechanism that stops each one, ending in the guarantee that the same key always gives the same result">
+  <style>
+    text { font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", sans-serif; fill: #231c16; }
+    .m { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; }
+    .t { font-size: 17px; font-weight: 700; }
+    .c { font-size: 13.5px; fill: #4a4239; }
+    .k { font-size: 11.5px; font-weight: 700; letter-spacing: .07em; fill: #6d635a; }
+    .b { font-size: 14px; font-weight: 700; text-anchor: middle; }
+    .p { font-size: 12.5px; text-anchor: middle; }
+    .ln { font-size: 15px; font-weight: 700; }
+    .cd { font-size: 12px; fill: #efe7dd; }
+    .pulse { transform-box: fill-box; transform-origin: center; animation: pulse 1.8s ease-in-out infinite; }
+    .march { stroke-dasharray: 8 7; animation: march 1s linear infinite; }
+    .zz { animation: zz 2.4s ease-in-out infinite; }
+    @keyframes pulse { 50% { transform: scale(1.3); opacity: .4; } }
+    @keyframes march { to { stroke-dashoffset: -15; } }
+    @keyframes zz { 0%, 100% { opacity: .25; } 50% { opacity: 1; } }
+    @media (prefers-reduced-motion: reduce) { .pulse, .march, .zz { animation: none; } }
+  </style>
+  <defs>
+    <marker id="ink" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#231c16"/></marker>
+    <marker id="ok" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#2b7a4b"/></marker>
+    <marker id="bad" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#c0283a"/></marker>
+  </defs>
+  <rect width="1200" height="600" fill="#ffffff"/>
+  <text x="50" y="50" font-size="23" font-weight="700">Seven problems, seven mechanisms, one guarantee</text>
+
+  <text x="100" y="104" class="k">WHAT CAN GO WRONG</text>
+  <text x="600" y="104" class="k">WHAT STOPS IT</text>
+  <rect x="50" y="116" width="1100" height="44" rx="10" fill="#ffffff" stroke="#d5cec2" stroke-width="1.5"/>
+  <circle cx="76" cy="138" r="14" fill="#231c16"/><text x="76" y="143" class="b" style="fill:#ffffff">1</text>
+  <text x="104" y="143" font-size="14.5" style="fill:#8f1c2a">A retry looks like a new payment</text>
+  <path d="M548 138H580" fill="none" stroke="#231c16" stroke-width="2.5" marker-end="url(#ink)"/>
+  <text x="600" y="143" font-size="14.5" style="fill:#1f5c38" font-weight="700">An idempotency key for each intent to pay</text>
+  <text x="1128" y="142" class="k" text-anchor="end">LESSON 5</text>
+  <rect x="50" y="168" width="1100" height="44" rx="10" fill="#ffffff" stroke="#d5cec2" stroke-width="1.5"/>
+  <circle cx="76" cy="190" r="14" fill="#231c16"/><text x="76" y="195" class="b" style="fill:#ffffff">2</text>
+  <text x="104" y="195" font-size="14.5" style="fill:#8f1c2a">Two requests check at the same instant</text>
+  <path d="M548 190H580" fill="none" stroke="#231c16" stroke-width="2.5" marker-end="url(#ink)"/>
+  <text x="600" y="195" font-size="14.5" style="fill:#1f5c38" font-weight="700">One atomic step: SET with NX</text>
+  <text x="1128" y="194" class="k" text-anchor="end">LESSON 5</text>
+  <rect x="50" y="220" width="1100" height="44" rx="10" fill="#ffffff" stroke="#d5cec2" stroke-width="1.5"/>
+  <circle cx="76" cy="242" r="14" fill="#231c16"/><text x="76" y="247" class="b" style="fill:#ffffff">3</text>
+  <text x="104" y="247" font-size="14.5" style="fill:#8f1c2a">The key and the payment must agree</text>
+  <path d="M548 242H580" fill="none" stroke="#231c16" stroke-width="2.5" marker-end="url(#ink)"/>
+  <text x="600" y="247" font-size="14.5" style="fill:#1f5c38" font-weight="700">A unique key in the same transaction</text>
+  <text x="1128" y="246" class="k" text-anchor="end">LESSON 6</text>
+  <rect x="50" y="272" width="1100" height="44" rx="10" fill="#ffffff" stroke="#d5cec2" stroke-width="1.5"/>
+  <circle cx="76" cy="294" r="14" fill="#231c16"/><text x="76" y="299" class="b" style="fill:#ffffff">4</text>
+  <text x="104" y="299" font-size="14.5" style="fill:#8f1c2a">A server dies while it holds the key</text>
+  <path d="M548 294H580" fill="none" stroke="#231c16" stroke-width="2.5" marker-end="url(#ink)"/>
+  <text x="600" y="299" font-size="14.5" style="fill:#1f5c38" font-weight="700">The age of the key: wait, then take over</text>
+  <text x="1128" y="298" class="k" text-anchor="end">LESSON 7</text>
+  <rect x="50" y="324" width="1100" height="44" rx="10" fill="#ffffff" stroke="#d5cec2" stroke-width="1.5"/>
+  <circle cx="76" cy="346" r="14" fill="#231c16"/><text x="76" y="351" class="b" style="fill:#ffffff">5</text>
+  <text x="104" y="351" font-size="14.5" style="fill:#8f1c2a">The dead server may have charged the card</text>
+  <path d="M548 346H580" fill="none" stroke="#231c16" stroke-width="2.5" marker-end="url(#ink)"/>
+  <text x="600" y="351" font-size="14.5" style="fill:#1f5c38" font-weight="700">The same key goes to the gateway</text>
+  <text x="1128" y="350" class="k" text-anchor="end">LESSON 7</text>
+  <rect x="50" y="376" width="1100" height="44" rx="10" fill="#ffffff" stroke="#d5cec2" stroke-width="1.5"/>
+  <circle cx="76" cy="398" r="14" fill="#231c16"/><text x="76" y="403" class="b" style="fill:#ffffff">6</text>
+  <text x="104" y="403" font-size="14.5" style="fill:#8f1c2a">A state that nobody planned for</text>
+  <path d="M548 398H580" fill="none" stroke="#231c16" stroke-width="2.5" marker-end="url(#ink)"/>
+  <text x="600" y="403" font-size="14.5" style="fill:#1f5c38" font-weight="700">Every key expires after 24 hours</text>
+  <text x="1128" y="402" class="k" text-anchor="end">LESSON 7</text>
+  <rect x="50" y="428" width="1100" height="44" rx="10" fill="#fff4d6" stroke="#b97500" stroke-width="1.5"/>
+  <circle cx="76" cy="450" r="14" fill="#b97500"/><text x="76" y="455" class="b" style="fill:#ffffff">7</text>
+  <text x="104" y="455" font-size="14.5" style="fill:#8f1c2a">Everybody retries at the same instant</text>
+  <path d="M548 450H580" fill="none" stroke="#231c16" stroke-width="2.5" marker-end="url(#ink)"/>
+  <text x="600" y="455" font-size="14.5" style="fill:#1f5c38" font-weight="700">Backoff with jitter</text>
+  <text x="1128" y="454" class="k" text-anchor="end">LESSON 8</text>
+  <rect x="50" y="492" width="1100" height="84" rx="16" fill="#e5f4ea" stroke="#2b7a4b" stroke-width="1.5"/>
+  <text x="600" y="528" font-size="18" text-anchor="middle" style="fill:#1f5c38" font-weight="700">The same key always gives the same result, however many retries arrive.</text>
+  <text x="600" y="555" font-size="14.5" text-anchor="middle" style="fill:#1f5c38">One payment. One receipt. No duplicates.</text>
+</svg>

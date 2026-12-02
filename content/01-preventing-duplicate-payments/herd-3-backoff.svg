@@ -1,0 +1,179 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600" role="img" aria-label="Four retries on a time axis. The wait doubles from 1 to 8 seconds and each has a random extra part, so the window gets wider and the arrival rate halves each time, from 20,000 to 2,500 each second.">
+  <style>
+    text { font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", sans-serif; fill: #231c16; }
+    .m { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; }
+    .t { font-size: 17px; font-weight: 700; }
+    .c { font-size: 13.5px; fill: #4a4239; }
+    .k { font-size: 11.5px; font-weight: 700; letter-spacing: .07em; fill: #6d635a; }
+    .b { font-size: 14px; font-weight: 700; text-anchor: middle; }
+    .p { font-size: 12.5px; text-anchor: middle; }
+    .ln { font-size: 15px; font-weight: 700; }
+    .cd { font-size: 12px; fill: #efe7dd; }
+    .pulse { transform-box: fill-box; transform-origin: center; animation: pulse 1.8s ease-in-out infinite; }
+    .march { stroke-dasharray: 8 7; animation: march 1s linear infinite; }
+    .zz { animation: zz 2.4s ease-in-out infinite; }
+    @keyframes pulse { 50% { transform: scale(1.3); opacity: .4; } }
+    @keyframes march { to { stroke-dashoffset: -15; } }
+    @keyframes zz { 0%, 100% { opacity: .25; } 50% { opacity: 1; } }
+    @media (prefers-reduced-motion: reduce) { .pulse, .march, .zz { animation: none; } }
+  </style>
+  <defs>
+    <marker id="ink" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#231c16"/></marker>
+    <marker id="ok" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#2b7a4b"/></marker>
+    <marker id="bad" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#c0283a"/></marker>
+  </defs>
+  <rect width="1200" height="600" fill="#ffffff"/>
+  <text x="50" y="50" font-size="23" font-weight="700">Backoff with jitter: each retry has a wider window</text>
+
+  <text x="50" y="112" class="k">THE WAIT BEFORE EACH RETRY</text>
+  <text x="1150" y="112" class="k" text-anchor="end">IF ALL 10,000 ARE STILL RETRYING</text>
+  <text x="50" y="152" class="ln">Retry 1</text>
+  <text x="50" y="171" class="c" font-size="12.5">1 s, plus 0 to 0.5 s</text>
+  <path d="M250 155H311" stroke="#d5cec2" stroke-width="2" stroke-dasharray="3 5"/>
+  <rect x="311" y="130" width="30" height="50" rx="8" fill="#fdeaec" stroke="#c0283a" stroke-width="1.5"/>
+  <text x="1150" y="161" class="ln" text-anchor="end" style="fill:#8f1c2a">20,000 each second</text>
+  <circle cx="319" cy="167" r="2.6" fill="#c0283a"/>
+  <circle cx="331" cy="147" r="2.6" fill="#c0283a"/>
+  <circle cx="326" cy="153" r="2.6" fill="#c0283a"/>
+  <circle cx="329" cy="165" r="2.6" fill="#c0283a"/>
+  <circle cx="319" cy="139" r="2.6" fill="#c0283a"/>
+  <circle cx="332" cy="153" r="2.6" fill="#c0283a"/>
+  <circle cx="331" cy="138" r="2.6" fill="#c0283a"/>
+  <circle cx="325" cy="163" r="2.6" fill="#c0283a"/>
+  <circle cx="321" cy="170" r="2.6" fill="#c0283a"/>
+  <circle cx="333" cy="139" r="2.6" fill="#c0283a"/>
+  <circle cx="317" cy="156" r="2.6" fill="#c0283a"/>
+  <circle cx="334" cy="151" r="2.6" fill="#c0283a"/>
+  <circle cx="321" cy="152" r="2.6" fill="#c0283a"/>
+  <circle cx="317" cy="146" r="2.6" fill="#c0283a"/>
+  <circle cx="325" cy="155" r="2.6" fill="#c0283a"/>
+  <circle cx="321" cy="146" r="2.6" fill="#c0283a"/>
+  <circle cx="321" cy="154" r="2.6" fill="#c0283a"/>
+  <circle cx="322" cy="139" r="2.6" fill="#c0283a"/>
+  <circle cx="332" cy="157" r="2.6" fill="#c0283a"/>
+  <circle cx="329" cy="144" r="2.6" fill="#c0283a"/>
+  <circle cx="335" cy="167" r="2.6" fill="#c0283a"/>
+  <circle cx="319" cy="149" r="2.6" fill="#c0283a"/>
+  <circle cx="330" cy="162" r="2.6" fill="#c0283a"/>
+  <circle cx="334" cy="152" r="2.6" fill="#c0283a"/>
+  <circle cx="332" cy="161" r="2.6" fill="#c0283a"/>
+  <circle cx="322" cy="158" r="2.6" fill="#c0283a"/>
+  <text x="50" y="218" class="ln">Retry 2</text>
+  <text x="50" y="237" class="c" font-size="12.5">2 s, plus 0 to 1 s</text>
+  <path d="M250 221H372" stroke="#d5cec2" stroke-width="2" stroke-dasharray="3 5"/>
+  <rect x="372" y="196" width="61" height="50" rx="8" fill="#fdeaec" stroke="#c0283a" stroke-width="1.5"/>
+  <text x="1150" y="227" class="ln" text-anchor="end" style="fill:#8f1c2a">10,000 each second</text>
+  <circle cx="424" cy="236" r="2.6" fill="#c0283a"/>
+  <circle cx="380" cy="207" r="2.6" fill="#c0283a"/>
+  <circle cx="418" cy="229" r="2.6" fill="#c0283a"/>
+  <circle cx="410" cy="214" r="2.6" fill="#c0283a"/>
+  <circle cx="407" cy="225" r="2.6" fill="#c0283a"/>
+  <circle cx="406" cy="209" r="2.6" fill="#c0283a"/>
+  <circle cx="399" cy="217" r="2.6" fill="#c0283a"/>
+  <circle cx="413" cy="238" r="2.6" fill="#c0283a"/>
+  <circle cx="424" cy="223" r="2.6" fill="#c0283a"/>
+  <circle cx="399" cy="213" r="2.6" fill="#c0283a"/>
+  <circle cx="379" cy="205" r="2.6" fill="#c0283a"/>
+  <circle cx="400" cy="215" r="2.6" fill="#c0283a"/>
+  <circle cx="396" cy="234" r="2.6" fill="#c0283a"/>
+  <circle cx="403" cy="223" r="2.6" fill="#c0283a"/>
+  <circle cx="389" cy="205" r="2.6" fill="#c0283a"/>
+  <circle cx="393" cy="209" r="2.6" fill="#c0283a"/>
+  <circle cx="402" cy="238" r="2.6" fill="#c0283a"/>
+  <circle cx="411" cy="210" r="2.6" fill="#c0283a"/>
+  <circle cx="421" cy="231" r="2.6" fill="#c0283a"/>
+  <circle cx="413" cy="235" r="2.6" fill="#c0283a"/>
+  <circle cx="415" cy="231" r="2.6" fill="#c0283a"/>
+  <circle cx="395" cy="237" r="2.6" fill="#c0283a"/>
+  <circle cx="425" cy="209" r="2.6" fill="#c0283a"/>
+  <circle cx="414" cy="228" r="2.6" fill="#c0283a"/>
+  <circle cx="400" cy="222" r="2.6" fill="#c0283a"/>
+  <circle cx="402" cy="235" r="2.6" fill="#c0283a"/>
+  <text x="50" y="284" class="ln">Retry 3</text>
+  <text x="50" y="303" class="c" font-size="12.5">4 s, plus 0 to 2 s</text>
+  <path d="M250 287H493" stroke="#d5cec2" stroke-width="2" stroke-dasharray="3 5"/>
+  <rect x="493" y="262" width="122" height="50" rx="8" fill="#fff4d6" stroke="#b97500" stroke-width="1.5"/>
+  <text x="1150" y="293" class="ln" text-anchor="end" style="fill:#7a5000">5,000 each second</text>
+  <circle cx="525" cy="289" r="2.6" fill="#b97500"/>
+  <circle cx="540" cy="291" r="2.6" fill="#b97500"/>
+  <circle cx="568" cy="272" r="2.6" fill="#b97500"/>
+  <circle cx="501" cy="298" r="2.6" fill="#b97500"/>
+  <circle cx="528" cy="278" r="2.6" fill="#b97500"/>
+  <circle cx="608" cy="286" r="2.6" fill="#b97500"/>
+  <circle cx="591" cy="286" r="2.6" fill="#b97500"/>
+  <circle cx="569" cy="275" r="2.6" fill="#b97500"/>
+  <circle cx="569" cy="300" r="2.6" fill="#b97500"/>
+  <circle cx="557" cy="295" r="2.6" fill="#b97500"/>
+  <circle cx="573" cy="272" r="2.6" fill="#b97500"/>
+  <circle cx="582" cy="290" r="2.6" fill="#b97500"/>
+  <circle cx="532" cy="271" r="2.6" fill="#b97500"/>
+  <circle cx="594" cy="286" r="2.6" fill="#b97500"/>
+  <circle cx="578" cy="300" r="2.6" fill="#b97500"/>
+  <circle cx="577" cy="301" r="2.6" fill="#b97500"/>
+  <circle cx="542" cy="297" r="2.6" fill="#b97500"/>
+  <circle cx="548" cy="302" r="2.6" fill="#b97500"/>
+  <circle cx="596" cy="273" r="2.6" fill="#b97500"/>
+  <circle cx="514" cy="277" r="2.6" fill="#b97500"/>
+  <circle cx="605" cy="285" r="2.6" fill="#b97500"/>
+  <circle cx="568" cy="280" r="2.6" fill="#b97500"/>
+  <circle cx="555" cy="283" r="2.6" fill="#b97500"/>
+  <circle cx="538" cy="290" r="2.6" fill="#b97500"/>
+  <circle cx="563" cy="301" r="2.6" fill="#b97500"/>
+  <circle cx="574" cy="302" r="2.6" fill="#b97500"/>
+  <text x="50" y="350" class="ln">Retry 4</text>
+  <text x="50" y="369" class="c" font-size="12.5">8 s, plus 0 to 4 s</text>
+  <path d="M250 353H736" stroke="#d5cec2" stroke-width="2" stroke-dasharray="3 5"/>
+  <rect x="736" y="328" width="243" height="50" rx="8" fill="#e5f4ea" stroke="#2b7a4b" stroke-width="1.5"/>
+  <text x="1150" y="359" class="ln" text-anchor="end" style="fill:#1f5c38">2,500 each second</text>
+  <circle cx="797" cy="340" r="2.6" fill="#2b7a4b"/>
+  <circle cx="834" cy="341" r="2.6" fill="#2b7a4b"/>
+  <circle cx="758" cy="350" r="2.6" fill="#2b7a4b"/>
+  <circle cx="955" cy="363" r="2.6" fill="#2b7a4b"/>
+  <circle cx="919" cy="344" r="2.6" fill="#2b7a4b"/>
+  <circle cx="866" cy="345" r="2.6" fill="#2b7a4b"/>
+  <circle cx="782" cy="340" r="2.6" fill="#2b7a4b"/>
+  <circle cx="792" cy="368" r="2.6" fill="#2b7a4b"/>
+  <circle cx="934" cy="363" r="2.6" fill="#2b7a4b"/>
+  <circle cx="927" cy="343" r="2.6" fill="#2b7a4b"/>
+  <circle cx="814" cy="357" r="2.6" fill="#2b7a4b"/>
+  <circle cx="912" cy="365" r="2.6" fill="#2b7a4b"/>
+  <circle cx="946" cy="339" r="2.6" fill="#2b7a4b"/>
+  <circle cx="882" cy="359" r="2.6" fill="#2b7a4b"/>
+  <circle cx="859" cy="342" r="2.6" fill="#2b7a4b"/>
+  <circle cx="852" cy="339" r="2.6" fill="#2b7a4b"/>
+  <circle cx="958" cy="365" r="2.6" fill="#2b7a4b"/>
+  <circle cx="869" cy="346" r="2.6" fill="#2b7a4b"/>
+  <circle cx="953" cy="355" r="2.6" fill="#2b7a4b"/>
+  <circle cx="946" cy="365" r="2.6" fill="#2b7a4b"/>
+  <circle cx="860" cy="350" r="2.6" fill="#2b7a4b"/>
+  <circle cx="881" cy="351" r="2.6" fill="#2b7a4b"/>
+  <circle cx="780" cy="346" r="2.6" fill="#2b7a4b"/>
+  <circle cx="930" cy="337" r="2.6" fill="#2b7a4b"/>
+  <circle cx="753" cy="357" r="2.6" fill="#2b7a4b"/>
+  <circle cx="807" cy="354" r="2.6" fill="#2b7a4b"/>
+  <path d="M250 404H990" stroke="#231c16" stroke-width="2"/>
+  <path d="M250 404V412" stroke="#231c16" stroke-width="2"/>
+  <text x="250" y="430" class="m" font-size="12" text-anchor="middle">0 s</text>
+  <path d="M311 404V412" stroke="#231c16" stroke-width="2"/>
+  <text x="311" y="430" class="m" font-size="12" text-anchor="middle">1 s</text>
+  <path d="M372 404V412" stroke="#231c16" stroke-width="2"/>
+  <text x="372" y="430" class="m" font-size="12" text-anchor="middle">2 s</text>
+  <path d="M493 404V412" stroke="#231c16" stroke-width="2"/>
+  <text x="493" y="430" class="m" font-size="12" text-anchor="middle">4 s</text>
+  <path d="M736 404V412" stroke="#231c16" stroke-width="2"/>
+  <text x="736" y="430" class="m" font-size="12" text-anchor="middle">8 s</text>
+  <path d="M980 404V412" stroke="#231c16" stroke-width="2"/>
+  <text x="980" y="430" class="m" font-size="12" text-anchor="middle">12 s</text>
+  <rect x="50" y="455" width="350" height="120" rx="16" fill="#e6f1fb" stroke="#1668b8" stroke-width="1.5"/>
+  <text x="74" y="489" class="t" style="fill:#0f4c8a">Backoff</text>
+  <text x="74" y="517" class="c" style="fill:#0f4c8a">The wait doubles each time: 1, 2, 4, 8</text>
+  <text x="74" y="538" class="c" style="fill:#0f4c8a">seconds. A server in trouble gets room.</text>
+  <rect x="425" y="455" width="350" height="120" rx="16" fill="#f0eaff" stroke="#6d3fd1" stroke-width="1.5"/>
+  <text x="449" y="489" class="t" style="fill:#4c2a9c">Jitter</text>
+  <text x="449" y="517" class="c" style="fill:#4c2a9c">Each phone adds its own random part.</text>
+  <text x="449" y="538" class="c" style="fill:#4c2a9c">So the phones do not arrive together.</text>
+  <rect x="800" y="455" width="350" height="120" rx="16" fill="#e5f4ea" stroke="#2b7a4b" stroke-width="1.5"/>
+  <text x="824" y="489" class="t" style="fill:#1f5c38">Together</text>
+  <text x="824" y="517" class="c" style="fill:#1f5c38">Each window is two times as wide, so</text>
+  <text x="824" y="538" class="c" style="fill:#1f5c38">the rate halves. Retry 4 is under 3,000.</text>
+</svg>
