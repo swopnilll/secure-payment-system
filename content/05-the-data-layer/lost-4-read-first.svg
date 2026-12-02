@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600" role="img" aria-label="Five questions that a payment system asks before it writes: enough money, daily limit, frozen account, fee, discount. Each one needs a read of the current state. Read, decide, write: the data can change during the decide step.">
+  <style>
+    text { font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", sans-serif; fill: #231c16; }
+    .m { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; }
+    .t { font-size: 17px; font-weight: 700; }
+    .c { font-size: 13.5px; fill: #4a4239; }
+    .k { font-size: 11.5px; font-weight: 700; letter-spacing: .07em; fill: #6d635a; }
+    .b { font-size: 14px; font-weight: 700; text-anchor: middle; }
+    .p { font-size: 12.5px; text-anchor: middle; }
+    .ln { font-size: 15px; font-weight: 700; }
+    .cd { font-size: 12px; fill: #efe7dd; }
+    .pulse { transform-box: fill-box; transform-origin: center; animation: pulse 1.8s ease-in-out infinite; }
+    .march { stroke-dasharray: 8 7; animation: march 1s linear infinite; }
+    .zz { animation: zz 2.4s ease-in-out infinite; }
+    @keyframes pulse { 50% { transform: scale(1.3); opacity: .4; } }
+    @keyframes march { to { stroke-dashoffset: -15; } }
+    @keyframes zz { 0%, 100% { opacity: .25; } 50% { opacity: 1; } }
+    @media (prefers-reduced-motion: reduce) { .pulse, .march, .zz { animation: none; } }
+  </style>
+  <defs>
+    <marker id="ink" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#231c16"/></marker>
+    <marker id="ok" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#2b7a4b"/></marker>
+    <marker id="bad" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#c0283a"/></marker>
+  </defs>
+  <rect width="1200" height="600" fill="#ffffff"/>
+  <text x="50" y="50" font-size="23" font-weight="700">Real payments must read before they write</text>
+
+  <text x="50" y="100" class="k">QUESTIONS BEFORE A PAYMENT</text>
+  <rect x="50" y="114" width="350" height="46" rx="10" fill="#ffffff" stroke="#d5cec2" stroke-width="1.5"/>
+  <text x="70" y="142" font-size="14">Is there enough money in the account?</text>
+  <rect x="50" y="172" width="350" height="46" rx="10" fill="#ffffff" stroke="#d5cec2" stroke-width="1.5"/>
+  <text x="70" y="200" font-size="14">Is the daily limit reached?</text>
+  <rect x="50" y="230" width="350" height="46" rx="10" fill="#ffffff" stroke="#d5cec2" stroke-width="1.5"/>
+  <text x="70" y="258" font-size="14">Is the account frozen?</text>
+  <rect x="50" y="288" width="350" height="46" rx="10" fill="#ffffff" stroke="#d5cec2" stroke-width="1.5"/>
+  <text x="70" y="316" font-size="14">Does a fee apply?</text>
+  <rect x="50" y="346" width="350" height="46" rx="10" fill="#ffffff" stroke="#d5cec2" stroke-width="1.5"/>
+  <text x="70" y="374" font-size="14">Does a discount apply?</text>
+  <path d="M404 137H420V369H404M404 195H420M404 311H420M420 253H440" fill="none" stroke="#231c16" stroke-width="2.5"/>
+  <path d="M440 148V140H464" fill="none" stroke="#231c16" stroke-width="2.5" marker-end="url(#ink)"/>
+  <path d="M440 148V253" stroke="#231c16" stroke-width="2.5"/>
+  <text x="470" y="100" class="k">EACH ANSWER NEEDS THE CURRENT STATE</text>
+  <rect x="470" y="114" width="300" height="70" rx="12" fill="#e6f1fb" stroke="#1668b8" stroke-width="1.5"/>
+  <text x="620" y="144" font-size="16" text-anchor="middle" style="fill:#0f4c8a" font-weight="700">1  READ</text>
+  <text x="620" y="166" class="p" style="fill:#0f4c8a">the state comes into the application</text>
+  <rect x="470" y="208" width="300" height="94" rx="12" fill="#fff4d6" stroke="#b97500" stroke-width="1.5" stroke-dasharray="6 5"/>
+  <text x="620" y="240" font-size="16" text-anchor="middle" style="fill:#7a5000" font-weight="700">2  DECIDE</text>
+  <text x="620" y="262" class="p" style="fill:#7a5000">the rules run in the application</text>
+  <text x="620" y="282" class="p" style="fill:#8f1c2a">the data can change now</text>
+  <rect x="470" y="326" width="300" height="70" rx="12" fill="#e5f4ea" stroke="#2b7a4b" stroke-width="1.5"/>
+  <text x="620" y="356" font-size="16" text-anchor="middle" style="fill:#1f5c38" font-weight="700">3  WRITE</text>
+  <text x="620" y="378" class="p" style="fill:#1f5c38">the result goes back</text>
+  <path d="M620 186V204" fill="none" stroke="#231c16" stroke-width="2.5" marker-end="url(#ink)"/>
+  <path d="M620 304V322" fill="none" stroke="#231c16" stroke-width="2.5" marker-end="url(#ink)"/>
+  <rect x="830" y="114" width="320" height="282" rx="16" fill="#ffffff" stroke="#d5cec2" stroke-width="1.5"/>
+  <text x="854" y="148" class="t">The trap</text>
+  <text x="854" y="180" class="c" style="fill:#1f5c38">A plain "+ 50" needs no read.</text>
+  <text x="854" y="201" class="c" style="fill:#1f5c38">The database can do it alone.</text>
+  <text x="854" y="240" class="c" style="fill:#8f1c2a">A rule needs a read.</text>
+  <text x="854" y="261" class="c" style="fill:#8f1c2a">When the rule runs in the</text>
+  <text x="854" y="282" class="c" style="fill:#8f1c2a">application, the gap is open again.</text>
+  <text x="854" y="322" class="c">Real payments have rules.</text>
+  <text x="854" y="343" class="c">So real payments have the gap,</text>
+  <text x="854" y="364" class="c">if you do nothing about it.</text>
+  <rect x="50" y="420" width="1100" height="150" rx="16" fill="#fff4d6" stroke="#b97500" stroke-width="1.5"/>
+  <text x="600" y="468" font-size="19" text-anchor="middle" style="fill:#7a5000" font-weight="700">The problem is not SQL.</text>
+  <text x="600" y="502" font-size="19" text-anchor="middle" style="fill:#7a5000" font-weight="700">The problem is the time between the read and the write.</text>
+  <text x="600" y="538" font-size="14.5" text-anchor="middle" style="fill:#7a5000">In that time, a second request, a second service or a scheduled job can change the same row.</text>
+</svg>

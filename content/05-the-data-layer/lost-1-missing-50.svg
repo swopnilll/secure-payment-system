@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600" role="img" aria-label="A store account has a balance of $100. Two payments of $50 arrive at the same moment. The expected balance is $200. The balance in the database is $150.">
+  <style>
+    text { font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", sans-serif; fill: #231c16; }
+    .m { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; }
+    .t { font-size: 17px; font-weight: 700; }
+    .c { font-size: 13.5px; fill: #4a4239; }
+    .k { font-size: 11.5px; font-weight: 700; letter-spacing: .07em; fill: #6d635a; }
+    .b { font-size: 14px; font-weight: 700; text-anchor: middle; }
+    .p { font-size: 12.5px; text-anchor: middle; }
+    .ln { font-size: 15px; font-weight: 700; }
+    .cd { font-size: 12px; fill: #efe7dd; }
+    .pulse { transform-box: fill-box; transform-origin: center; animation: pulse 1.8s ease-in-out infinite; }
+    .march { stroke-dasharray: 8 7; animation: march 1s linear infinite; }
+    .zz { animation: zz 2.4s ease-in-out infinite; }
+    @keyframes pulse { 50% { transform: scale(1.3); opacity: .4; } }
+    @keyframes march { to { stroke-dashoffset: -15; } }
+    @keyframes zz { 0%, 100% { opacity: .25; } 50% { opacity: 1; } }
+    @media (prefers-reduced-motion: reduce) { .pulse, .march, .zz { animation: none; } }
+  </style>
+  <defs>
+    <marker id="ink" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#231c16"/></marker>
+    <marker id="ok" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#2b7a4b"/></marker>
+    <marker id="bad" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#c0283a"/></marker>
+  </defs>
+  <rect width="1200" height="600" fill="#ffffff"/>
+  <text x="50" y="50" font-size="23" font-weight="700">Two payments of $50, and $50 is missing</text>
+
+  <rect x="50" y="118" width="230" height="76" rx="16" fill="#e6f1fb" stroke="#1668b8" stroke-width="1.5"/>
+  <text x="74" y="148" class="k" style="fill:#0f4c8a">PAYMENT A</text>
+  <text x="74" y="176" font-size="22" style="fill:#0f4c8a" font-weight="700">+ $50</text>
+  <path d="M284 156L414 212" fill="none" stroke="#231c16" stroke-width="2.5" class="march" marker-end="url(#ink)"/>
+  <rect x="50" y="248" width="230" height="76" rx="16" fill="#e6f1fb" stroke="#1668b8" stroke-width="1.5"/>
+  <text x="74" y="278" class="k" style="fill:#0f4c8a">PAYMENT B</text>
+  <text x="74" y="306" font-size="22" style="fill:#0f4c8a" font-weight="700">+ $50</text>
+  <path d="M284 286L414 246" fill="none" stroke="#231c16" stroke-width="2.5" class="march" marker-end="url(#ink)"/>
+  <text x="349" y="236" class="p">at the same</text>
+  <text x="349" y="253" class="p">moment</text>
+  <rect x="420" y="140" width="280" height="180" rx="16" fill="#ffffff" stroke="#d5cec2" stroke-width="1.5"/>
+  <text x="560" y="176" class="k" text-anchor="middle">STORE ACCOUNT</text>
+  <text x="560" y="240" font-size="46" text-anchor="middle" font-weight="700">$100</text>
+  <text x="560" y="276" class="p">balance before the two payments</text>
+  <path d="M704 200L824 164" fill="none" stroke="#2b7a4b" stroke-width="2.5" marker-end="url(#ok)"/>
+  <path d="M704 260L824 296" fill="none" stroke="#c0283a" stroke-width="2.5" marker-end="url(#bad)"/>
+  <rect x="830" y="106" width="320" height="104" rx="16" fill="#e5f4ea" stroke="#2b7a4b" stroke-width="1.5"/>
+  <text x="854" y="138" class="k" style="fill:#1f5c38">EXPECTED</text>
+  <text x="854" y="184" font-size="34" style="fill:#1f5c38" font-weight="700">$200</text>
+  <text x="1126" y="184" class="m" font-size="13" text-anchor="end" style="fill:#1f5c38">100 + 50 + 50</text>
+  <rect x="830" y="250" width="320" height="104" rx="16" fill="#fdeaec" stroke="#c0283a" stroke-width="1.5"/>
+  <text x="854" y="282" class="k" style="fill:#8f1c2a">IN THE DATABASE</text>
+  <text x="854" y="328" font-size="34" style="fill:#8f1c2a" font-weight="700">$150</text>
+  <text x="1126" y="328" font-size="13" text-anchor="end" style="fill:#8f1c2a" font-weight="700">$50 is missing</text>
+  <rect x="50" y="394" width="354" height="76" rx="12" fill="#ffffff" stroke="#d5cec2" stroke-width="1.5"/>
+  <text x="70" y="426" font-size="14.5" font-weight="700">The two payments are valid.</text>
+  <text x="70" y="450" class="c">Each customer paid $50.</text>
+  <rect x="423" y="394" width="354" height="76" rx="12" fill="#ffffff" stroke="#d5cec2" stroke-width="1.5"/>
+  <text x="443" y="426" font-size="14.5" font-weight="700">The two requests get a success answer.</text>
+  <text x="443" y="450" class="c">No error. No crash. No alarm.</text>
+  <rect x="796" y="394" width="354" height="76" rx="12" fill="#ffffff" stroke="#d5cec2" stroke-width="1.5"/>
+  <text x="816" y="426" font-size="14.5" font-weight="700">The balance is $50 too low.</text>
+  <text x="816" y="450" class="c">Nobody is told.</text>
+  <rect x="50" y="490" width="1100" height="80" rx="16" fill="#fff4d6" stroke="#b97500" stroke-width="1.5"/>
+  <text x="74" y="524" font-size="15" style="fill:#7a5000" font-weight="700">Where did the $50 go?</text>
+  <text x="74" y="549" font-size="14" style="fill:#7a5000">The two requests each wrote the value 150. The second write replaced the first one.</text>
+</svg>

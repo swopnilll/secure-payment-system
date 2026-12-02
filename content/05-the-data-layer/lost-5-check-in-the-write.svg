@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600" role="img" aria-label="Two ways to reserve the last item of stock. When the application reads the stock and then writes, two requests are accepted for one item. When the check is the filter of one findOneAndUpdate, one request gets the document and the other gets null.">
+  <style>
+    text { font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", sans-serif; fill: #231c16; }
+    .m { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; }
+    .t { font-size: 17px; font-weight: 700; }
+    .c { font-size: 13.5px; fill: #4a4239; }
+    .k { font-size: 11.5px; font-weight: 700; letter-spacing: .07em; fill: #6d635a; }
+    .b { font-size: 14px; font-weight: 700; text-anchor: middle; }
+    .p { font-size: 12.5px; text-anchor: middle; }
+    .ln { font-size: 15px; font-weight: 700; }
+    .cd { font-size: 12px; fill: #efe7dd; }
+    .pulse { transform-box: fill-box; transform-origin: center; animation: pulse 1.8s ease-in-out infinite; }
+    .march { stroke-dasharray: 8 7; animation: march 1s linear infinite; }
+    .zz { animation: zz 2.4s ease-in-out infinite; }
+    @keyframes pulse { 50% { transform: scale(1.3); opacity: .4; } }
+    @keyframes march { to { stroke-dashoffset: -15; } }
+    @keyframes zz { 0%, 100% { opacity: .25; } 50% { opacity: 1; } }
+    @media (prefers-reduced-motion: reduce) { .pulse, .march, .zz { animation: none; } }
+  </style>
+  <defs>
+    <marker id="ink" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#231c16"/></marker>
+    <marker id="ok" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#2b7a4b"/></marker>
+    <marker id="bad" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#c0283a"/></marker>
+  </defs>
+  <rect width="1200" height="600" fill="#ffffff"/>
+  <text x="50" y="50" font-size="23" font-weight="700">Stock: put the check in the write</text>
+
+  <rect x="50" y="84" width="540" height="386" rx="16" fill="#ffffff" stroke="#d5cec2" stroke-width="1.5"/>
+  <text x="74" y="116" class="k" style="fill:#8f1c2a">THE CHECK IS IN THE APPLICATION</text>
+  <text x="566" y="116" class="m" font-size="12" text-anchor="end">5 posted, 4 sold: 1 left</text>
+  <rect x="74" y="140" width="130" height="64" rx="12" fill="#e6f1fb" stroke="#1668b8" stroke-width="1.5"/>
+  <text x="139.0" y="165" class="k" text-anchor="middle" style="fill:#0f4c8a">REQUEST A</text>
+  <text x="139.0" y="187" font-size="13" text-anchor="middle" style="fill:#0f4c8a" font-weight="700">wants 1</text>
+  <rect x="226" y="140" width="150" height="64" rx="12" fill="#fff4d6" stroke="#b97500" stroke-width="1.5"/>
+  <text x="301.0" y="165" class="k" text-anchor="middle" style="fill:#7a5000">READ</text>
+  <text x="301.0" y="187" font-size="13" text-anchor="middle" style="fill:#7a5000" font-weight="700">1 left: OK</text>
+  <rect x="398" y="140" width="168" height="64" rx="12" fill="#fdeaec" stroke="#c0283a" stroke-width="1.5"/>
+  <text x="482.0" y="165" class="k" text-anchor="middle" style="fill:#8f1c2a">WRITE</text>
+  <text x="482.0" y="187" class="m" font-size="13" text-anchor="middle" style="fill:#8f1c2a" font-weight="700">quantitySold = 5</text>
+  <path d="M207 172H220" fill="none" stroke="#231c16" stroke-width="2.5" marker-end="url(#ink)"/>
+  <path d="M379 172H392" fill="none" stroke="#231c16" stroke-width="2.5" marker-end="url(#ink)"/>
+  <rect x="74" y="232" width="130" height="64" rx="12" fill="#f0eaff" stroke="#6d3fd1" stroke-width="1.5"/>
+  <text x="139.0" y="257" class="k" text-anchor="middle" style="fill:#4c2a9c">REQUEST B</text>
+  <text x="139.0" y="279" font-size="13" text-anchor="middle" style="fill:#4c2a9c" font-weight="700">wants 1</text>
+  <rect x="226" y="232" width="150" height="64" rx="12" fill="#fff4d6" stroke="#b97500" stroke-width="1.5"/>
+  <text x="301.0" y="257" class="k" text-anchor="middle" style="fill:#7a5000">READ</text>
+  <text x="301.0" y="279" font-size="13" text-anchor="middle" style="fill:#7a5000" font-weight="700">1 left: OK</text>
+  <rect x="398" y="232" width="168" height="64" rx="12" fill="#fdeaec" stroke="#c0283a" stroke-width="1.5"/>
+  <text x="482.0" y="257" class="k" text-anchor="middle" style="fill:#8f1c2a">WRITE</text>
+  <text x="482.0" y="279" class="m" font-size="13" text-anchor="middle" style="fill:#8f1c2a" font-weight="700">quantitySold = 5</text>
+  <path d="M207 264H220" fill="none" stroke="#231c16" stroke-width="2.5" marker-end="url(#ink)"/>
+  <path d="M379 264H392" fill="none" stroke="#231c16" stroke-width="2.5" marker-end="url(#ink)"/>
+  <text x="74" y="340" class="c" style="fill:#4a4239">The two requests read "1 left" before one of them writes.</text>
+  <text x="74" y="361" class="c" style="fill:#4a4239">Each one is accepted. The counter says 5 sold, so nothing looks wrong.</text>
+  <text x="320" y="436" font-size="18" text-anchor="middle" style="fill:#8f1c2a" font-weight="700">2 orders accepted for 1 item</text>
+  <rect x="610" y="84" width="540" height="386" rx="16" fill="#ffffff" stroke="#d5cec2" stroke-width="1.5"/>
+  <text x="634" y="116" class="k" style="fill:#1f5c38">THE CHECK IS IN THE WRITE</text>
+  <rect x="634" y="132" width="492" height="112" rx="16" fill="#e5f4ea" stroke="#2b7a4b" stroke-width="1.5"/>
+  <text x="880" y="158" class="k" text-anchor="middle" style="fill:#1f5c38">ONE STEP IN THE DATABASE</text>
+  <rect x="650" y="168" width="226" height="62" rx="12" fill="#ffffff" stroke="#d5cec2" stroke-width="1.5"/>
+  <text x="763.0" y="193" class="k" text-anchor="middle" style="fill:#231c16">FILTER: THE CHECK</text>
+  <text x="763.0" y="215" class="m" font-size="13" text-anchor="middle" style="fill:#231c16" font-weight="700">posted - sold &gt;= 1</text>
+  <rect x="884" y="168" width="226" height="62" rx="12" fill="#ffffff" stroke="#d5cec2" stroke-width="1.5"/>
+  <text x="997.0" y="193" class="k" text-anchor="middle" style="fill:#231c16">UPDATE: THE CHANGE</text>
+  <text x="997.0" y="215" class="m" font-size="13" text-anchor="middle" style="fill:#231c16" font-weight="700">$inc quantitySold: 1</text>
+  <rect x="634" y="262" width="492" height="44" rx="10" fill="#e5f4ea" stroke="#2b7a4b" stroke-width="1.5"/>
+  <text x="654" y="289" font-size="14" style="fill:#1f5c38" font-weight="700">Request A</text>
+  <text x="740" y="289" font-size="14" style="fill:#1f5c38">gets the document.  201, reserved.</text>
+  <rect x="634" y="316" width="492" height="44" rx="10" fill="#fff4d6" stroke="#b97500" stroke-width="1.5"/>
+  <text x="654" y="343" font-size="14" style="fill:#7a5000" font-weight="700">Request B</text>
+  <text x="740" y="343" font-size="14" style="fill:#7a5000">gets null.  409, sold out.</text>
+  <text x="634" y="392" class="c">B is checked against the value that A left: 0. Not an old copy.</text>
+  <text x="880" y="436" font-size="18" text-anchor="middle" style="fill:#1f5c38" font-weight="700">1 order accepted for 1 item</text>
+  <rect x="50" y="490" width="1100" height="80" rx="16" fill="#ffffff" stroke="#d5cec2" stroke-width="1.5"/>
+  <text x="74" y="524" class="k">MEASURED</text>
+  <text x="160" y="524" font-size="14">20 requests at the same time for 5 items, Express and MongoDB on one machine.</text>
+  <text x="160" y="550" font-size="14.5" style="fill:#8f1c2a" font-weight="700">Check in the application: 16 to 19 accepted.</text>
+  <text x="540" y="550" font-size="14.5" style="fill:#1f5c38" font-weight="700">Check in the write: 5 accepted.</text>
+</svg>

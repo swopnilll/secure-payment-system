@@ -1,0 +1,5 @@
+{
+  "title": "The data layer",
+  "blurb": "What happens when two requests change the same row at the same moment: lost updates, and how to let thousands of requests write without losing money.",
+  "icon": "layers"
+}

@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600" role="img" aria-label="A timeline with six steps. Request A reads 100. Request B reads 100. A calculates 150. B calculates 150. A writes 150. B writes 150. The balance in the database is 150 and not 200.">
+  <style>
+    text { font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", sans-serif; fill: #231c16; }
+    .m { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; }
+    .t { font-size: 17px; font-weight: 700; }
+    .c { font-size: 13.5px; fill: #4a4239; }
+    .k { font-size: 11.5px; font-weight: 700; letter-spacing: .07em; fill: #6d635a; }
+    .b { font-size: 14px; font-weight: 700; text-anchor: middle; }
+    .p { font-size: 12.5px; text-anchor: middle; }
+    .ln { font-size: 15px; font-weight: 700; }
+    .cd { font-size: 12px; fill: #efe7dd; }
+    .pulse { transform-box: fill-box; transform-origin: center; animation: pulse 1.8s ease-in-out infinite; }
+    .march { stroke-dasharray: 8 7; animation: march 1s linear infinite; }
+    .zz { animation: zz 2.4s ease-in-out infinite; }
+    @keyframes pulse { 50% { transform: scale(1.3); opacity: .4; } }
+    @keyframes march { to { stroke-dashoffset: -15; } }
+    @keyframes zz { 0%, 100% { opacity: .25; } 50% { opacity: 1; } }
+    @media (prefers-reduced-motion: reduce) { .pulse, .march, .zz { animation: none; } }
+  </style>
+  <defs>
+    <marker id="ink" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#231c16"/></marker>
+    <marker id="ok" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#2b7a4b"/></marker>
+    <marker id="bad" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#c0283a"/></marker>
+  </defs>
+  <rect width="1200" height="600" fill="#ffffff"/>
+  <text x="50" y="50" font-size="23" font-weight="700">How $50 gets lost, step by step</text>
+
+  <text x="245" y="108" font-size="15" text-anchor="middle" style="fill:#0f4c8a" font-weight="700">Request A</text>
+  <text x="600" y="108" font-size="15" text-anchor="middle" font-weight="700">Balance in the database</text>
+  <text x="955" y="108" font-size="15" text-anchor="middle" style="fill:#4c2a9c" font-weight="700">Request B</text>
+  <path d="M245 124V456M955 124V456" stroke="#d5cec2" stroke-width="2" stroke-dasharray="4 6"/>
+  <path d="M600 124V456" stroke="#d5cec2" stroke-width="2"/>
+  <rect x="90" y="124" width="310" height="44" rx="10" fill="#e6f1fb" stroke="#1668b8" stroke-width="1.5"/>
+  <text x="245" y="151" font-size="14" text-anchor="middle" style="fill:#0f4c8a" font-weight="700">reads the balance: 100</text>
+  <circle cx="64" cy="146" r="14" fill="#1668b8"/><text x="64" y="151" class="b" style="fill:#ffffff">1</text>
+  <rect x="545" y="128" width="110" height="36" rx="18" fill="#ffffff" stroke="#d5cec2" stroke-width="1.5"/>
+  <text x="600" y="152" class="m" font-size="14" text-anchor="middle" style="fill:#231c16" font-weight="700">$100</text>
+  <path d="M540 146H406" fill="none" stroke="#231c16" stroke-width="2.5" marker-end="url(#ink)"/>
+  <rect x="800" y="180" width="310" height="44" rx="10" fill="#f0eaff" stroke="#6d3fd1" stroke-width="1.5"/>
+  <text x="955" y="207" font-size="14" text-anchor="middle" style="fill:#4c2a9c" font-weight="700">reads the balance: 100</text>
+  <circle cx="1136" cy="202" r="14" fill="#6d3fd1"/><text x="1136" y="207" class="b" style="fill:#ffffff">2</text>
+  <rect x="545" y="184" width="110" height="36" rx="18" fill="#ffffff" stroke="#d5cec2" stroke-width="1.5"/>
+  <text x="600" y="208" class="m" font-size="14" text-anchor="middle" style="fill:#231c16" font-weight="700">$100</text>
+  <path d="M660 202H794" fill="none" stroke="#231c16" stroke-width="2.5" marker-end="url(#ink)"/>
+  <rect x="90" y="236" width="310" height="44" rx="10" fill="#e6f1fb" stroke="#1668b8" stroke-width="1.5"/>
+  <text x="245" y="263" font-size="14" text-anchor="middle" style="fill:#0f4c8a" font-weight="700">calculates 100 + 50 = 150</text>
+  <circle cx="64" cy="258" r="14" fill="#1668b8"/><text x="64" y="263" class="b" style="fill:#ffffff">3</text>
+  <rect x="545" y="240" width="110" height="36" rx="18" fill="#ffffff" stroke="#d5cec2" stroke-width="1.5"/>
+  <text x="600" y="264" class="m" font-size="14" text-anchor="middle" style="fill:#231c16" font-weight="700">$100</text>
+  <rect x="800" y="292" width="310" height="44" rx="10" fill="#f0eaff" stroke="#6d3fd1" stroke-width="1.5"/>
+  <text x="955" y="319" font-size="14" text-anchor="middle" style="fill:#4c2a9c" font-weight="700">calculates 100 + 50 = 150</text>
+  <circle cx="1136" cy="314" r="14" fill="#6d3fd1"/><text x="1136" y="319" class="b" style="fill:#ffffff">4</text>
+  <rect x="545" y="296" width="110" height="36" rx="18" fill="#ffffff" stroke="#d5cec2" stroke-width="1.5"/>
+  <text x="600" y="320" class="m" font-size="14" text-anchor="middle" style="fill:#231c16" font-weight="700">$100</text>
+  <rect x="90" y="348" width="310" height="44" rx="10" fill="#e6f1fb" stroke="#1668b8" stroke-width="1.5"/>
+  <text x="245" y="375" font-size="14" text-anchor="middle" style="fill:#0f4c8a" font-weight="700">writes 150</text>
+  <circle cx="64" cy="370" r="14" fill="#1668b8"/><text x="64" y="375" class="b" style="fill:#ffffff">5</text>
+  <rect x="545" y="352" width="110" height="36" rx="18" fill="#e5f4ea" stroke="#2b7a4b" stroke-width="1.5"/>
+  <text x="600" y="376" class="m" font-size="14" text-anchor="middle" style="fill:#1f5c38" font-weight="700">$150</text>
+  <path d="M404 370H538" fill="none" stroke="#231c16" stroke-width="2.5" marker-end="url(#ink)"/>
+  <rect x="800" y="404" width="310" height="44" rx="10" fill="#fdeaec" stroke="#c0283a" stroke-width="1.5"/>
+  <text x="955" y="431" font-size="14" text-anchor="middle" style="fill:#8f1c2a" font-weight="700">writes 150</text>
+  <circle cx="1136" cy="426" r="14" fill="#6d3fd1"/><text x="1136" y="431" class="b" style="fill:#ffffff">6</text>
+  <rect x="545" y="408" width="110" height="36" rx="18" fill="#fdeaec" stroke="#c0283a" stroke-width="1.5"/>
+  <text x="600" y="432" class="m" font-size="14" text-anchor="middle" style="fill:#8f1c2a" font-weight="700">$150</text>
+  <path d="M796 426H662" fill="none" stroke="#c0283a" stroke-width="2.5" marker-end="url(#bad)"/>
+  
+  <rect x="50" y="480" width="540" height="90" rx="16" fill="#fff4d6" stroke="#b97500" stroke-width="1.5"/>
+  <text x="74" y="510" class="k" style="fill:#7a5000">PROBLEM 1 · THE RACE WINDOW  (steps 1 and 2)</text>
+  <text x="74" y="534" class="c" style="fill:#7a5000">The two requests read the same value</text>
+  <text x="74" y="555" class="c" style="fill:#7a5000">before one of them writes.</text>
+  <rect x="610" y="480" width="540" height="90" rx="16" fill="#fdeaec" stroke="#c0283a" stroke-width="1.5"/>
+  <text x="634" y="510" class="k" style="fill:#8f1c2a">PROBLEM 2 · THE LOST UPDATE  (step 6)</text>
+  <text x="634" y="534" class="c" style="fill:#8f1c2a">The write of B replaces the write of A. The balance</text>
+  <text x="634" y="555" class="c" style="fill:#8f1c2a">must be $200. No error is raised.</text>
+</svg>

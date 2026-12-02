@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600" role="img" aria-label="Two ways to add $50 to a balance. Version A is one UPDATE statement and is safe. Version B reads the balance, calculates in the application and writes the result. It has a gap between the read and the write and is not safe.">
+  <style>
+    text { font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", sans-serif; fill: #231c16; }
+    .m { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; }
+    .t { font-size: 17px; font-weight: 700; }
+    .c { font-size: 13.5px; fill: #4a4239; }
+    .k { font-size: 11.5px; font-weight: 700; letter-spacing: .07em; fill: #6d635a; }
+    .b { font-size: 14px; font-weight: 700; text-anchor: middle; }
+    .p { font-size: 12.5px; text-anchor: middle; }
+    .ln { font-size: 15px; font-weight: 700; }
+    .cd { font-size: 12px; fill: #efe7dd; }
+    .pulse { transform-box: fill-box; transform-origin: center; animation: pulse 1.8s ease-in-out infinite; }
+    .march { stroke-dasharray: 8 7; animation: march 1s linear infinite; }
+    .zz { animation: zz 2.4s ease-in-out infinite; }
+    @keyframes pulse { 50% { transform: scale(1.3); opacity: .4; } }
+    @keyframes march { to { stroke-dashoffset: -15; } }
+    @keyframes zz { 0%, 100% { opacity: .25; } 50% { opacity: 1; } }
+    @media (prefers-reduced-motion: reduce) { .pulse, .march, .zz { animation: none; } }
+  </style>
+  <defs>
+    <marker id="ink" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#231c16"/></marker>
+    <marker id="ok" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#2b7a4b"/></marker>
+    <marker id="bad" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#c0283a"/></marker>
+  </defs>
+  <rect width="1200" height="600" fill="#ffffff"/>
+  <text x="50" y="50" font-size="23" font-weight="700">Two ways to add $50</text>
+
+  <rect x="50" y="84" width="700" height="130" rx="16" fill="#1e1a17"/>
+  <text x="74" y="114" class="k" style="fill:#9ece6a">VERSION A · ONE STATEMENT</text>
+  <text x="74" y="146" class="m cd" xml:space="preserve">UPDATE accounts</text>
+  <text x="74" y="168" class="m cd" xml:space="preserve">   SET balance = balance + 50</text>
+  <text x="74" y="190" class="m cd" xml:space="preserve"> WHERE id = 'megastore';</text>
+  <rect x="770" y="84" width="380" height="130" rx="16" fill="#e5f4ea" stroke="#2b7a4b" stroke-width="1.5"/>
+  <text x="794" y="116" class="t" style="fill:#1f5c38">Safe</text>
+  <text x="794" y="144" class="c" style="fill:#1f5c38">The database reads the value, adds 50</text>
+  <text x="794" y="165" class="c" style="fill:#1f5c38">and writes the result as one step.</text>
+  <text x="794" y="186" class="c" style="fill:#1f5c38">No request can get between.</text>
+  <rect x="50" y="234" width="700" height="236" rx="16" fill="#1e1a17"/>
+  <text x="74" y="264" class="k" style="fill:#ffd978">VERSION B · READ, CALCULATE, WRITE</text>
+  <path d="M70 310V376" stroke="#e0a526" stroke-width="4" stroke-linecap="round" class="zz"/>
+  <text x="90" y="300" class="m cd" xml:space="preserve">const account = await findAccount(id);</text>
+  <text x="726" y="300" class="k" text-anchor="end" style="fill:#7dcfff">1  READ</text>
+  <text x="90" y="344" class="m cd" xml:space="preserve">const newBalance = account.balance + 50;</text>
+  <text x="726" y="344" class="k" text-anchor="end" style="fill:#ffd978">2  CALCULATE</text>
+  <text x="90" y="388" class="m cd" xml:space="preserve">await saveBalance(id, newBalance);</text>
+  <text x="726" y="388" class="k" text-anchor="end" style="fill:#9ece6a">3  WRITE</text>
+  <text x="74" y="432" class="k" style="fill:#ffd978">THE GAP</text>
+  <text x="146" y="432" font-size="13" style="fill:#ffd978">from the read to the write. A second request can read 100 here.</text>
+  <rect x="770" y="234" width="380" height="236" rx="16" fill="#fdeaec" stroke="#c0283a" stroke-width="1.5"/>
+  <text x="794" y="266" class="t" style="fill:#8f1c2a">Not safe</text>
+  <text x="794" y="294" class="c" style="fill:#8f1c2a">The value 100 leaves the database.</text>
+  <text x="794" y="315" class="c" style="fill:#8f1c2a">The application adds 50.</text>
+  <text x="794" y="336" class="c" style="fill:#8f1c2a">The application sends 150 back.</text>
+  <text x="794" y="376" font-size="14" style="fill:#8f1c2a" font-weight="700">The write says: set the balance to 150.</text>
+  <text x="794" y="397" font-size="14" style="fill:#8f1c2a" font-weight="700">It does not say: add 50.</text>
+  <text x="794" y="430" class="c" style="fill:#8f1c2a">So it removes each change that was</text>
+  <text x="794" y="451" class="c" style="fill:#8f1c2a">made after the read.</text>
+  <rect x="50" y="490" width="1100" height="80" rx="16" fill="#fff4d6" stroke="#b97500" stroke-width="1.5"/>
+  <text x="74" y="524" font-size="15" style="fill:#7a5000" font-weight="700">Version B looks correct. The sum is correct. The tests pass, because a test sends one request at a time.</text>
+  <text x="74" y="549" font-size="14" style="fill:#7a5000">It fails only when two requests are in the gap together.</text>
+</svg>
