@@ -6,20 +6,20 @@ status: draft
 
 ## 1. The Race to Update
 
-![The race to update](image.png)
+![Two requests check before one of them saves](race-1-two-requests.svg)
 
 ## 2. The Check then Act Pattern
 
-![The check-then-act pattern](image-1.png)
+![Check, then act: the gap between the two steps](race-2-check-then-act.svg)
 
 ## 3. Single Machine Intuition Fails
 
-![Single machine intuition fails](image-2.png)
+![A lock in memory protects only one process](race-3-one-process-many-servers.svg)
 
 ## 4. One Bug, Many Costumes
 
-![One bug, many costumes](image-3.png)
+![The same bug in other places](race-4-same-bug-other-places.svg)
 
 ## 5. Five Tools that Close the Race Window
 
-![Five tools that close the race window](image-4.png)
+![Five tools that close the race window](race-5-five-tools.svg)

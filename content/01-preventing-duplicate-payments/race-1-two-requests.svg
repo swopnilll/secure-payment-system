@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600" role="img" aria-label="Two requests for the same order on a timeline. Request A checks at 0 ms and request B at 5 ms. They each find no payment. A charges and saves at 40 ms, B at 45 ms. The payments table ends with two rows of $50.">
+  <style>
+    text { font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", sans-serif; fill: #231c16; }
+    .m { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; }
+    .t { font-size: 17px; font-weight: 700; }
+    .c { font-size: 13.5px; fill: #4a4239; }
+    .k { font-size: 11.5px; font-weight: 700; letter-spacing: .07em; fill: #6d635a; }
+    .b { font-size: 14px; font-weight: 700; text-anchor: middle; }
+    .p { font-size: 12.5px; text-anchor: middle; }
+    .ln { font-size: 15px; font-weight: 700; }
+    .cd { font-size: 12px; fill: #efe7dd; }
+    .pulse { transform-box: fill-box; transform-origin: center; animation: pulse 1.8s ease-in-out infinite; }
+    .march { stroke-dasharray: 8 7; animation: march 1s linear infinite; }
+    .zz { animation: zz 2.4s ease-in-out infinite; }
+    @keyframes pulse { 50% { transform: scale(1.3); opacity: .4; } }
+    @keyframes march { to { stroke-dashoffset: -15; } }
+    @keyframes zz { 0%, 100% { opacity: .25; } 50% { opacity: 1; } }
+    @media (prefers-reduced-motion: reduce) { .pulse, .march, .zz { animation: none; } }
+  </style>
+  <defs>
+    <marker id="ink" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#231c16"/></marker>
+    <marker id="ok" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#2b7a4b"/></marker>
+    <marker id="bad" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#c0283a"/></marker>
+  </defs>
+  <rect width="1200" height="600" fill="#ffffff"/>
+  <text x="50" y="50" font-size="23" font-weight="700">Two requests check before one of them saves</text>
+
+  <rect x="436" y="96" width="188" height="212" rx="12" fill="#fff4d6" stroke="#b97500" stroke-width="1.5" stroke-dasharray="6 5"/>
+  <text x="530" y="200" class="k" text-anchor="middle" style="fill:#7a5000">THE RACE WINDOW</text>
+  <text x="530" y="220" class="p" style="fill:#7a5000">both have checked,</text>
+  <text x="530" y="237" class="p" style="fill:#7a5000">no one has saved</text>
+  <text x="50" y="145" font-size="16" style="fill:#0f4c8a" font-weight="700">Request A</text>
+  <path d="M350 140H630" stroke="#1668b8" stroke-width="2.5" class="march"/>
+  <rect x="210.0" y="116" width="140" height="48" rx="10" fill="#e6f1fb" stroke="#1668b8" stroke-width="1.5"/>
+  <text x="280" y="135" class="k" text-anchor="middle" style="fill:#0f4c8a">CHECK</text>
+  <text x="280" y="154" class="m" font-size="12.5" text-anchor="middle" style="fill:#0f4c8a" font-weight="700">0 rows found</text>
+  <rect x="630.0" y="116" width="140" height="48" rx="10" fill="#e6f1fb" stroke="#1668b8" stroke-width="1.5"/>
+  <text x="700" y="135" class="k" text-anchor="middle" style="fill:#0f4c8a">ACT</text>
+  <text x="700" y="154" class="m" font-size="12.5" text-anchor="middle" style="fill:#0f4c8a" font-weight="700">charge + save</text>
+  <path d="M772 140H924" fill="none" stroke="#c0283a" stroke-width="2.5" marker-end="url(#bad)"/>
+  <text x="50" y="273" font-size="16" style="fill:#4c2a9c" font-weight="700">Request B</text>
+  <path d="M430 268H710" stroke="#6d3fd1" stroke-width="2.5" class="march"/>
+  <rect x="290.0" y="244" width="140" height="48" rx="10" fill="#f0eaff" stroke="#6d3fd1" stroke-width="1.5"/>
+  <text x="360" y="263" class="k" text-anchor="middle" style="fill:#4c2a9c">CHECK</text>
+  <text x="360" y="282" class="m" font-size="12.5" text-anchor="middle" style="fill:#4c2a9c" font-weight="700">0 rows found</text>
+  <rect x="710.0" y="244" width="140" height="48" rx="10" fill="#f0eaff" stroke="#6d3fd1" stroke-width="1.5"/>
+  <text x="780" y="263" class="k" text-anchor="middle" style="fill:#4c2a9c">ACT</text>
+  <text x="780" y="282" class="m" font-size="12.5" text-anchor="middle" style="fill:#4c2a9c" font-weight="700">charge + save</text>
+  <path d="M852 268H924" fill="none" stroke="#c0283a" stroke-width="2.5" marker-end="url(#bad)"/>
+  <path d="M200 330H890" stroke="#231c16" stroke-width="2"/>
+  <path d="M280 324V336" stroke="#231c16" stroke-width="2"/>
+  <text x="280" y="354" class="m" font-size="12" text-anchor="middle">0 ms</text>
+  <path d="M360 324V336" stroke="#231c16" stroke-width="2"/>
+  <text x="360" y="354" class="m" font-size="12" text-anchor="middle">5 ms</text>
+  <path d="M700 324V336" stroke="#231c16" stroke-width="2"/>
+  <text x="700" y="354" class="m" font-size="12" text-anchor="middle">40 ms</text>
+  <path d="M780 324V336" stroke="#231c16" stroke-width="2"/>
+  <text x="780" y="354" class="m" font-size="12" text-anchor="middle">45 ms</text>
+  <rect x="930" y="84" width="220" height="236" rx="16" fill="#ffffff" stroke="#d5cec2" stroke-width="1.5"/>
+  <text x="954" y="108" class="k">PAYMENTS TABLE</text>
+  <rect x="948" y="120" width="184" height="40" rx="8" fill="#fdeaec" stroke="#c0283a" stroke-width="1.5"/>
+  <text x="962" y="145" class="m" font-size="13" style="fill:#8f1c2a">order 8841</text>
+  <text x="1118" y="145" class="m" font-size="13" text-anchor="end" style="fill:#8f1c2a" font-weight="700">$50</text>
+  <rect x="948" y="248" width="184" height="40" rx="8" fill="#fdeaec" stroke="#c0283a" stroke-width="1.5"/>
+  <text x="962" y="273" class="m" font-size="13" style="fill:#8f1c2a">order 8841</text>
+  <text x="1118" y="273" class="m" font-size="13" text-anchor="end" style="fill:#8f1c2a" font-weight="700">$50</text>
+  <text x="1040" y="209" class="p" style="fill:#8f1c2a">2 rows, 2 charges</text>
+  <rect x="50" y="380" width="1100" height="90" rx="16" fill="#fdeaec" stroke="#c0283a" stroke-width="1.5"/>
+  <text x="74" y="416" font-size="15" style="fill:#8f1c2a" font-weight="700">The two requests checked. The two requests saw no payment. The two requests charged the card.</text>
+  <text x="74" y="442" font-size="14" style="fill:#8f1c2a">Nothing stopped the second writer. The customer paid $100 for a $50 order.</text>
+  <rect x="50" y="490" width="1100" height="80" rx="16" fill="#ffffff" stroke="#d5cec2" stroke-width="1.5"/>
+  <text x="600" y="524" font-size="15.5" text-anchor="middle" font-weight="700">Each request is correct when it runs alone.</text>
+  <text x="600" y="549" font-size="14.5" text-anchor="middle" style="fill:#4a4239">The bug exists only when two requests run at the same time.</text>
+</svg>

@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600" role="img" aria-label="Five tools that close the race window: an idempotency key, a unique constraint, an atomic conditional write, a version check and a lock, each with a one-line description and a short example.">
+  <style>
+    text { font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", sans-serif; fill: #231c16; }
+    .m { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; }
+    .t { font-size: 17px; font-weight: 700; }
+    .c { font-size: 13.5px; fill: #4a4239; }
+    .k { font-size: 11.5px; font-weight: 700; letter-spacing: .07em; fill: #6d635a; }
+    .b { font-size: 14px; font-weight: 700; text-anchor: middle; }
+    .p { font-size: 12.5px; text-anchor: middle; }
+    .ln { font-size: 15px; font-weight: 700; }
+    .cd { font-size: 12px; fill: #efe7dd; }
+    .pulse { transform-box: fill-box; transform-origin: center; animation: pulse 1.8s ease-in-out infinite; }
+    .march { stroke-dasharray: 8 7; animation: march 1s linear infinite; }
+    .zz { animation: zz 2.4s ease-in-out infinite; }
+    @keyframes pulse { 50% { transform: scale(1.3); opacity: .4; } }
+    @keyframes march { to { stroke-dashoffset: -15; } }
+    @keyframes zz { 0%, 100% { opacity: .25; } 50% { opacity: 1; } }
+    @media (prefers-reduced-motion: reduce) { .pulse, .march, .zz { animation: none; } }
+  </style>
+  <defs>
+    <marker id="ink" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#231c16"/></marker>
+    <marker id="ok" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#2b7a4b"/></marker>
+    <marker id="bad" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#c0283a"/></marker>
+  </defs>
+  <rect width="1200" height="600" fill="#ffffff"/>
+  <text x="50" y="50" font-size="23" font-weight="700">Five tools that close the race window</text>
+
+  <rect x="50" y="84" width="1100" height="68" rx="14" fill="#ffffff" stroke="#d5cec2" stroke-width="1.5"/>
+  <rect x="50" y="84" width="8" height="68" rx="4" fill="#1668b8"/>
+  <circle cx="90" cy="118" r="14" fill="#1668b8"/><text x="90" y="123" class="b" style="fill:#ffffff">1</text>
+  <text x="120" y="113" class="t" style="fill:#0f4c8a">Idempotency key</text>
+  <text x="120" y="136" class="c" font-size="13">The caller gives one key to each intent to pay. A repeat with the same key gets the first result.</text>
+  <rect x="850" y="100" width="280" height="36" rx="8" fill="#1e1a17"/>
+  <text x="990" y="123" class="m cd" text-anchor="middle">Idempotency-Key: 7c9e…0ae7</text>
+  <rect x="50" y="164" width="1100" height="68" rx="14" fill="#ffffff" stroke="#d5cec2" stroke-width="1.5"/>
+  <rect x="50" y="164" width="8" height="68" rx="4" fill="#2b7a4b"/>
+  <circle cx="90" cy="198" r="14" fill="#2b7a4b"/><text x="90" y="203" class="b" style="fill:#ffffff">2</text>
+  <text x="120" y="193" class="t" style="fill:#1f5c38">Unique constraint</text>
+  <text x="120" y="216" class="c" font-size="13">The database refuses a second row that has the same value.</text>
+  <rect x="850" y="180" width="280" height="36" rx="8" fill="#1e1a17"/>
+  <text x="990" y="203" class="m cd" text-anchor="middle">UNIQUE (order_id)</text>
+  <rect x="50" y="244" width="1100" height="68" rx="14" fill="#ffffff" stroke="#d5cec2" stroke-width="1.5"/>
+  <rect x="50" y="244" width="8" height="68" rx="4" fill="#6d3fd1"/>
+  <circle cx="90" cy="278" r="14" fill="#6d3fd1"/><text x="90" y="283" class="b" style="fill:#ffffff">3</text>
+  <text x="120" y="273" class="t" style="fill:#4c2a9c">Atomic conditional write</text>
+  <text x="120" y="296" class="c" font-size="13">One statement changes the row only if it is still in the state that you expect.</text>
+  <rect x="850" y="260" width="280" height="36" rx="8" fill="#1e1a17"/>
+  <text x="990" y="283" class="m cd" text-anchor="middle">UPDATE … WHERE status = 'pending'</text>
+  <rect x="50" y="324" width="1100" height="68" rx="14" fill="#ffffff" stroke="#d5cec2" stroke-width="1.5"/>
+  <rect x="50" y="324" width="8" height="68" rx="4" fill="#b97500"/>
+  <circle cx="90" cy="358" r="14" fill="#b97500"/><text x="90" y="363" class="b" style="fill:#ffffff">4</text>
+  <text x="120" y="353" class="t" style="fill:#7a5000">Version check</text>
+  <text x="120" y="376" class="c" font-size="13">All requests go on. At save time, a request that read an old version fails.</text>
+  <rect x="850" y="340" width="280" height="36" rx="8" fill="#1e1a17"/>
+  <text x="990" y="363" class="m cd" text-anchor="middle">UPDATE … WHERE version = 7</text>
+  <rect x="50" y="404" width="1100" height="68" rx="14" fill="#ffffff" stroke="#d5cec2" stroke-width="1.5"/>
+  <rect x="50" y="404" width="8" height="68" rx="4" fill="#c0283a"/>
+  <circle cx="90" cy="438" r="14" fill="#c0283a"/><text x="90" y="443" class="b" style="fill:#ffffff">5</text>
+  <text x="120" y="433" class="t" style="fill:#8f1c2a">Lock</text>
+  <text x="120" y="456" class="c" font-size="13">Only one request at a time can hold the row. The others wait.</text>
+  <rect x="850" y="420" width="280" height="36" rx="8" fill="#1e1a17"/>
+  <text x="990" y="443" class="m cd" text-anchor="middle">SELECT … FOR UPDATE</text>
+  <rect x="50" y="490" width="1100" height="80" rx="16" fill="#e5f4ea" stroke="#2b7a4b" stroke-width="1.5"/>
+  <text x="600" y="524" font-size="15.5" text-anchor="middle" style="fill:#1f5c38" font-weight="700">Each tool does one of two jobs.</text>
+  <text x="600" y="549" font-size="14.5" text-anchor="middle" style="fill:#1f5c38">It makes the check and the act one step, or it makes a second act do nothing.</text>
+</svg>

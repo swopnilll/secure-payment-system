@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600" role="img" aria-label="Five places with the same check-then-act bug: payments, seat booking, stock, orders and an account balance. For each one the check, the act, and what goes wrong when two requests run together.">
+  <style>
+    text { font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", sans-serif; fill: #231c16; }
+    .m { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; }
+    .t { font-size: 17px; font-weight: 700; }
+    .c { font-size: 13.5px; fill: #4a4239; }
+    .k { font-size: 11.5px; font-weight: 700; letter-spacing: .07em; fill: #6d635a; }
+    .b { font-size: 14px; font-weight: 700; text-anchor: middle; }
+    .p { font-size: 12.5px; text-anchor: middle; }
+    .ln { font-size: 15px; font-weight: 700; }
+    .cd { font-size: 12px; fill: #efe7dd; }
+    .pulse { transform-box: fill-box; transform-origin: center; animation: pulse 1.8s ease-in-out infinite; }
+    .march { stroke-dasharray: 8 7; animation: march 1s linear infinite; }
+    .zz { animation: zz 2.4s ease-in-out infinite; }
+    @keyframes pulse { 50% { transform: scale(1.3); opacity: .4; } }
+    @keyframes march { to { stroke-dashoffset: -15; } }
+    @keyframes zz { 0%, 100% { opacity: .25; } 50% { opacity: 1; } }
+    @media (prefers-reduced-motion: reduce) { .pulse, .march, .zz { animation: none; } }
+  </style>
+  <defs>
+    <marker id="ink" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#231c16"/></marker>
+    <marker id="ok" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#2b7a4b"/></marker>
+    <marker id="bad" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#c0283a"/></marker>
+  </defs>
+  <rect width="1200" height="600" fill="#ffffff"/>
+  <text x="50" y="50" font-size="23" font-weight="700">The same bug in other places</text>
+
+  <text x="98" y="102" class="k">WHERE</text>
+  <text x="290" y="102" class="k" style="fill:#0f4c8a">1. THE CHECK</text>
+  <text x="580" y="102" class="k" style="fill:#1f5c38">2. THE ACT</text>
+  <text x="850" y="102" class="k" style="fill:#8f1c2a">WHAT GOES WRONG</text>
+  <circle cx="70" cy="144" r="14" fill="#231c16"/><text x="70" y="149" class="b" style="fill:#ffffff">1</text>
+  <text x="98" y="149" font-size="15" font-weight="700">Payments</text>
+  <rect x="270" y="114" width="270" height="60" rx="12" fill="#e6f1fb" stroke="#1668b8" stroke-width="1.5"/>
+  <text x="290" y="149" font-size="14" style="fill:#0f4c8a">Is this order paid? No.</text>
+  <path d="M543 144H555" fill="none" stroke="#231c16" stroke-width="2.5" marker-end="url(#ink)"/>
+  <rect x="560" y="114" width="250" height="60" rx="12" fill="#e5f4ea" stroke="#2b7a4b" stroke-width="1.5"/>
+  <text x="580" y="149" font-size="14" style="fill:#1f5c38">Charge the card.</text>
+  <path d="M813 144H825" fill="none" stroke="#c0283a" stroke-width="2.5" marker-end="url(#bad)"/>
+  <rect x="830" y="114" width="320" height="60" rx="12" fill="#fdeaec" stroke="#c0283a" stroke-width="1.5"/>
+  <text x="850" y="149" font-size="14" style="fill:#8f1c2a" font-weight="700">Two charges for one order.</text>
+  <circle cx="70" cy="214" r="14" fill="#231c16"/><text x="70" y="219" class="b" style="fill:#ffffff">2</text>
+  <text x="98" y="219" font-size="15" font-weight="700">Seat booking</text>
+  <rect x="270" y="184" width="270" height="60" rx="12" fill="#e6f1fb" stroke="#1668b8" stroke-width="1.5"/>
+  <text x="290" y="219" font-size="14" style="fill:#0f4c8a">Is seat 12A free? Yes.</text>
+  <path d="M543 214H555" fill="none" stroke="#231c16" stroke-width="2.5" marker-end="url(#ink)"/>
+  <rect x="560" y="184" width="250" height="60" rx="12" fill="#e5f4ea" stroke="#2b7a4b" stroke-width="1.5"/>
+  <text x="580" y="219" font-size="14" style="fill:#1f5c38">Book seat 12A.</text>
+  <path d="M813 214H825" fill="none" stroke="#c0283a" stroke-width="2.5" marker-end="url(#bad)"/>
+  <rect x="830" y="184" width="320" height="60" rx="12" fill="#fdeaec" stroke="#c0283a" stroke-width="1.5"/>
+  <text x="850" y="219" font-size="14" style="fill:#8f1c2a" font-weight="700">Two people have the same seat.</text>
+  <circle cx="70" cy="284" r="14" fill="#231c16"/><text x="70" y="289" class="b" style="fill:#ffffff">3</text>
+  <text x="98" y="289" font-size="15" font-weight="700">Stock</text>
+  <rect x="270" y="254" width="270" height="60" rx="12" fill="#e6f1fb" stroke="#1668b8" stroke-width="1.5"/>
+  <text x="290" y="289" font-size="14" style="fill:#0f4c8a">Is 1 item left? Yes.</text>
+  <path d="M543 284H555" fill="none" stroke="#231c16" stroke-width="2.5" marker-end="url(#ink)"/>
+  <rect x="560" y="254" width="250" height="60" rx="12" fill="#e5f4ea" stroke="#2b7a4b" stroke-width="1.5"/>
+  <text x="580" y="289" font-size="14" style="fill:#1f5c38">Take 1 item from stock.</text>
+  <path d="M813 284H825" fill="none" stroke="#c0283a" stroke-width="2.5" marker-end="url(#bad)"/>
+  <rect x="830" y="254" width="320" height="60" rx="12" fill="#fdeaec" stroke="#c0283a" stroke-width="1.5"/>
+  <text x="850" y="289" font-size="14" style="fill:#8f1c2a" font-weight="700">Stock goes to -1.</text>
+  <circle cx="70" cy="354" r="14" fill="#231c16"/><text x="70" y="359" class="b" style="fill:#ffffff">4</text>
+  <text x="98" y="359" font-size="15" font-weight="700">Orders</text>
+  <rect x="270" y="324" width="270" height="60" rx="12" fill="#e6f1fb" stroke="#1668b8" stroke-width="1.5"/>
+  <text x="290" y="359" font-size="14" style="fill:#0f4c8a">Does this order exist? No.</text>
+  <path d="M543 354H555" fill="none" stroke="#231c16" stroke-width="2.5" marker-end="url(#ink)"/>
+  <rect x="560" y="324" width="250" height="60" rx="12" fill="#e5f4ea" stroke="#2b7a4b" stroke-width="1.5"/>
+  <text x="580" y="359" font-size="14" style="fill:#1f5c38">Create the order.</text>
+  <path d="M813 354H825" fill="none" stroke="#c0283a" stroke-width="2.5" marker-end="url(#bad)"/>
+  <rect x="830" y="324" width="320" height="60" rx="12" fill="#fdeaec" stroke="#c0283a" stroke-width="1.5"/>
+  <text x="850" y="359" font-size="14" style="fill:#8f1c2a" font-weight="700">Two orders for one checkout.</text>
+  <circle cx="70" cy="424" r="14" fill="#231c16"/><text x="70" y="429" class="b" style="fill:#ffffff">5</text>
+  <text x="98" y="429" font-size="15" font-weight="700">Account balance</text>
+  <rect x="270" y="394" width="270" height="60" rx="12" fill="#e6f1fb" stroke="#1668b8" stroke-width="1.5"/>
+  <text x="290" y="429" font-size="14" style="fill:#0f4c8a">Read the balance: 100.</text>
+  <path d="M543 424H555" fill="none" stroke="#231c16" stroke-width="2.5" marker-end="url(#ink)"/>
+  <rect x="560" y="394" width="250" height="60" rx="12" fill="#e5f4ea" stroke="#2b7a4b" stroke-width="1.5"/>
+  <text x="580" y="429" font-size="14" style="fill:#1f5c38">Write 100 + 50.</text>
+  <path d="M813 424H825" fill="none" stroke="#c0283a" stroke-width="2.5" marker-end="url(#bad)"/>
+  <rect x="830" y="394" width="320" height="60" rx="12" fill="#fdeaec" stroke="#c0283a" stroke-width="1.5"/>
+  <text x="850" y="429" font-size="14" style="fill:#8f1c2a" font-weight="700">Two deposits of 50 give 150, not 200.</text>
+  <rect x="50" y="484" width="1100" height="86" rx="16" fill="#fff4d6" stroke="#b97500" stroke-width="1.5"/>
+  <text x="600" y="520" font-size="17" text-anchor="middle" style="fill:#7a5000" font-weight="700">Different systems. Different symptoms. One cause.</text>
+  <text x="600" y="546" font-size="14.5" text-anchor="middle" style="fill:#7a5000">Each one checks, waits, and then acts on an answer that is already old.</text>
+</svg>

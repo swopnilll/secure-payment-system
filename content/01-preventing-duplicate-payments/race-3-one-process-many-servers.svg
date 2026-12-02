@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600" role="img" aria-label="On the left, one process with one lock: request A enters, request B waits, and the customer is charged one time. On the right, two servers each with their own lock: the two requests run at the same time and the database gets two payments.">
+  <style>
+    text { font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", sans-serif; fill: #231c16; }
+    .m { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; }
+    .t { font-size: 17px; font-weight: 700; }
+    .c { font-size: 13.5px; fill: #4a4239; }
+    .k { font-size: 11.5px; font-weight: 700; letter-spacing: .07em; fill: #6d635a; }
+    .b { font-size: 14px; font-weight: 700; text-anchor: middle; }
+    .p { font-size: 12.5px; text-anchor: middle; }
+    .ln { font-size: 15px; font-weight: 700; }
+    .cd { font-size: 12px; fill: #efe7dd; }
+    .pulse { transform-box: fill-box; transform-origin: center; animation: pulse 1.8s ease-in-out infinite; }
+    .march { stroke-dasharray: 8 7; animation: march 1s linear infinite; }
+    .zz { animation: zz 2.4s ease-in-out infinite; }
+    @keyframes pulse { 50% { transform: scale(1.3); opacity: .4; } }
+    @keyframes march { to { stroke-dashoffset: -15; } }
+    @keyframes zz { 0%, 100% { opacity: .25; } 50% { opacity: 1; } }
+    @media (prefers-reduced-motion: reduce) { .pulse, .march, .zz { animation: none; } }
+  </style>
+  <defs>
+    <marker id="ink" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#231c16"/></marker>
+    <marker id="ok" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#2b7a4b"/></marker>
+    <marker id="bad" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#c0283a"/></marker>
+  </defs>
+  <rect width="1200" height="600" fill="#ffffff"/>
+  <text x="50" y="50" font-size="23" font-weight="700">A lock in memory protects only one process</text>
+
+  <rect x="50" y="84" width="520" height="386" rx="16" fill="#ffffff" stroke="#d5cec2" stroke-width="1.5"/>
+  <text x="74" y="116" class="k" style="fill:#1f5c38">ONE PROCESS, ONE LOCK</text>
+  <rect x="74" y="146" width="120" height="46" rx="10" fill="#e6f1fb" stroke="#1668b8" stroke-width="1.5"/>
+  <text x="134" y="174" class="b" style="fill:#0f4c8a">Request A</text>
+  <rect x="74" y="246" width="120" height="46" rx="10" fill="#f0eaff" stroke="#6d3fd1" stroke-width="1.5"/>
+  <text x="134" y="274" class="b" style="fill:#4c2a9c">Request B</text>
+  <rect x="256" y="172" width="120" height="94" rx="12" fill="#e5f4ea" stroke="#2b7a4b" stroke-width="1.5"/>
+  <path d="M307 200v-7a9 9 0 0 1 18 0v7" fill="none" stroke="#2b7a4b" stroke-width="3"/><rect x="302" y="200" width="28" height="22" rx="5" fill="#2b7a4b"/>
+  <text x="316" y="250" class="p" style="fill:#1f5c38">one lock</text>
+  <path d="M198 169L250 200" fill="none" stroke="#2b7a4b" stroke-width="2.5" marker-end="url(#ok)"/>
+  <text x="222" y="166" class="p" style="fill:#1f5c38">enters</text>
+  <path d="M198 269L250 240" fill="none" stroke="#b97500" stroke-width="2.5" stroke-dasharray="5 5"/>
+  <text x="222" y="284" class="p" style="fill:#7a5000">waits</text>
+  <path d="M380 219H420" fill="none" stroke="#2b7a4b" stroke-width="2.5" marker-end="url(#ok)"/>
+  <rect x="426" y="172" width="120" height="94" rx="12" fill="#e5f4ea" stroke="#2b7a4b" stroke-width="1.5"/>
+  <text x="486" y="212" class="b" style="fill:#1f5c38">check + act</text>
+  <text x="486" y="234" class="p" style="fill:#1f5c38">one at a time</text>
+  <text x="74" y="336" class="c" style="fill:#4a4239">A takes the lock. B waits.</text>
+  <text x="74" y="357" class="c" style="fill:#4a4239">When A is done, B checks and finds the payment of A. B stops.</text>
+  <text x="310" y="436" font-size="18" text-anchor="middle" style="fill:#1f5c38" font-weight="700">Customer charged: $50</text>
+  <rect x="610" y="84" width="540" height="386" rx="16" fill="#ffffff" stroke="#d5cec2" stroke-width="1.5"/>
+  <text x="634" y="116" class="k" style="fill:#8f1c2a">TWO SERVERS, TWO LOCKS</text>
+  <rect x="634" y="140" width="270" height="72" rx="12" fill="#ffffff" stroke="#d5cec2" stroke-width="1.5"/>
+  <path d="M659 170v-7a9 9 0 0 1 18 0v7" fill="none" stroke="#b97500" stroke-width="3"/><rect x="654" y="170" width="28" height="22" rx="5" fill="#b97500"/>
+  <text x="702" y="162" class="k">SERVER 1</text>
+  <text x="702" y="182" font-size="14" style="fill:#0f4c8a" font-weight="700">Request A</text>
+  <text x="702" y="200" font-size="12.5" style="fill:#7a5000">has its own lock</text>
+  <path d="M908 176L996 214" fill="none" stroke="#c0283a" stroke-width="2.5" class="march" marker-end="url(#bad)"/>
+  <rect x="634" y="232" width="270" height="72" rx="12" fill="#ffffff" stroke="#d5cec2" stroke-width="1.5"/>
+  <path d="M659 262v-7a9 9 0 0 1 18 0v7" fill="none" stroke="#b97500" stroke-width="3"/><rect x="654" y="262" width="28" height="22" rx="5" fill="#b97500"/>
+  <text x="702" y="254" class="k">SERVER 2</text>
+  <text x="702" y="274" font-size="14" style="fill:#4c2a9c" font-weight="700">Request B</text>
+  <text x="702" y="292" font-size="12.5" style="fill:#7a5000">has its own lock</text>
+  <path d="M908 268L996 244" fill="none" stroke="#c0283a" stroke-width="2.5" class="march" marker-end="url(#bad)"/>
+  <path d="M1002 190v78a52 16 0 0 0 104 0v-78" fill="#f0eaff" stroke="#6d3fd1" stroke-width="1.5"/>
+  <ellipse cx="1054" cy="190" rx="52" ry="16" fill="#f0eaff" stroke="#6d3fd1" stroke-width="1.5"/>
+  <text x="1054" y="240" class="p" style="fill:#4c2a9c">database</text>
+  <text x="1054" y="258" class="p" style="fill:#8f1c2a">2 payments</text>
+  <text x="634" y="336" class="c" style="fill:#4a4239">Each server takes its own lock. A lock in the memory of server 1</text>
+  <text x="634" y="357" class="c" style="fill:#4a4239">means nothing to server 2. The two checks find no payment.</text>
+  <text x="880" y="436" font-size="18" text-anchor="middle" style="fill:#8f1c2a" font-weight="700">Customer charged: $100</text>
+  <rect x="50" y="490" width="1100" height="80" rx="16" fill="#fff4d6" stroke="#b97500" stroke-width="1.5"/>
+  <text x="74" y="524" font-size="15" style="fill:#7a5000" font-weight="700">The same code is safe in one process and not safe on many servers.</text>
+  <text x="74" y="549" font-size="14" style="fill:#7a5000">Put the protection where every server can see it: in the shared database or in a shared store.</text>
+</svg>
