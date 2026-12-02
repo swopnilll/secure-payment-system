@@ -644,5 +644,6 @@ All of these work together for one guarantee:
 
 ## What comes next
 
-The next lesson is a final recap of the section, with the interview questions
-that usually follow this scenario.
+Every lesson so far said that the app makes the key. What if the server makes
+it instead? That design looks complete, and it has a hole. See
+[Who makes the key?](09-who-makes-the-key.md)
