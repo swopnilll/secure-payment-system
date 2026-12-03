@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600" role="img" aria-label="The arithmetic of a queue behind a row lock. 10,000 payments for one store, each with the lock held for 200 ms, need 2,000 seconds, which is 33 minutes. Measured at a small scale: 10 payouts took 2,143 ms and 50 payouts took 10,314 ms.">
+  <style>
+    text { font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", sans-serif; fill: #231c16; }
+    .m { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; }
+    .t { font-size: 17px; font-weight: 700; }
+    .c { font-size: 13.5px; fill: #4a4239; }
+    .k { font-size: 11.5px; font-weight: 700; letter-spacing: .07em; fill: #6d635a; }
+    .b { font-size: 14px; font-weight: 700; text-anchor: middle; }
+    .p { font-size: 12.5px; text-anchor: middle; }
+    .ln { font-size: 15px; font-weight: 700; }
+    .cd { font-size: 12px; fill: #efe7dd; }
+    .pulse { transform-box: fill-box; transform-origin: center; animation: pulse 1.8s ease-in-out infinite; }
+    .march { stroke-dasharray: 8 7; animation: march 1s linear infinite; }
+    .zz { animation: zz 2.4s ease-in-out infinite; }
+    @keyframes pulse { 50% { transform: scale(1.3); opacity: .4; } }
+    @keyframes march { to { stroke-dashoffset: -15; } }
+    @keyframes zz { 0%, 100% { opacity: .25; } 50% { opacity: 1; } }
+    @media (prefers-reduced-motion: reduce) { .pulse, .march, .zz { animation: none; } }
+  </style>
+  <defs>
+    <marker id="ink" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#231c16"/></marker>
+    <marker id="ok" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#2b7a4b"/></marker>
+    <marker id="bad" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#c0283a"/></marker>
+  </defs>
+  <rect width="1200" height="600" fill="#ffffff"/>
+  <text x="50" y="50" font-size="23" font-weight="700">A lock makes a line: 10,000 payments, one row</text>
+
+  <rect x="50" y="84" width="520" height="300" rx="16" fill="#ffffff" stroke="#d5cec2" stroke-width="1.5"/>
+  <text x="74" y="114" class="k">A SALE: 10,000 PAYMENTS FOR ONE STORE</text>
+  <text x="520" y="164" class="m" font-size="22" text-anchor="end" font-weight="700">10,000 payments</text>
+  <text x="520" y="200" class="m" font-size="22" text-anchor="end" style="fill:#8f1c2a" font-weight="700">× 200 ms with the lock held</text>
+  <path d="M110 216H530" stroke="#231c16" stroke-width="2.5"/>
+  <text x="520" y="252" class="m" font-size="22" text-anchor="end" font-weight="700">= 2,000 seconds</text>
+  <text x="520" y="284" class="m" font-size="16" text-anchor="end" style="fill:#6d635a">÷ 60</text>
+  <text x="520" y="346" font-size="50" text-anchor="end" style="fill:#8f1c2a" font-weight="700">33 minutes</text>
+  <text x="520" y="372" class="c" text-anchor="end">is the wait of the last customer</text>
+  <rect x="590" y="84" width="560" height="300" rx="16" fill="#ffffff" stroke="#d5cec2" stroke-width="1.5"/>
+  <text x="614" y="114" class="k">ONE AT A TIME</text>
+  <rect x="614" y="130" width="150" height="60" rx="12" fill="#e5f4ea" stroke="#2b7a4b" stroke-width="1.5"/>
+  <path d="M633 153v-6a7 7 0 0 1 14 0v6" fill="none" stroke="#2b7a4b" stroke-width="2.6"/><rect x="629" y="153" width="22" height="17" rx="4" fill="#2b7a4b"/>
+  <text x="660" y="156" font-size="13" style="fill:#1f5c38" font-weight="700">payment 1</text>
+  <text x="660" y="174" font-size="12" style="fill:#1f5c38">has the row</text>
+  <g opacity="1.00"><rect x="782" y="138" width="48" height="44" rx="8" fill="#fff4d6" stroke="#b97500" stroke-width="1.5" stroke-dasharray="4 3"/><text x="806" y="165" class="m" font-size="13" text-anchor="middle" style="fill:#7a5000" font-weight="700">2</text></g>
+  <g opacity="0.86"><rect x="840" y="138" width="48" height="44" rx="8" fill="#fff4d6" stroke="#b97500" stroke-width="1.5" stroke-dasharray="4 3"/><text x="864" y="165" class="m" font-size="13" text-anchor="middle" style="fill:#7a5000" font-weight="700">3</text></g>
+  <g opacity="0.72"><rect x="898" y="138" width="48" height="44" rx="8" fill="#fff4d6" stroke="#b97500" stroke-width="1.5" stroke-dasharray="4 3"/><text x="922" y="165" class="m" font-size="13" text-anchor="middle" style="fill:#7a5000" font-weight="700">4</text></g>
+  <g opacity="0.58"><rect x="956" y="138" width="48" height="44" rx="8" fill="#fff4d6" stroke="#b97500" stroke-width="1.5" stroke-dasharray="4 3"/><text x="980" y="165" class="m" font-size="13" text-anchor="middle" style="fill:#7a5000" font-weight="700">5</text></g>
+  <g opacity="0.44"><rect x="1014" y="138" width="48" height="44" rx="8" fill="#fff4d6" stroke="#b97500" stroke-width="1.5" stroke-dasharray="4 3"/><text x="1038" y="165" class="m" font-size="13" text-anchor="middle" style="fill:#7a5000" font-weight="700">6</text></g>
+  <g opacity="0.30"><rect x="1072" y="138" width="48" height="44" rx="8" fill="#fff4d6" stroke="#b97500" stroke-width="1.5" stroke-dasharray="4 3"/><text x="1096" y="165" class="m" font-size="13" text-anchor="middle" style="fill:#7a5000" font-weight="700">7</text></g>
+  <text x="1134" y="166" font-size="20" text-anchor="middle">…</text>
+  <text x="782" y="206" class="c" style="fill:#7a5000">waits 0.2 s, 0.4 s, 0.6 s, 0.8 s, 1 s, 1.2 s …</text>
+  <path d="M614 226H1126" stroke="#d5cec2" stroke-width="1.5"/>
+  <text x="614" y="252" class="k">MEASURED AT A SMALL SCALE, 200 MS IN THE LOCK</text>
+  <text x="614" y="282" font-size="14">10 payouts, one account</text>
+  <text x="1126" y="282" font-size="15" text-anchor="end" font-weight="700">2,143 ms</text>
+  <text x="614" y="312" font-size="14">50 payouts, one account</text>
+  <text x="1126" y="312" font-size="15" text-anchor="end" style="fill:#8f1c2a" font-weight="700">10,314 ms</text>
+  <text x="614" y="342" font-size="14">50 payouts, default Prisma limits</text>
+  <text x="1126" y="342" font-size="15" text-anchor="end" style="fill:#8f1c2a" font-weight="700">19 done, 31 errors</text>
+  <text x="614" y="366" class="c">The time grows in a straight line: requests × time in the lock.</text>
+  <rect x="50" y="402" width="1100" height="78" rx="16" fill="#fdeaec" stroke="#c0283a" stroke-width="1.5"/>
+  <text x="74" y="433" font-size="16" style="fill:#8f1c2a" font-weight="700">The database is not slow. The gateway is not slow. The line is slow.</text>
+  <text x="74" y="458" font-size="14" style="fill:#8f1c2a">The lock made the line. Each payment for that store waits for all the payments before it.</text>
+  <rect x="50" y="494" width="1100" height="76" rx="16" fill="#ffffff" stroke="#d5cec2" stroke-width="1.5"/>
+  <text x="74" y="524" font-size="15.5" font-weight="700">The number that matters: how long is the lock held?</text>
+  <text x="74" y="548" font-size="14">With 2 ms in the lock, the same 10,000 payments need about 20 seconds. With 200 ms, they need 33 minutes.</text>
+</svg>

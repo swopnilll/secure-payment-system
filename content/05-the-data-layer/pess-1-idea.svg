@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600" role="img" aria-label="The four steps of pessimistic locking: lock the row with SELECT FOR UPDATE, do the business logic, write the row, and commit. The lock is held from the SELECT to the COMMIT. During that time, other transactions that want the row wait.">
+  <style>
+    text { font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", sans-serif; fill: #231c16; }
+    .m { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; }
+    .t { font-size: 17px; font-weight: 700; }
+    .c { font-size: 13.5px; fill: #4a4239; }
+    .k { font-size: 11.5px; font-weight: 700; letter-spacing: .07em; fill: #6d635a; }
+    .b { font-size: 14px; font-weight: 700; text-anchor: middle; }
+    .p { font-size: 12.5px; text-anchor: middle; }
+    .ln { font-size: 15px; font-weight: 700; }
+    .cd { font-size: 12px; fill: #efe7dd; }
+    .pulse { transform-box: fill-box; transform-origin: center; animation: pulse 1.8s ease-in-out infinite; }
+    .march { stroke-dasharray: 8 7; animation: march 1s linear infinite; }
+    .zz { animation: zz 2.4s ease-in-out infinite; }
+    @keyframes pulse { 50% { transform: scale(1.3); opacity: .4; } }
+    @keyframes march { to { stroke-dashoffset: -15; } }
+    @keyframes zz { 0%, 100% { opacity: .25; } 50% { opacity: 1; } }
+    @media (prefers-reduced-motion: reduce) { .pulse, .march, .zz { animation: none; } }
+  </style>
+  <defs>
+    <marker id="ink" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#231c16"/></marker>
+    <marker id="ok" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#2b7a4b"/></marker>
+    <marker id="bad" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#c0283a"/></marker>
+  </defs>
+  <rect width="1200" height="600" fill="#ffffff"/>
+  <text x="50" y="50" font-size="23" font-weight="700">Pessimistic locking: lock first, then work</text>
+
+  <rect x="50" y="84" width="260" height="128" rx="16" fill="#e5f4ea" stroke="#2b7a4b" stroke-width="1.5"/>
+  <circle cx="84" cy="118" r="14" fill="#2b7a4b"/><text x="84" y="123" class="b" style="fill:#ffffff">1</text>
+  <text x="110" y="124" font-size="16.5" style="fill:#1f5c38" font-weight="700">Lock the row</text>
+  <path d="M271 111v-6a7 7 0 0 1 14 0v6" fill="none" stroke="#2b7a4b" stroke-width="2.6"/><rect x="267" y="111" width="22" height="17" rx="4" fill="#2b7a4b"/>
+  <text x="72" y="160" class="c" style="fill:#1f5c38">SELECT … FOR UPDATE.</text>
+  <text x="72" y="181" class="c" style="fill:#1f5c38">The transaction now has the row.</text>
+  <path d="M312 148H328" fill="none" stroke="#231c16" stroke-width="2" marker-end="url(#ink)"/>
+  <rect x="330" y="84" width="260" height="128" rx="16" fill="#e5f4ea" stroke="#2b7a4b" stroke-width="1.5"/>
+  <circle cx="364" cy="118" r="14" fill="#2b7a4b"/><text x="364" y="123" class="b" style="fill:#ffffff">2</text>
+  <text x="390" y="124" font-size="16.5" style="fill:#1f5c38" font-weight="700">Do the logic</text>
+  <path d="M551 111v-6a7 7 0 0 1 14 0v6" fill="none" stroke="#2b7a4b" stroke-width="2.6"/><rect x="547" y="111" width="22" height="17" rx="4" fill="#2b7a4b"/>
+  <text x="352" y="160" class="c" style="fill:#1f5c38">Check the balance.</text>
+  <text x="352" y="181" class="c" style="fill:#1f5c38">Apply the business rules.</text>
+  <path d="M592 148H608" fill="none" stroke="#231c16" stroke-width="2" marker-end="url(#ink)"/>
+  <rect x="610" y="84" width="260" height="128" rx="16" fill="#e5f4ea" stroke="#2b7a4b" stroke-width="1.5"/>
+  <circle cx="644" cy="118" r="14" fill="#2b7a4b"/><text x="644" y="123" class="b" style="fill:#ffffff">3</text>
+  <text x="670" y="124" font-size="16.5" style="fill:#1f5c38" font-weight="700">Write</text>
+  <path d="M831 111v-6a7 7 0 0 1 14 0v6" fill="none" stroke="#2b7a4b" stroke-width="2.6"/><rect x="827" y="111" width="22" height="17" rx="4" fill="#2b7a4b"/>
+  <text x="632" y="160" class="c" style="fill:#1f5c38">UPDATE the row.</text>
+  <text x="632" y="181" class="c" style="fill:#1f5c38">The lock is still held.</text>
+  <path d="M872 148H888" fill="none" stroke="#231c16" stroke-width="2" marker-end="url(#ink)"/>
+  <rect x="890" y="84" width="260" height="128" rx="16" fill="#ffffff" stroke="#d5cec2" stroke-width="1.5"/>
+  <circle cx="924" cy="118" r="14" fill="#231c16"/><text x="924" y="123" class="b" style="fill:#ffffff">4</text>
+  <text x="950" y="124" font-size="16.5" style="fill:#231c16" font-weight="700">Commit</text>
+  <path d="M1111 111v-8a7 7 0 0 1 14 0v2" fill="none" stroke="#6d635a" stroke-width="2.6"/><rect x="1107" y="111" width="22" height="17" rx="4" fill="#6d635a"/>
+  <text x="912" y="160" class="c" style="fill:#231c16">The transaction ends.</text>
+  <text x="912" y="181" class="c" style="fill:#231c16">The database releases the lock.</text>
+  <rect x="50" y="228" width="900" height="36" rx="8" fill="#2b7a4b"/>
+  <text x="500" y="251" class="k" text-anchor="middle" style="fill:#ffffff">THE LOCK IS HELD FROM THE SELECT TO THE COMMIT</text>
+  <rect x="950" y="228" width="200" height="36" rx="8" fill="#ffffff" stroke="#d5cec2" stroke-width="1.5" stroke-dasharray="5 4"/>
+  <text x="1050" y="251" class="k" text-anchor="middle">THE ROW IS FREE</text>
+  <rect x="50" y="284" width="540" height="170" rx="16" fill="#e6f1fb" stroke="#1668b8" stroke-width="1.5"/>
+  <text x="74" y="314" class="k" style="fill:#0f4c8a">WHILE THE LOCK IS HELD</text>
+  <circle cx="79" cy="341" r="4" fill="#1668b8"/>
+  <text x="94" y="346" font-size="14" style="fill:#0f4c8a">Only one transaction can change the row.</text>
+  <circle cx="79" cy="369" r="4" fill="#1668b8"/>
+  <text x="94" y="374" font-size="14" style="fill:#0f4c8a">A different transaction that wants the row waits.</text>
+  <circle cx="79" cy="397" r="4" fill="#1668b8"/>
+  <text x="94" y="402" font-size="14" style="fill:#0f4c8a">It does not fail and it does not retry. It waits.</text>
+  <circle cx="79" cy="425" r="4" fill="#1668b8"/>
+  <text x="94" y="430" font-size="14" style="fill:#0f4c8a">Other rows are not affected.</text>
+  <rect x="610" y="284" width="540" height="170" rx="16" fill="#ffffff" stroke="#d5cec2" stroke-width="1.5"/>
+  <text x="634" y="314" class="k">TWO WAYS TO THINK</text>
+  <text x="634" y="346" font-size="15" style="fill:#4c2a9c" font-weight="700">Optimistic</text>
+  <text x="634" y="368" font-size="13.5">Conflicts are rare. Let all requests work. Find a conflict at the write.</text>
+  <text x="634" y="404" font-size="15" style="fill:#1f5c38" font-weight="700">Pessimistic</text>
+  <text x="634" y="426" font-size="13.5">Conflicts are likely. Lock the row first, so a conflict cannot happen.</text>
+  <rect x="50" y="472" width="1100" height="98" rx="16" fill="#e5f4ea" stroke="#2b7a4b" stroke-width="1.5"/>
+  <text x="600" y="512" font-size="18" text-anchor="middle" style="fill:#1f5c38" font-weight="700">Prevent the conflict. Do not detect it.</text>
+  <text x="600" y="540" font-size="14.5" text-anchor="middle" style="fill:#1f5c38">Simple and safe. The price: while one transaction has the row, the others wait.</text>
+</svg>

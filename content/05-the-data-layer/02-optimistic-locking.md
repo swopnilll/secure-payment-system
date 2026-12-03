@@ -459,5 +459,6 @@ different stores. That is why the version check is so common.
 ## What comes next
 
 The other tool locks the data first, so a conflict cannot happen. That is
-**pessimistic locking**. The next lesson puts the two side by side and shows
-when to use each one.
+**pessimistic locking**.
+[The next lesson](/learn/the-data-layer/pessimistic-locking) shows how it
+works, what it costs, and how to keep the lock short.

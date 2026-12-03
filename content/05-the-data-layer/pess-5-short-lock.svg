@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600" role="img" aria-label="Two designs for a payout. Before: lock the row, call the gateway for 200 ms, update and commit; the lock is held for about 200 ms and 50 payouts took 10,314 ms. After: a short transaction locks, checks, takes the money and saves a pending payout; the gateway call runs with no lock; a short update saves the result. 50 payouts took 370 ms.">
+  <style>
+    text { font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", sans-serif; fill: #231c16; }
+    .m { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; }
+    .t { font-size: 17px; font-weight: 700; }
+    .c { font-size: 13.5px; fill: #4a4239; }
+    .k { font-size: 11.5px; font-weight: 700; letter-spacing: .07em; fill: #6d635a; }
+    .b { font-size: 14px; font-weight: 700; text-anchor: middle; }
+    .p { font-size: 12.5px; text-anchor: middle; }
+    .ln { font-size: 15px; font-weight: 700; }
+    .cd { font-size: 12px; fill: #efe7dd; }
+    .pulse { transform-box: fill-box; transform-origin: center; animation: pulse 1.8s ease-in-out infinite; }
+    .march { stroke-dasharray: 8 7; animation: march 1s linear infinite; }
+    .zz { animation: zz 2.4s ease-in-out infinite; }
+    @keyframes pulse { 50% { transform: scale(1.3); opacity: .4; } }
+    @keyframes march { to { stroke-dashoffset: -15; } }
+    @keyframes zz { 0%, 100% { opacity: .25; } 50% { opacity: 1; } }
+    @media (prefers-reduced-motion: reduce) { .pulse, .march, .zz { animation: none; } }
+  </style>
+  <defs>
+    <marker id="ink" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#231c16"/></marker>
+    <marker id="ok" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#2b7a4b"/></marker>
+    <marker id="bad" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#c0283a"/></marker>
+  </defs>
+  <rect width="1200" height="600" fill="#ffffff"/>
+  <text x="50" y="50" font-size="23" font-weight="700">Move the slow call out of the lock</text>
+
+  <text x="50" y="100" class="k" style="fill:#8f1c2a">BEFORE: THE GATEWAY CALL IS IN THE LOCK</text>
+  <rect x="50" y="110" width="170" height="54" rx="8" fill="#e5f4ea" stroke="#2b7a4b" stroke-width="1.5"/>
+  <text x="135.0" y="143" font-size="13.5" text-anchor="middle" style="fill:#1f5c38" font-weight="700">lock, check</text>
+  <rect x="224" y="110" width="520" height="54" rx="8" fill="#fff4d6" stroke="#b97500" stroke-width="1.5"/>
+  <text x="484.0" y="134" font-size="13.5" text-anchor="middle" style="fill:#7a5000" font-weight="700">call the gateway</text>
+  <text x="484.0" y="153" font-size="12" text-anchor="middle" style="fill:#7a5000">about 200 ms. The row is locked and nothing happens in the database.</text>
+  <rect x="748" y="110" width="180" height="54" rx="8" fill="#e5f4ea" stroke="#2b7a4b" stroke-width="1.5"/>
+  <text x="838.0" y="143" font-size="13.5" text-anchor="middle" style="fill:#1f5c38" font-weight="700">UPDATE, COMMIT</text>
+  <rect x="50" y="170" width="878" height="26" rx="6" fill="#c0283a"/>
+  <text x="489" y="188" class="k" text-anchor="middle" style="fill:#ffffff">LOCK HELD: ABOUT 200 MS</text>
+  <rect x="950" y="106" width="200" height="92" rx="16" fill="#fdeaec" stroke="#c0283a" stroke-width="1.5"/>
+  <text x="974" y="130" class="k" style="fill:#8f1c2a">50 PAYOUTS</text>
+  <text x="974" y="164" font-size="24" style="fill:#8f1c2a" font-weight="700">10,314 ms</text>
+  <text x="974" y="186" class="c" style="fill:#8f1c2a">one account, measured</text>
+  <text x="50" y="240" class="k" style="fill:#1f5c38">AFTER: THE GATEWAY CALL IS OUTSIDE THE LOCK</text>
+  <rect x="50" y="250" width="300" height="54" rx="8" fill="#e5f4ea" stroke="#2b7a4b" stroke-width="1.5"/>
+  <text x="200.0" y="274" font-size="13.5" text-anchor="middle" style="fill:#1f5c38" font-weight="700">lock, check, take the money,</text>
+  <text x="200.0" y="293" font-size="12" text-anchor="middle" style="fill:#1f5c38">save the payout as "pending", COMMIT</text>
+  <rect x="354" y="250" width="390" height="54" rx="8" fill="#ffffff" stroke="#d5cec2" stroke-width="1.5" stroke-dasharray="6 5"/>
+  <text x="549.0" y="274" font-size="13.5" text-anchor="middle" style="fill:#231c16" font-weight="700">call the gateway</text>
+  <text x="549.0" y="293" font-size="12" text-anchor="middle" style="fill:#231c16">about 200 ms. No lock. No transaction.</text>
+  <rect x="748" y="250" width="180" height="54" rx="8" fill="#e6f1fb" stroke="#1668b8" stroke-width="1.5"/>
+  <text x="838.0" y="274" font-size="13.5" text-anchor="middle" style="fill:#0f4c8a" font-weight="700">save "paid"</text>
+  <text x="838.0" y="293" font-size="12" text-anchor="middle" style="fill:#0f4c8a">one short UPDATE</text>
+  <rect x="50" y="310" width="300" height="26" rx="6" fill="#2b7a4b"/>
+  <text x="200" y="328" class="k" text-anchor="middle" style="fill:#ffffff">LOCK HELD: A FEW MS</text>
+  <text x="366" y="328" class="c">Other payouts for this account can start their short step now.</text>
+  <rect x="950" y="246" width="200" height="92" rx="16" fill="#e5f4ea" stroke="#2b7a4b" stroke-width="1.5"/>
+  <text x="974" y="270" class="k" style="fill:#1f5c38">50 PAYOUTS</text>
+  <text x="974" y="304" font-size="24" style="fill:#1f5c38" font-weight="700">370 ms</text>
+  <text x="974" y="326" class="c" style="fill:#1f5c38">one account, measured</text>
+  <rect x="50" y="360" width="354" height="112" rx="16" fill="#ffffff" stroke="#d5cec2" stroke-width="1.5"/>
+  <text x="72" y="392" font-size="15" font-weight="700">If the gateway says no</text>
+  <text x="72" y="420" class="c">Give the money back in a short</text>
+  <text x="72" y="441" class="c">transaction. Mark the payout "failed".</text>
+  <rect x="423" y="360" width="354" height="112" rx="16" fill="#ffffff" stroke="#d5cec2" stroke-width="1.5"/>
+  <text x="445" y="392" font-size="15" font-weight="700">If the server stops in the middle</text>
+  <text x="445" y="420" class="c">The payout stays "pending". A job</text>
+  <text x="445" y="441" class="c">finds it later and asks the gateway.</text>
+  <rect x="796" y="360" width="354" height="112" rx="16" fill="#ffffff" stroke="#d5cec2" stroke-width="1.5"/>
+  <text x="818" y="392" font-size="15" font-weight="700">Two payouts of $80 from $100</text>
+  <text x="818" y="420" class="c">Measured: one is paid, the other is</text>
+  <text x="818" y="441" class="c">refused. The balance is $20.</text>
+  <rect x="50" y="490" width="1100" height="80" rx="16" fill="#e5f4ea" stroke="#2b7a4b" stroke-width="1.5"/>
+  <text x="600" y="524" font-size="17" text-anchor="middle" style="fill:#1f5c38" font-weight="700">Keep the lock short. Do not wait for a different system with a lock held.</text>
+  <text x="600" y="549" font-size="14" text-anchor="middle" style="fill:#1f5c38">The lock protects the check and the write. It does not need to protect the network call.</text>
+</svg>
