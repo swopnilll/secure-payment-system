@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600" role="img" aria-label="What optimistic locking gives and what it costs, with measurements. When conflicts are rare, the version check finished 50 requests in 135 ms and the row lock in 574 ms. On one hot row, the version check finished 5 of 20 requests and the row lock finished 20 of 20 in 2,137 ms.">
+  <style>
+    text { font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", sans-serif; fill: #231c16; }
+    .m { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; }
+    .t { font-size: 17px; font-weight: 700; }
+    .c { font-size: 13.5px; fill: #4a4239; }
+    .k { font-size: 11.5px; font-weight: 700; letter-spacing: .07em; fill: #6d635a; }
+    .b { font-size: 14px; font-weight: 700; text-anchor: middle; }
+    .p { font-size: 12.5px; text-anchor: middle; }
+    .ln { font-size: 15px; font-weight: 700; }
+    .cd { font-size: 12px; fill: #efe7dd; }
+    .pulse { transform-box: fill-box; transform-origin: center; animation: pulse 1.8s ease-in-out infinite; }
+    .march { stroke-dasharray: 8 7; animation: march 1s linear infinite; }
+    .zz { animation: zz 2.4s ease-in-out infinite; }
+    @keyframes pulse { 50% { transform: scale(1.3); opacity: .4; } }
+    @keyframes march { to { stroke-dashoffset: -15; } }
+    @keyframes zz { 0%, 100% { opacity: .25; } 50% { opacity: 1; } }
+    @media (prefers-reduced-motion: reduce) { .pulse, .march, .zz { animation: none; } }
+  </style>
+  <defs>
+    <marker id="ink" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#231c16"/></marker>
+    <marker id="ok" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#2b7a4b"/></marker>
+    <marker id="bad" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#c0283a"/></marker>
+  </defs>
+  <rect width="1200" height="600" fill="#ffffff"/>
+  <text x="50" y="50" font-size="23" font-weight="700">When the version check wins, and when it does not</text>
+
+  <rect x="50" y="84" width="540" height="190" rx="16" fill="#e5f4ea" stroke="#2b7a4b" stroke-width="1.5"/>
+  <text x="74" y="114" class="k" style="fill:#1f5c38">WHAT YOU GET</text>
+  <circle cx="79" cy="141" r="4" fill="#2b7a4b"/>
+  <text x="94" y="146" font-size="13.5" style="fill:#1f5c38">No lock is held while the application works.</text>
+  <circle cx="79" cy="175" r="4" fill="#2b7a4b"/>
+  <text x="94" y="180" font-size="13.5" style="fill:#1f5c38">No queue forms behind a slow request.</text>
+  <circle cx="79" cy="209" r="4" fill="#2b7a4b"/>
+  <text x="94" y="214" font-size="13.5" style="fill:#1f5c38">Most writes succeed at the first attempt.</text>
+  <circle cx="79" cy="243" r="4" fill="#2b7a4b"/>
+  <text x="94" y="248" font-size="13.5" style="fill:#1f5c38">No deadlock on the row.</text>
+  <rect x="610" y="84" width="540" height="190" rx="16" fill="#fff4d6" stroke="#b97500" stroke-width="1.5"/>
+  <text x="634" y="114" class="k" style="fill:#7a5000">WHAT IT COSTS</text>
+  <circle cx="639" cy="141" r="4" fill="#b97500"/>
+  <text x="654" y="146" font-size="13.5" style="fill:#7a5000">You must write a retry loop.</text>
+  <circle cx="639" cy="175" r="4" fill="#b97500"/>
+  <text x="654" y="180" font-size="13.5" style="fill:#7a5000">Each writer must use the version. One that does not breaks it.</text>
+  <circle cx="639" cy="209" r="4" fill="#b97500"/>
+  <text x="654" y="214" font-size="13.5" style="fill:#7a5000">A failed attempt repeats the read and the business logic.</text>
+  <circle cx="639" cy="243" r="4" fill="#b97500"/>
+  <text x="654" y="248" font-size="13.5" style="fill:#7a5000">After the last attempt, the caller gets an error.</text>
+  <text x="50" y="306" class="k">MEASURED: 100 MS OF BUSINESS LOGIC IN EACH REQUEST</text>
+  <rect x="50" y="318" width="1100" height="190" rx="14" fill="#ffffff" stroke="#d5cec2" stroke-width="1.5"/>
+  <path d="M50 358H1150M50 432H1150M400 318V508M775 318V508" stroke="#d5cec2" stroke-width="1.5"/>
+  <text x="74" y="344" class="k">THE TRAFFIC</text>
+  <text x="424" y="344" class="k">VERSION CHECK (5 ATTEMPTS)</text>
+  <text x="799" y="344" class="k">ROW LOCK</text>
+  <text x="74" y="390" font-size="15" font-weight="700">Conflicts are rare</text>
+  <text x="74" y="412" class="c">50 requests, 50 different rows</text>
+  <text x="424" y="390" font-size="15" style="fill:#1f5c38" font-weight="700">50 of 50 done in 135 ms</text>
+  <text x="424" y="412" class="c">50 attempts</text>
+  <text x="799" y="390" font-size="15" font-weight="700">50 of 50 done in 574 ms</text>
+  <text x="799" y="412" class="c">each request keeps a connection</text>
+  <text x="74" y="464" font-size="15" font-weight="700">One hot row</text>
+  <text x="74" y="486" class="c">20 requests, the same row</text>
+  <text x="424" y="464" font-size="15" style="fill:#8f1c2a" font-weight="700">5 of 20 done, 15 gave up</text>
+  <text x="424" y="486" class="c">90 attempts in 951 ms</text>
+  <text x="799" y="464" font-size="15" style="fill:#1f5c38" font-weight="700">20 of 20 done in 2,137 ms</text>
+  <text x="799" y="486" class="c">slow, but each one is done</text>
+  <text x="50" y="532" class="c" font-size="12.5">NestJS, Prisma, PostgreSQL 18, a pool of 10 connections, one machine. Your numbers will be different. The shape will be the same.</text>
+  <text x="50" y="560" font-size="14" font-weight="700">Optimistic locking pays a retry now and then, and gets high throughput. It is a good trade when conflicts are rare.</text>
+</svg>

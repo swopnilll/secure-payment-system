@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600" role="img" aria-label="A deadlock. Transfer 1 holds the lock on row store-0 and waits for row store-1. Transfer 2 holds the lock on row store-1 and waits for row store-0. PostgreSQL reports error 40P01, deadlock detected, and stops one transaction.">
+  <style>
+    text { font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", sans-serif; fill: #231c16; }
+    .m { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; }
+    .t { font-size: 17px; font-weight: 700; }
+    .c { font-size: 13.5px; fill: #4a4239; }
+    .k { font-size: 11.5px; font-weight: 700; letter-spacing: .07em; fill: #6d635a; }
+    .b { font-size: 14px; font-weight: 700; text-anchor: middle; }
+    .p { font-size: 12.5px; text-anchor: middle; }
+    .ln { font-size: 15px; font-weight: 700; }
+    .cd { font-size: 12px; fill: #efe7dd; }
+    .pulse { transform-box: fill-box; transform-origin: center; animation: pulse 1.8s ease-in-out infinite; }
+    .march { stroke-dasharray: 8 7; animation: march 1s linear infinite; }
+    .zz { animation: zz 2.4s ease-in-out infinite; }
+    @keyframes pulse { 50% { transform: scale(1.3); opacity: .4; } }
+    @keyframes march { to { stroke-dashoffset: -15; } }
+    @keyframes zz { 0%, 100% { opacity: .25; } 50% { opacity: 1; } }
+    @media (prefers-reduced-motion: reduce) { .pulse, .march, .zz { animation: none; } }
+  </style>
+  <defs>
+    <marker id="ink" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#231c16"/></marker>
+    <marker id="ok" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#2b7a4b"/></marker>
+    <marker id="bad" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#c0283a"/></marker>
+  </defs>
+  <rect width="1200" height="600" fill="#ffffff"/>
+  <text x="50" y="50" font-size="23" font-weight="700">Two locks in opposite order: a deadlock</text>
+
+  <rect x="50" y="96" width="300" height="150" rx="16" fill="#e6f1fb" stroke="#1668b8" stroke-width="1.5"/>
+  <text x="74" y="128" class="k" style="fill:#0f4c8a">TRANSFER 1</text>
+  <text x="74" y="158" font-size="15" style="fill:#0f4c8a" font-weight="700">store-0 pays store-1</text>
+  <text x="74" y="186" class="c" style="fill:#0f4c8a">1. locks row store-0</text>
+  <text x="74" y="207" class="c" style="fill:#0f4c8a">2. asks for row store-1</text>
+  <rect x="850" y="96" width="300" height="150" rx="16" fill="#f0eaff" stroke="#6d3fd1" stroke-width="1.5"/>
+  <text x="874" y="128" class="k" style="fill:#4c2a9c">TRANSFER 2</text>
+  <text x="874" y="158" font-size="15" style="fill:#4c2a9c" font-weight="700">store-1 pays store-0</text>
+  <text x="874" y="186" class="c" style="fill:#4c2a9c">1. locks row store-1</text>
+  <text x="874" y="207" class="c" style="fill:#4c2a9c">2. asks for row store-0</text>
+  <rect x="480" y="96" width="240" height="66" rx="12" fill="#ffffff" stroke="#d5cec2" stroke-width="1.5"/>
+  <text x="504" y="124" class="k">ROW</text>
+  <text x="504" y="146" class="m" font-size="14" font-weight="700">store-0</text>
+  <path d="M683 123v-6a7 7 0 0 1 14 0v6" fill="none" stroke="#1668b8" stroke-width="2.6"/><rect x="679" y="123" width="22" height="17" rx="4" fill="#1668b8"/>
+  <rect x="480" y="180" width="240" height="66" rx="12" fill="#ffffff" stroke="#d5cec2" stroke-width="1.5"/>
+  <text x="504" y="208" class="k">ROW</text>
+  <text x="504" y="230" class="m" font-size="14" font-weight="700">store-1</text>
+  <path d="M683 207v-6a7 7 0 0 1 14 0v6" fill="none" stroke="#6d3fd1" stroke-width="2.6"/><rect x="679" y="207" width="22" height="17" rx="4" fill="#6d3fd1"/>
+  <path d="M354 129H474" fill="none" stroke="#2b7a4b" stroke-width="2.5" marker-end="url(#ok)"/>
+  <text x="414" y="120" class="p" style="fill:#1f5c38">holds</text>
+  <path d="M354 213H474" fill="none" stroke="#c0283a" stroke-width="2.5" class="march" marker-end="url(#bad)"/>
+  <text x="414" y="232" class="p" style="fill:#8f1c2a">waits</text>
+  <path d="M846 213H726" fill="none" stroke="#2b7a4b" stroke-width="2.5" marker-end="url(#ok)"/>
+  <text x="786" y="232" class="p" style="fill:#1f5c38">holds</text>
+  <path d="M846 129H726" fill="none" stroke="#c0283a" stroke-width="2.5" class="march" marker-end="url(#bad)"/>
+  <text x="786" y="120" class="p" style="fill:#8f1c2a">waits</text>
+  <text x="600" y="280" font-size="14.5" text-anchor="middle" font-weight="700">Each one waits for a lock that the other one holds. No one can continue.</text>
+  <rect x="50" y="300" width="1100" height="76" rx="16" fill="#1e1a17"/>
+  <text x="74" y="328" class="k" style="fill:#b9ada0">THE REAL ERROR, AFTER ABOUT 1 SECOND</text>
+  <text x="74" y="356" class="m cd" style="fill:#ff9e9e" xml:space="preserve">Raw query failed. Code: `40P01`. Message: `deadlock detected`</text>
+  <rect x="50" y="394" width="540" height="82" rx="16" fill="#ffffff" stroke="#d5cec2" stroke-width="1.5"/>
+  <text x="74" y="424" font-size="14.5" font-weight="700">PostgreSQL stops one of the two transactions.</text>
+  <text x="74" y="450" class="c">Your code must run it again. Locks need a retry too.</text>
+  <rect x="610" y="394" width="540" height="82" rx="16" fill="#ffffff" stroke="#d5cec2" stroke-width="1.5"/>
+  <text x="634" y="424" font-size="14.5" font-weight="700">The usual fix: one lock order.</text>
+  <text x="634" y="450" class="c">Always lock the rows in the same order, for example by id.</text>
+  <rect x="50" y="490" width="1100" height="80" rx="16" fill="#e5f4ea" stroke="#2b7a4b" stroke-width="1.5"/>
+  <text x="74" y="524" font-size="15" style="fill:#1f5c38" font-weight="700">With a version check on one row, this cycle cannot form.</text>
+  <text x="74" y="549" font-size="14" style="fill:#1f5c38">No lock is held while the application works. A lock exists only for the moment of the UPDATE.</text>
+</svg>

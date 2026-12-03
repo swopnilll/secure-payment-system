@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600" role="img" aria-label="The idea of optimistic locking. Each row has a version number. Two requests read version 5. Request A writes with the condition version = 5 and succeeds; the version becomes 6. Request B writes with the same condition and changes 0 rows. It reads version 6 and tries again.">
+  <style>
+    text { font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", sans-serif; fill: #231c16; }
+    .m { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; }
+    .t { font-size: 17px; font-weight: 700; }
+    .c { font-size: 13.5px; fill: #4a4239; }
+    .k { font-size: 11.5px; font-weight: 700; letter-spacing: .07em; fill: #6d635a; }
+    .b { font-size: 14px; font-weight: 700; text-anchor: middle; }
+    .p { font-size: 12.5px; text-anchor: middle; }
+    .ln { font-size: 15px; font-weight: 700; }
+    .cd { font-size: 12px; fill: #efe7dd; }
+    .pulse { transform-box: fill-box; transform-origin: center; animation: pulse 1.8s ease-in-out infinite; }
+    .march { stroke-dasharray: 8 7; animation: march 1s linear infinite; }
+    .zz { animation: zz 2.4s ease-in-out infinite; }
+    @keyframes pulse { 50% { transform: scale(1.3); opacity: .4; } }
+    @keyframes march { to { stroke-dashoffset: -15; } }
+    @keyframes zz { 0%, 100% { opacity: .25; } 50% { opacity: 1; } }
+    @media (prefers-reduced-motion: reduce) { .pulse, .march, .zz { animation: none; } }
+  </style>
+  <defs>
+    <marker id="ink" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#231c16"/></marker>
+    <marker id="ok" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#2b7a4b"/></marker>
+    <marker id="bad" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#c0283a"/></marker>
+  </defs>
+  <rect width="1200" height="600" fill="#ffffff"/>
+  <text x="50" y="50" font-size="23" font-weight="700">Optimistic locking: check at write time</text>
+
+  <rect x="50" y="84" width="480" height="86" rx="16" fill="#ffffff" stroke="#d5cec2" stroke-width="1.5"/>
+  <circle cx="86" cy="127" r="14" fill="#231c16"/><text x="86" y="132" class="b" style="fill:#ffffff">1</text>
+  <text x="116" y="122" font-size="15.5" font-weight="700">Do not lock the row.</text>
+  <text x="116" y="146" class="c">Every request can read it and do its work.</text>
+  <rect x="50" y="182" width="480" height="86" rx="16" fill="#ffffff" stroke="#d5cec2" stroke-width="1.5"/>
+  <circle cx="86" cy="225" r="14" fill="#231c16"/><text x="86" y="230" class="b" style="fill:#ffffff">2</text>
+  <text x="116" y="220" font-size="15.5" font-weight="700">Each row has a version number.</text>
+  <text x="116" y="244" class="c">Each write adds 1 to it.</text>
+  <rect x="50" y="280" width="480" height="86" rx="16" fill="#ffffff" stroke="#d5cec2" stroke-width="1.5"/>
+  <circle cx="86" cy="323" r="14" fill="#231c16"/><text x="86" y="328" class="b" style="fill:#ffffff">3</text>
+  <text x="116" y="318" font-size="15.5" font-weight="700">A write has one more condition.</text>
+  <text x="116" y="342" class="c">"Only if the version is still the one that I read."</text>
+  <rect x="50" y="378" width="480" height="86" rx="16" fill="#ffffff" stroke="#d5cec2" stroke-width="1.5"/>
+  <circle cx="86" cy="421" r="14" fill="#231c16"/><text x="86" y="426" class="b" style="fill:#ffffff">4</text>
+  <text x="116" y="416" font-size="15.5" font-weight="700">Version changed? Nothing is written.</text>
+  <text x="116" y="440" class="c">Read the row again and try again.</text>
+  <rect x="650" y="84" width="420" height="74" rx="16" fill="#ffffff" stroke="#d5cec2" stroke-width="1.5"/>
+  <text x="674" y="108" class="k">ACCOUNTS</text>
+  <text x="674" y="138" class="m" font-size="14">megastore</text>
+  <text x="860" y="138" font-size="15" text-anchor="middle" font-weight="700">$100</text>
+  <rect x="960" y="118" width="92" height="30" rx="15" fill="#f0eaff" stroke="#6d3fd1" stroke-width="1.5"/>
+  <text x="1006" y="138" class="p" style="fill:#4c2a9c">version 5</text>
+  <path d="M760 162L720 190" fill="none" stroke="#231c16" stroke-width="2.5" class="march" marker-end="url(#ink)"/>
+  <path d="M960 162L1000 190" fill="none" stroke="#231c16" stroke-width="2.5" class="march" marker-end="url(#ink)"/>
+  <rect x="580" y="196" width="270" height="66" rx="12" fill="#e6f1fb" stroke="#1668b8" stroke-width="1.5"/>
+  <text x="600" y="222" class="k" style="fill:#0f4c8a">REQUEST A</text>
+  <text x="600" y="246" font-size="13.5" style="fill:#0f4c8a">reads $100 and version 5</text>
+  <path d="M715 266V292" fill="none" stroke="#231c16" stroke-width="2.5" marker-end="url(#ink)"/>
+  <rect x="870" y="196" width="270" height="66" rx="12" fill="#f0eaff" stroke="#6d3fd1" stroke-width="1.5"/>
+  <text x="890" y="222" class="k" style="fill:#4c2a9c">REQUEST B</text>
+  <text x="890" y="246" font-size="13.5" style="fill:#4c2a9c">reads $100 and version 5</text>
+  <path d="M1005 266V292" fill="none" stroke="#231c16" stroke-width="2.5" marker-end="url(#ink)"/>
+  <rect x="580" y="298" width="270" height="84" rx="12" fill="#e5f4ea" stroke="#2b7a4b" stroke-width="1.5"/>
+  <text x="600" y="324" class="k" style="fill:#1f5c38">WRITES IF VERSION = 5</text>
+  <text x="600" y="348" font-size="14.5" style="fill:#1f5c38" font-weight="700">1 row changed</text>
+  <text x="600" y="368" font-size="13" style="fill:#1f5c38">The version is now 6.</text>
+  <rect x="870" y="298" width="270" height="84" rx="12" fill="#fff4d6" stroke="#b97500" stroke-width="1.5"/>
+  <text x="890" y="324" class="k" style="fill:#7a5000">WRITES IF VERSION = 5</text>
+  <text x="890" y="348" font-size="14.5" style="fill:#7a5000" font-weight="700">0 rows changed</text>
+  <text x="890" y="368" font-size="13" style="fill:#7a5000">The row is at version 6. Refused.</text>
+  <path d="M1005 386V402" fill="none" stroke="#231c16" stroke-width="2.5" marker-end="url(#ink)"/>
+  <rect x="870" y="408" width="270" height="56" rx="12" fill="#e5f4ea" stroke="#2b7a4b" stroke-width="1.5"/>
+  <text x="890" y="432" class="k" style="fill:#1f5c38">READS VERSION 6, TRIES AGAIN</text>
+  <text x="890" y="452" font-size="13" style="fill:#1f5c38">1 row changed. The version is now 7.</text>
+  <rect x="580" y="408" width="270" height="56" rx="12" fill="#ffffff" stroke="#d5cec2" stroke-width="1.5"/>
+  <text x="715" y="441" font-size="13.5" text-anchor="middle">The write of A is kept.</text>
+  <rect x="50" y="490" width="1100" height="80" rx="16" fill="#e5f4ea" stroke="#2b7a4b" stroke-width="1.5"/>
+  <text x="600" y="524" font-size="17" text-anchor="middle" style="fill:#1f5c38" font-weight="700">Detect the conflict. Do not prevent it.</text>
+  <text x="600" y="549" font-size="14" text-anchor="middle" style="fill:#1f5c38">It is "optimistic" because it expects that conflicts are rare. When one happens, it is found and handled.</text>
+</svg>

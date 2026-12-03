@@ -482,4 +482,5 @@ Many rules do not fit in one statement. Then the question is: how can
 thousands of requests update the same row and lose nothing?
 
 There are two approaches: **pessimistic locking** and **optimistic locking**.
-The next lesson starts with optimistic locking.
+The next lesson starts with
+[optimistic locking](/learn/the-data-layer/optimistic-locking).

@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600" role="img" aria-label="The three steps of optimistic locking in SQL: read the balance and the version, calculate in the application, and update with the condition that the version is still 5. One changed row means success. Zero changed rows means a conflict.">
+  <style>
+    text { font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", sans-serif; fill: #231c16; }
+    .m { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; }
+    .t { font-size: 17px; font-weight: 700; }
+    .c { font-size: 13.5px; fill: #4a4239; }
+    .k { font-size: 11.5px; font-weight: 700; letter-spacing: .07em; fill: #6d635a; }
+    .b { font-size: 14px; font-weight: 700; text-anchor: middle; }
+    .p { font-size: 12.5px; text-anchor: middle; }
+    .ln { font-size: 15px; font-weight: 700; }
+    .cd { font-size: 12px; fill: #efe7dd; }
+    .pulse { transform-box: fill-box; transform-origin: center; animation: pulse 1.8s ease-in-out infinite; }
+    .march { stroke-dasharray: 8 7; animation: march 1s linear infinite; }
+    .zz { animation: zz 2.4s ease-in-out infinite; }
+    @keyframes pulse { 50% { transform: scale(1.3); opacity: .4; } }
+    @keyframes march { to { stroke-dashoffset: -15; } }
+    @keyframes zz { 0%, 100% { opacity: .25; } 50% { opacity: 1; } }
+    @media (prefers-reduced-motion: reduce) { .pulse, .march, .zz { animation: none; } }
+  </style>
+  <defs>
+    <marker id="ink" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#231c16"/></marker>
+    <marker id="ok" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#2b7a4b"/></marker>
+    <marker id="bad" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#c0283a"/></marker>
+  </defs>
+  <rect width="1200" height="600" fill="#ffffff"/>
+  <text x="50" y="50" font-size="23" font-weight="700">Read, calculate, write with a condition</text>
+
+  <rect x="50" y="84" width="700" height="100" rx="16" fill="#1e1a17"/>
+  <text x="74" y="112" class="k" style="fill:#7dcfff">1  READ</text>
+  <text x="74" y="140" class="m cd" xml:space="preserve">SELECT balance, version FROM accounts WHERE id = 'megastore';</text>
+  <text x="74" y="164" class="m cd" style="fill:#b9ada0" xml:space="preserve">-- balance 100, version 5</text>
+  <rect x="770" y="84" width="380" height="100" rx="16" fill="#e6f1fb" stroke="#1668b8" stroke-width="1.5"/>
+  <text x="794" y="114" class="t" style="fill:#0f4c8a">Read the version too</text>
+  <text x="794" y="140" class="c" style="fill:#0f4c8a">It marks the row as you saw it:</text>
+  <text x="794" y="161" class="c" style="fill:#0f4c8a">"my copy is version 5".</text>
+  <rect x="50" y="196" width="700" height="76" rx="16" fill="#1e1a17"/>
+  <text x="74" y="224" class="k" style="fill:#ffd978">2  LOGIC</text>
+  <text x="74" y="252" class="m cd" xml:space="preserve">newBalance = 100 + 50          -- in the application</text>
+  <rect x="770" y="196" width="380" height="76" rx="16" fill="#ffffff" stroke="#d5cec2" stroke-width="1.5"/>
+  <text x="794" y="226" class="t">No lock is held</text>
+  <text x="794" y="252" class="c">Other requests can read and write the row.</text>
+  <rect x="50" y="284" width="700" height="112" rx="16" fill="#1e1a17"/>
+  <text x="74" y="312" class="k" style="fill:#9ece6a">3  WRITE</text>
+  <text x="74" y="342" class="m cd" xml:space="preserve">UPDATE accounts SET balance = 150, version = version + 1</text>
+  <text x="74" y="368" class="m cd" xml:space="preserve"> WHERE id = 'megastore' <tspan style="fill:#ffd978;font-weight:700">AND version = 5</tspan>;</text>
+  <rect x="770" y="284" width="380" height="112" rx="16" fill="#fff4d6" stroke="#b97500" stroke-width="1.5"/>
+  <text x="794" y="314" class="t" style="fill:#7a5000">The extra condition</text>
+  <text x="794" y="340" class="c" style="fill:#7a5000">"Update this row only if nobody</text>
+  <text x="794" y="361" class="c" style="fill:#7a5000">changed it after my read."</text>
+  <rect x="50" y="414" width="540" height="76" rx="16" fill="#e5f4ea" stroke="#2b7a4b" stroke-width="1.5"/>
+  <text x="74" y="446" font-size="15" style="fill:#1f5c38" font-weight="700">1 row changed: success</text>
+  <text x="74" y="470" font-size="14" style="fill:#1f5c38">The balance is 150. The version is 6.</text>
+  <rect x="610" y="414" width="540" height="76" rx="16" fill="#fdeaec" stroke="#c0283a" stroke-width="1.5"/>
+  <text x="634" y="446" font-size="15" style="fill:#8f1c2a" font-weight="700">0 rows changed: conflict</text>
+  <text x="634" y="470" font-size="14" style="fill:#8f1c2a">Nothing was overwritten. Read again and try again.</text>
+  <rect x="50" y="504" width="1100" height="66" rx="16" fill="#ffffff" stroke="#d5cec2" stroke-width="1.5"/>
+  <text x="600" y="544" font-size="17" text-anchor="middle" font-weight="700">Optimistic locking is a normal UPDATE with one more condition.</text>
+</svg>
