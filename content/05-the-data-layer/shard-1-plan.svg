@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600" role="img" aria-label="The five parts of this lesson. One: the hot row, why 500 writes each second on one row break the version check. Two: balance shards, one balance row divided into many rows. Three: how a payment finds its shard and how the total is calculated. Four: what you get, fewer conflicts and retries. Five: what it costs, and when not to use it.">
+  <style>
+    text { font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", sans-serif; fill: #231c16; }
+    .m { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; }
+    .t { font-size: 17px; font-weight: 700; }
+    .c { font-size: 13.5px; fill: #4a4239; }
+    .k { font-size: 11.5px; font-weight: 700; letter-spacing: .07em; fill: #6d635a; }
+    .b { font-size: 14px; font-weight: 700; text-anchor: middle; }
+    .p { font-size: 12.5px; text-anchor: middle; }
+    .ln { font-size: 15px; font-weight: 700; }
+    .cd { font-size: 12px; fill: #efe7dd; }
+    .pulse { transform-box: fill-box; transform-origin: center; animation: pulse 1.8s ease-in-out infinite; }
+    .march { stroke-dasharray: 8 7; animation: march 1s linear infinite; }
+    .zz { animation: zz 2.4s ease-in-out infinite; }
+    @keyframes pulse { 50% { transform: scale(1.3); opacity: .4; } }
+    @keyframes march { to { stroke-dashoffset: -15; } }
+    @keyframes zz { 0%, 100% { opacity: .25; } 50% { opacity: 1; } }
+    @media (prefers-reduced-motion: reduce) { .pulse, .march, .zz { animation: none; } }
+  </style>
+  <defs>
+    <marker id="ink" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#231c16"/></marker>
+    <marker id="ok" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#2b7a4b"/></marker>
+    <marker id="bad" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#c0283a"/></marker>
+  </defs>
+  <rect width="1200" height="600" fill="#ffffff"/>
+  <text x="50" y="50" font-size="23" font-weight="700">What this lesson covers</text>
+
+  <text x="50" y="92" class="c" font-size="15">The problem: one store gets so many payments that its balance row cannot keep up. The answer is not a faster retry.</text>
+  <rect x="50" y="118" width="204" height="316" rx="16" fill="#ffffff" stroke="#d5cec2" stroke-width="1.5"/>
+  <circle cx="152" cy="176" r="36" fill="#fdeaec"/><circle cx="152" cy="176" r="16" fill="none" stroke="#c0283a" stroke-width="2.4"/><circle cx="152" cy="176" r="8" fill="none" stroke="#c0283a" stroke-width="2.4"/><circle cx="152" cy="176" r="2.5" fill="#c0283a"/>
+  <rect x="132" y="230" width="40" height="26" rx="7" fill="#c0283a"/><text x="152" y="248" class="b" style="fill:#ffffff">01</text>
+  <text x="152" y="290" font-size="17" font-weight="700" text-anchor="middle">The hot row</text>
+  <path d="M112 306H192" stroke="#c0283a" stroke-width="2"/>
+  <text x="152" y="336" font-size="13.5" text-anchor="middle" style="fill:#4a4239">Why 500 writes each</text>
+  <text x="152" y="358" font-size="13.5" text-anchor="middle" style="fill:#4a4239">second on one row</text>
+  <text x="152" y="380" font-size="13.5" text-anchor="middle" style="fill:#4a4239">break the version check.</text>
+  <rect x="274" y="118" width="204" height="316" rx="16" fill="#ffffff" stroke="#d5cec2" stroke-width="1.5"/>
+  <circle cx="376" cy="176" r="36" fill="#e6f1fb"/><rect x="359" y="159" width="10" height="10" rx="2.5" fill="#1668b8"/><rect x="371" y="159" width="10" height="10" rx="2.5" fill="#1668b8"/><rect x="383" y="159" width="10" height="10" rx="2.5" fill="#1668b8"/><rect x="359" y="171" width="10" height="10" rx="2.5" fill="#1668b8"/><rect x="371" y="171" width="10" height="10" rx="2.5" fill="#1668b8"/><rect x="383" y="171" width="10" height="10" rx="2.5" fill="#1668b8"/><rect x="359" y="183" width="10" height="10" rx="2.5" fill="#1668b8"/><rect x="371" y="183" width="10" height="10" rx="2.5" fill="#1668b8"/><rect x="383" y="183" width="10" height="10" rx="2.5" fill="#1668b8"/>
+  <rect x="356" y="230" width="40" height="26" rx="7" fill="#1668b8"/><text x="376" y="248" class="b" style="fill:#ffffff">02</text>
+  <text x="376" y="290" font-size="17" font-weight="700" text-anchor="middle">Balance shards</text>
+  <path d="M336 306H416" stroke="#1668b8" stroke-width="2"/>
+  <text x="376" y="336" font-size="13.5" text-anchor="middle" style="fill:#4a4239">Divide one balance row</text>
+  <text x="376" y="358" font-size="13.5" text-anchor="middle" style="fill:#4a4239">into many rows, so that</text>
+  <text x="376" y="380" font-size="13.5" text-anchor="middle" style="fill:#4a4239">the hot row is gone.</text>
+  <rect x="498" y="118" width="204" height="316" rx="16" fill="#ffffff" stroke="#d5cec2" stroke-width="1.5"/>
+  <circle cx="600" cy="176" r="36" fill="#e5f4ea"/><rect x="593" y="158" width="14" height="11" rx="3" fill="#2b7a4b"/><path d="M600 169v8M586 183v-6h28v6" fill="none" stroke="#2b7a4b" stroke-width="2.2"/><rect x="580" y="183" width="12" height="10" rx="3" fill="#2b7a4b"/><rect x="594" y="183" width="12" height="10" rx="3" fill="#2b7a4b"/><rect x="608" y="183" width="12" height="10" rx="3" fill="#2b7a4b"/>
+  <rect x="580" y="230" width="40" height="26" rx="7" fill="#2b7a4b"/><text x="600" y="248" class="b" style="fill:#ffffff">03</text>
+  <text x="600" y="290" font-size="17" font-weight="700" text-anchor="middle">How it works</text>
+  <path d="M560 306H640" stroke="#2b7a4b" stroke-width="2"/>
+  <text x="600" y="336" font-size="13.5" text-anchor="middle" style="fill:#4a4239">How a payment finds its</text>
+  <text x="600" y="358" font-size="13.5" text-anchor="middle" style="fill:#4a4239">shard, and how the total</text>
+  <text x="600" y="380" font-size="13.5" text-anchor="middle" style="fill:#4a4239">balance is calculated.</text>
+  <rect x="722" y="118" width="204" height="316" rx="16" fill="#ffffff" stroke="#d5cec2" stroke-width="1.5"/>
+  <circle cx="824" cy="176" r="36" fill="#f0eaff"/><rect x="807" y="183" width="7" height="7" rx="2" fill="#6d3fd1"/><rect x="816" y="176" width="7" height="14" rx="2" fill="#6d3fd1"/><rect x="825" y="169" width="7" height="21" rx="2" fill="#6d3fd1"/><rect x="834" y="162" width="7" height="28" rx="2" fill="#6d3fd1"/>
+  <rect x="804" y="230" width="40" height="26" rx="7" fill="#6d3fd1"/><text x="824" y="248" class="b" style="fill:#ffffff">04</text>
+  <text x="824" y="290" font-size="17" font-weight="700" text-anchor="middle">What you get</text>
+  <path d="M784 306H864" stroke="#6d3fd1" stroke-width="2"/>
+  <text x="824" y="336" font-size="13.5" text-anchor="middle" style="fill:#4a4239">Fewer conflicts, fewer</text>
+  <text x="824" y="358" font-size="13.5" text-anchor="middle" style="fill:#4a4239">retries, and all the</text>
+  <text x="824" y="380" font-size="13.5" text-anchor="middle" style="fill:#4a4239">payments are done.</text>
+  <rect x="946" y="118" width="204" height="316" rx="16" fill="#ffffff" stroke="#d5cec2" stroke-width="1.5"/>
+  <circle cx="1048" cy="176" r="36" fill="#fff4d6"/><path d="M1048 163L1063 188H1033Z" fill="none" stroke="#b97500" stroke-width="2.4" stroke-linejoin="round"/><path d="M1048 172v8" stroke="#b97500" stroke-width="2.4" stroke-linecap="round"/><circle cx="1048" cy="184" r="1.6" fill="#b97500"/>
+  <rect x="1028" y="230" width="40" height="26" rx="7" fill="#b97500"/><text x="1048" y="248" class="b" style="fill:#ffffff">05</text>
+  <text x="1048" y="290" font-size="17" font-weight="700" text-anchor="middle">What it costs</text>
+  <path d="M1008 306H1088" stroke="#b97500" stroke-width="2"/>
+  <text x="1048" y="336" font-size="13.5" text-anchor="middle" style="fill:#4a4239">The read, the payout,</text>
+  <text x="1048" y="358" font-size="13.5" text-anchor="middle" style="fill:#4a4239">more rows, and when</text>
+  <text x="1048" y="380" font-size="13.5" text-anchor="middle" style="fill:#4a4239">not to use it at all.</text>
+  <rect x="50" y="456" width="1100" height="114" rx="16" fill="#fff4d6" stroke="#b97500" stroke-width="1.5"/>
+  <text x="74" y="488" class="k" style="fill:#7a5000">AT THE END OF THIS LESSON</text>
+  <text x="74" y="518" font-size="16.5" style="fill:#7a5000" font-weight="700">You can let one very large store take 500 payments each second, and no row is the bottleneck.</text>
+  <text x="74" y="546" font-size="14" style="fill:#7a5000">The locking tool does not change. The database does not change. Only the place where the data is kept changes.</text>
+</svg>

@@ -326,7 +326,7 @@ The answer depends less on the database and more on the traffic:
 | Few requests want the same row, and simple code is more important than speed | Row lock |
 | The logic is long or costly to repeat | Row lock, with the lock as short as possible |
 | Each request must be done, in order, with no "try again" | Row lock, with `lock_timeout` |
-| Hundreds of requests each second want one row | Neither. See the next lesson |
+| Hundreds of requests each second want one row | Neither. See [balance sharding](/learn/the-data-layer/balance-sharding) |
 
 A system can use the two tools. A payment row can use the version check, and
 the nightly settlement job can use a row lock. You do not select one tool
@@ -369,4 +369,5 @@ McDonald's, with 500 payments each second, and all of them change the same
 balance row? Then a conflict is not the exception. It is the normal case.
 
 Is the version check still the better tool there? Or is this the point where
-a completely different design is necessary? That is the next lesson.
+a completely different design is necessary? That is
+[the next lesson](/learn/the-data-layer/balance-sharding).

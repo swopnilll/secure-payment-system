@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600" role="img" aria-label="One store gets 500 payments each second and all of them change one balance row. Measured for 4 seconds with a version check and 5 attempts: of 2,000 payments, 191 were done and 1,809 got an error, with 9,586 attempts. That is 50 attempts for each payment that was done. With a row lock, the last payment waited 22 seconds.">
+  <style>
+    text { font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", sans-serif; fill: #231c16; }
+    .m { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; }
+    .t { font-size: 17px; font-weight: 700; }
+    .c { font-size: 13.5px; fill: #4a4239; }
+    .k { font-size: 11.5px; font-weight: 700; letter-spacing: .07em; fill: #6d635a; }
+    .b { font-size: 14px; font-weight: 700; text-anchor: middle; }
+    .p { font-size: 12.5px; text-anchor: middle; }
+    .ln { font-size: 15px; font-weight: 700; }
+    .cd { font-size: 12px; fill: #efe7dd; }
+    .pulse { transform-box: fill-box; transform-origin: center; animation: pulse 1.8s ease-in-out infinite; }
+    .march { stroke-dasharray: 8 7; animation: march 1s linear infinite; }
+    .zz { animation: zz 2.4s ease-in-out infinite; }
+    @keyframes pulse { 50% { transform: scale(1.3); opacity: .4; } }
+    @keyframes march { to { stroke-dashoffset: -15; } }
+    @keyframes zz { 0%, 100% { opacity: .25; } 50% { opacity: 1; } }
+    @media (prefers-reduced-motion: reduce) { .pulse, .march, .zz { animation: none; } }
+  </style>
+  <defs>
+    <marker id="ink" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#231c16"/></marker>
+    <marker id="ok" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#2b7a4b"/></marker>
+    <marker id="bad" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#c0283a"/></marker>
+  </defs>
+  <rect width="1200" height="600" fill="#ffffff"/>
+  <text x="50" y="50" font-size="23" font-weight="700">The hot row: 500 payments each second for one balance</text>
+
+  <rect x="50" y="84" width="520" height="300" rx="16" fill="#ffffff" stroke="#d5cec2" stroke-width="1.5"/>
+  <text x="74" y="114" class="k">500 PAYMENTS EACH SECOND, ONE STORE</text>
+  <path d="M84 140L300 230" fill="none" stroke="#c0283a" stroke-width="1.8" class="march" opacity="0.75"/><g opacity="0.9"><circle cx="84" cy="131" r="5" fill="#c0283a"/><path d="M76 150a8 9 0 0 1 16 0z" fill="#c0283a"/></g>
+  <path d="M84 170L300 230" fill="none" stroke="#c0283a" stroke-width="1.8" class="march" opacity="0.75"/><g opacity="0.9"><circle cx="84" cy="161" r="5" fill="#c0283a"/><path d="M76 180a8 9 0 0 1 16 0z" fill="#c0283a"/></g>
+  <path d="M84 200L300 230" fill="none" stroke="#c0283a" stroke-width="1.8" class="march" opacity="0.75"/><g opacity="0.9"><circle cx="84" cy="191" r="5" fill="#c0283a"/><path d="M76 210a8 9 0 0 1 16 0z" fill="#c0283a"/></g>
+  <path d="M84 230L300 230" fill="none" stroke="#c0283a" stroke-width="1.8" class="march" opacity="1"/><g opacity="0.9"><circle cx="84" cy="221" r="5" fill="#c0283a"/><path d="M76 240a8 9 0 0 1 16 0z" fill="#c0283a"/></g>
+  <path d="M84 260L300 230" fill="none" stroke="#c0283a" stroke-width="1.8" class="march" opacity="0.75"/><g opacity="0.9"><circle cx="84" cy="251" r="5" fill="#c0283a"/><path d="M76 270a8 9 0 0 1 16 0z" fill="#c0283a"/></g>
+  <path d="M84 290L300 230" fill="none" stroke="#c0283a" stroke-width="1.8" class="march" opacity="0.75"/><g opacity="0.9"><circle cx="84" cy="281" r="5" fill="#c0283a"/><path d="M76 300a8 9 0 0 1 16 0z" fill="#c0283a"/></g>
+  <path d="M84 320L300 230" fill="none" stroke="#c0283a" stroke-width="1.8" class="march" opacity="0.75"/><g opacity="0.9"><circle cx="84" cy="311" r="5" fill="#c0283a"/><path d="M76 330a8 9 0 0 1 16 0z" fill="#c0283a"/></g>
+  <rect x="304" y="186" width="242" height="88" rx="12" fill="#fdeaec" stroke="#c0283a" stroke-width="2"/>
+  <circle cx="536" cy="194" r="7" fill="#c0283a" class="pulse"/>
+  <text x="322" y="212" class="k" style="fill:#8f1c2a">ONE BALANCE ROW</text>
+  <text x="322" y="238" class="m" font-size="14" font-weight="700" style="fill:#8f1c2a">megastore   $10,000</text>
+  <text x="322" y="260" class="m" font-size="12.5" style="fill:#8f1c2a">version 8921 → 8922 → …</text>
+  <text x="304" y="300" class="c" style="fill:#8f1c2a">Each payment reads this row, works,</text>
+  <text x="304" y="320" class="c" style="fill:#8f1c2a">and then finds a different version.</text>
+  <text x="74" y="366" class="c">The row is "hot": all the writes of the store go to it.</text>
+  <rect x="590" y="84" width="560" height="300" rx="16" fill="#ffffff" stroke="#d5cec2" stroke-width="1.5"/>
+  <text x="614" y="114" class="k">MEASURED: 500 PAYMENTS EACH SECOND FOR 4 SECONDS</text>
+  <rect x="614" y="128" width="512" height="150" rx="12" fill="#231c16"/>
+  <text x="634" y="154" class="m cd" style="fill:#e8c97a">version check, 5 attempts, 20 ms of logic</text>
+  <text xml:space="preserve" x="634" y="182" class="m cd" font-size="13.5">payments sent      2,000</text>
+  <text xml:space="preserve" x="634" y="204" class="m cd" font-size="13.5" style="fill:#ff9aa5">payments done        191</text>
+  <text xml:space="preserve" x="634" y="226" class="m cd" font-size="13.5" style="fill:#ff9aa5">errors             1,809</text>
+  <text xml:space="preserve" x="634" y="248" class="m cd" font-size="13.5">attempts           9,586</text>
+  <text x="634" y="268" class="m cd" font-size="12" style="fill:#9fd8b0">balance correct: 191 × $20 = $3,820</text>
+  <text x="614" y="318" font-size="34" font-weight="700" style="fill:#8f1c2a">50 attempts</text>
+  <text x="850" y="318" font-size="16" font-weight="700" style="fill:#8f1c2a">for each payment that is done</text>
+  <text x="614" y="350" class="c">A row lock on the same row: no errors, but the line grows.</text>
+  <text x="614" y="370" class="c">After 2 seconds of this traffic, the last payment waited 22 seconds.</text>
+  <rect x="50" y="402" width="1100" height="78" rx="16" fill="#fdeaec" stroke="#c0283a" stroke-width="1.5"/>
+  <text x="74" y="433" font-size="16" style="fill:#8f1c2a" font-weight="700">The database is not busy with payments. It is busy with the same work, again and again.</text>
+  <text x="74" y="458" font-size="14" style="fill:#8f1c2a">Conflicts are not the exception here. They are the normal case, and the retries are the bottleneck.</text>
+  <rect x="50" y="494" width="1100" height="76" rx="16" fill="#ffffff" stroke="#d5cec2" stroke-width="1.5"/>
+  <text x="74" y="524" font-size="15.5" font-weight="700">The wrong question: how do we retry faster?</text>
+  <text x="74" y="548" font-size="14">The right question: how do we remove the hot row?</text>
+</svg>
