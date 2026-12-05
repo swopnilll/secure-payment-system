@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600" role="img" aria-label="Four questions about the workload. If most requests change different rows, use the version check. If the work is costly to do two times, use a row lock. If each request must be done in order, use a row lock with a wait limit. If hundreds of requests each second want one row, neither tool is enough and a different design is necessary.">
+  <style>
+    text { font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", sans-serif; fill: #231c16; }
+    .m { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; }
+    .t { font-size: 17px; font-weight: 700; }
+    .c { font-size: 13.5px; fill: #4a4239; }
+    .k { font-size: 11.5px; font-weight: 700; letter-spacing: .07em; fill: #6d635a; }
+    .b { font-size: 14px; font-weight: 700; text-anchor: middle; }
+    .p { font-size: 12.5px; text-anchor: middle; }
+    .ln { font-size: 15px; font-weight: 700; }
+    .cd { font-size: 12px; fill: #efe7dd; }
+    .pulse { transform-box: fill-box; transform-origin: center; animation: pulse 1.8s ease-in-out infinite; }
+    .march { stroke-dasharray: 8 7; animation: march 1s linear infinite; }
+    .zz { animation: zz 2.4s ease-in-out infinite; }
+    @keyframes pulse { 50% { transform: scale(1.3); opacity: .4; } }
+    @keyframes march { to { stroke-dashoffset: -15; } }
+    @keyframes zz { 0%, 100% { opacity: .25; } 50% { opacity: 1; } }
+    @media (prefers-reduced-motion: reduce) { .pulse, .march, .zz { animation: none; } }
+  </style>
+  <defs>
+    <marker id="ink" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#231c16"/></marker>
+    <marker id="ok" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#2b7a4b"/></marker>
+    <marker id="bad" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#c0283a"/></marker>
+  </defs>
+  <rect width="1200" height="600" fill="#ffffff"/>
+  <text x="50" y="50" font-size="23" font-weight="700">Start from the workload, not from the tool</text>
+
+  <text x="50" y="92" class="k">A QUESTION ABOUT THE WORKLOAD</text>
+  <text x="700" y="92" class="k">IF THE ANSWER IS YES</text>
+  <rect x="50" y="104" width="570" height="80" rx="14" fill="#ffffff" stroke="#d5cec2" stroke-width="1.5"/>
+  <circle cx="84" cy="144" r="15" fill="#231c16"/><text x="84" y="149" class="b" style="fill:#ffffff">1</text>
+  <text x="112" y="139" font-size="15.5" font-weight="700">Do most requests change different rows?</text>
+  <text x="112" y="162" class="c">Different customers, different stores, different payments.</text>
+  <path d="M626 144H690" fill="none" stroke="#231c16" stroke-width="2.5" marker-end="url(#ink)"/>
+  <rect x="700" y="104" width="450" height="80" rx="14" fill="#e6f1fb" stroke="#1668b8" stroke-width="1.5"/>
+  <text x="724" y="139" font-size="16" font-weight="700" style="fill:#0f4c8a">Version check</text>
+  <text x="724" y="162" font-size="13.5" style="fill:#0f4c8a">The default for a payment gateway.</text>
+  <rect x="50" y="198" width="570" height="80" rx="14" fill="#ffffff" stroke="#d5cec2" stroke-width="1.5"/>
+  <circle cx="84" cy="238" r="15" fill="#231c16"/><text x="84" y="243" class="b" style="fill:#ffffff">2</text>
+  <text x="112" y="233" font-size="15.5" font-weight="700">Is the work costly to do two times?</text>
+  <text x="112" y="256" class="c">A long calculation or many steps between the read and the write.</text>
+  <path d="M626 238H690" fill="none" stroke="#231c16" stroke-width="2.5" marker-end="url(#ink)"/>
+  <rect x="700" y="198" width="450" height="80" rx="14" fill="#f0eaff" stroke="#6d3fd1" stroke-width="1.5"/>
+  <text x="724" y="233" font-size="16" font-weight="700" style="fill:#4c2a9c">Row lock</text>
+  <text x="724" y="256" font-size="13.5" style="fill:#4c2a9c">A wait is cheaper than repeated work.</text>
+  <rect x="50" y="292" width="570" height="80" rx="14" fill="#ffffff" stroke="#d5cec2" stroke-width="1.5"/>
+  <circle cx="84" cy="332" r="15" fill="#231c16"/><text x="84" y="337" class="b" style="fill:#ffffff">3</text>
+  <text x="112" y="327" font-size="15.5" font-weight="700">Must each request be done, in order?</text>
+  <text x="112" y="350" class="c">Settlement, a stock reservation, a workflow with strict rules.</text>
+  <path d="M626 332H690" fill="none" stroke="#231c16" stroke-width="2.5" marker-end="url(#ink)"/>
+  <rect x="700" y="292" width="450" height="80" rx="14" fill="#f0eaff" stroke="#6d3fd1" stroke-width="1.5"/>
+  <text x="724" y="327" font-size="16" font-weight="700" style="fill:#4c2a9c">Row lock, with a wait limit</text>
+  <text x="724" y="350" font-size="13.5" style="fill:#4c2a9c">A known wait is better than "try again".</text>
+  <rect x="50" y="386" width="570" height="80" rx="14" fill="#ffffff" stroke="#d5cec2" stroke-width="1.5"/>
+  <circle cx="84" cy="426" r="15" fill="#231c16"/><text x="84" y="431" class="b" style="fill:#ffffff">4</text>
+  <text x="112" y="421" font-size="15.5" font-weight="700">Do hundreds of requests each second want one row?</text>
+  <text x="112" y="444" class="c">One very large store. Conflicts are normal, not rare.</text>
+  <path d="M626 426H690" fill="none" stroke="#231c16" stroke-width="2.5" marker-end="url(#ink)"/>
+  <rect x="700" y="386" width="450" height="80" rx="14" fill="#fdeaec" stroke="#c0283a" stroke-width="1.5"/>
+  <text x="724" y="421" font-size="16" font-weight="700" style="fill:#8f1c2a">Neither tool is enough</text>
+  <text x="724" y="444" font-size="13.5" style="fill:#8f1c2a">This needs a different design. See the next lesson.</text>
+  <rect x="50" y="490" width="1100" height="84" rx="16" fill="#fff4d6" stroke="#b97500" stroke-width="1.5"/>
+  <text x="74" y="522" font-size="15.5" style="fill:#7a5000">A junior engineer asks: <tspan font-weight="700">which locking strategy do I use?</tspan></text>
+  <text x="74" y="552" font-size="15.5" style="fill:#7a5000">A staff engineer asks: <tspan font-weight="700">what contention does my system have?</tspan></text>
+</svg>

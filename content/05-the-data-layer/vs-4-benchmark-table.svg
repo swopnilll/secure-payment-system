@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600" role="img" aria-label="The benchmark table. Low contention: the version check needs 58 ms and the row lock 506 ms for 200 requests on 200 rows. High contention: the version check needs 1,348 attempts for 100 writes on one row, and with the row lock the last request waits 2.4 seconds. The version check holds no lock, and the row lock holds the row until the transaction ends. The version check fails with wasted work and errors. The row lock fails with an empty pool, timeouts and deadlocks. The version check is best for high traffic on many rows. The row lock is best for few writers on each row or logic that is costly to repeat.">
+  <style>
+    text { font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", sans-serif; fill: #231c16; }
+    .m { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; }
+    .t { font-size: 17px; font-weight: 700; }
+    .c { font-size: 13.5px; fill: #4a4239; }
+    .k { font-size: 11.5px; font-weight: 700; letter-spacing: .07em; fill: #6d635a; }
+    .b { font-size: 14px; font-weight: 700; text-anchor: middle; }
+    .p { font-size: 12.5px; text-anchor: middle; }
+    .ln { font-size: 15px; font-weight: 700; }
+    .cd { font-size: 12px; fill: #efe7dd; }
+    .pulse { transform-box: fill-box; transform-origin: center; animation: pulse 1.8s ease-in-out infinite; }
+    .march { stroke-dasharray: 8 7; animation: march 1s linear infinite; }
+    .zz { animation: zz 2.4s ease-in-out infinite; }
+    @keyframes pulse { 50% { transform: scale(1.3); opacity: .4; } }
+    @keyframes march { to { stroke-dashoffset: -15; } }
+    @keyframes zz { 0%, 100% { opacity: .25; } 50% { opacity: 1; } }
+    @media (prefers-reduced-motion: reduce) { .pulse, .march, .zz { animation: none; } }
+  </style>
+  <defs>
+    <marker id="ink" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#231c16"/></marker>
+    <marker id="ok" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#2b7a4b"/></marker>
+    <marker id="bad" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#c0283a"/></marker>
+  </defs>
+  <rect width="1200" height="600" fill="#ffffff"/>
+  <text x="50" y="50" font-size="23" font-weight="700">The benchmark table</text>
+
+  <rect x="50" y="84" width="1100" height="420" rx="14" fill="#ffffff" stroke="#d5cec2" stroke-width="1.5"/>
+  <rect x="301" y="85" width="423" height="38" fill="#e6f1fb"/>
+  <rect x="726" y="85" width="423" height="38" fill="#f0eaff"/>
+  <path d="M300 84V504M725 84V504M50 124H1150" stroke="#d5cec2" stroke-width="1.5"/>
+  <text x="74" y="110" class="k">WHAT WE COMPARE</text>
+  <circle cx="334" cy="104" r="9" fill="#1668b8"/><path d="M330.22 104.18l2.6999999999999997 2.6999999999999997l4.95 -5.58" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><text x="352" y="110" class="k" style="fill:#0f4c8a">OPTIMISTIC: VERSION CHECK</text>
+  <path d="M753 99v-6a7 7 0 0 1 14 0v6" fill="none" stroke="#6d3fd1" stroke-width="2.2" stroke-linecap="round"/><rect x="749" y="99" width="22" height="17" rx="4" fill="#6d3fd1"/><text x="780" y="110" class="k" style="fill:#4c2a9c">PESSIMISTIC: ROW LOCK</text>
+  <text x="74" y="158" font-size="16" font-weight="700">Low contention</text>
+  <text x="74" y="180" class="c">200 requests, 200 rows</text>
+  <text x="324" y="151" font-size="14.5" font-weight="700" style="fill:#0f4c8a">Fast: 58 ms</text>
+  <g transform="translate(0 175)"><rect x="324" y="-8" width="110" height="16" rx="5" fill="#ffffff" stroke="#d5cec2" stroke-width="1.2"/><rect x="324" y="-8" width="13" height="16" rx="5" fill="#1668b8"/></g>
+  <text x="472" y="180" class="c">no lock, no held connection</text>
+  <text x="749" y="151" font-size="14.5" font-weight="700" style="fill:#4c2a9c">Fast enough: 506 ms</text>
+  <g transform="translate(0 175)"><rect x="749" y="-8" width="110" height="16" rx="5" fill="#ffffff" stroke="#d5cec2" stroke-width="1.2"/><rect x="749" y="-8" width="110" height="16" rx="5" fill="#6d3fd1"/></g>
+  <text x="897" y="180" class="c">each one holds a connection</text>
+  <path d="M50 200H1150" stroke="#d5cec2" stroke-width="1.5"/>
+  <text x="74" y="234" font-size="16" font-weight="700">High contention</text>
+  <text x="74" y="256" class="c">100 requests, one row</text>
+  <text x="324" y="227" font-size="14.5" font-weight="700" style="fill:#0f4c8a">Retries: 1,348 attempts for 100 writes</text>
+  <g transform="translate(0 251)"><circle cx="333" cy="0" r="9" fill="#fdeaec" stroke="#c0283a" stroke-width="1.6"/><path d="M329.5 -3.5l7 7M336.5 -3.5l-7 7" stroke="#c0283a" stroke-width="2" stroke-linecap="round"/><circle cx="356" cy="0" r="9" fill="#fdeaec" stroke="#c0283a" stroke-width="1.6"/><path d="M352.5 -3.5l7 7M359.5 -3.5l-7 7" stroke="#c0283a" stroke-width="2" stroke-linecap="round"/><circle cx="379" cy="0" r="9" fill="#fdeaec" stroke="#c0283a" stroke-width="1.6"/><path d="M375.5 -3.5l7 7M382.5 -3.5l-7 7" stroke="#c0283a" stroke-width="2" stroke-linecap="round"/><circle cx="402" cy="0" r="9" fill="#fdeaec" stroke="#c0283a" stroke-width="1.6"/><path d="M398.5 -3.5l7 7M405.5 -3.5l-7 7" stroke="#c0283a" stroke-width="2" stroke-linecap="round"/><path d="M414 0H428" stroke="#231c16" stroke-width="1.5" marker-end="url(#ink)"/><circle cx="446" cy="0" r="10" fill="#2b7a4b"/><path d="M441.8 0.2l3 3l5.5 -6.2" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></g>
+  <text x="472" y="256" class="c">or errors, with 5 attempts</text>
+  <text x="749" y="227" font-size="14.5" font-weight="700" style="fill:#4c2a9c">A line: the last one waits 2.4 s</text>
+  <g transform="translate(0 251)"><circle cx="759" cy="0" r="10" fill="#2b7a4b"/><path d="M754.8 0.2l3 3l5.5 -6.2" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><g opacity="1"><circle cx="785" cy="-9" r="5" fill="#b97500"/><path d="M777 10a8 9 0 0 1 16 0z" fill="#b97500"/></g><g opacity="0.83"><circle cx="805" cy="-9" r="5" fill="#b97500"/><path d="M797 10a8 9 0 0 1 16 0z" fill="#b97500"/></g><g opacity="0.6599999999999999"><circle cx="825" cy="-9" r="5" fill="#b97500"/><path d="M817 10a8 9 0 0 1 16 0z" fill="#b97500"/></g><g opacity="0.49"><circle cx="845" cy="-9" r="5" fill="#b97500"/><path d="M837 10a8 9 0 0 1 16 0z" fill="#b97500"/></g><g opacity="0.31999999999999995"><circle cx="865" cy="-9" r="5" fill="#b97500"/><path d="M857 10a8 9 0 0 1 16 0z" fill="#b97500"/></g></g>
+  <text x="897" y="256" class="c">the wait grows in a straight line</text>
+  <path d="M50 276H1150" stroke="#d5cec2" stroke-width="1.5"/>
+  <text x="74" y="310" font-size="16" font-weight="700">Does it block?</text>
+  <text x="74" y="332" class="c">during the business logic</text>
+  <text x="324" y="303" font-size="14.5" font-weight="700" style="fill:#0f4c8a">No. No lock is held</text>
+  <g transform="translate(0 327)"><path d="M328 -6v-6a7 7 0 0 1 14 0v1" fill="none" stroke="#1668b8" stroke-width="2.6" stroke-linecap="round"/><rect x="324" y="-6" width="22" height="17" rx="4" fill="#1668b8"/><path d="M364 -10H428" stroke="#2b7a4b" stroke-width="1.5" marker-end="url(#ok)"/><path d="M364 1H428" stroke="#2b7a4b" stroke-width="1.5" marker-end="url(#ok)"/><path d="M364 12H428" stroke="#2b7a4b" stroke-width="1.5" marker-end="url(#ok)"/></g>
+  <text x="472" y="332" class="c">all requests continue</text>
+  <text x="749" y="303" font-size="14.5" font-weight="700" style="fill:#4c2a9c">Yes. The row is locked</text>
+  <g transform="translate(0 327)"><path d="M753 -6v-6a7 7 0 0 1 14 0v6" fill="none" stroke="#6d3fd1" stroke-width="2.6" stroke-linecap="round"/><rect x="749" y="-6" width="22" height="17" rx="4" fill="#6d3fd1"/><g opacity="1"><circle cx="793" cy="-9" r="5" fill="#b97500"/><path d="M785 10a8 9 0 0 1 16 0z" fill="#b97500"/></g><g opacity="0.8"><circle cx="813" cy="-9" r="5" fill="#b97500"/><path d="M805 10a8 9 0 0 1 16 0z" fill="#b97500"/></g><g opacity="0.6"><circle cx="833" cy="-9" r="5" fill="#b97500"/><path d="M825 10a8 9 0 0 1 16 0z" fill="#b97500"/></g><g opacity="0.3999999999999999"><circle cx="853" cy="-9" r="5" fill="#b97500"/><path d="M845 10a8 9 0 0 1 16 0z" fill="#b97500"/></g></g>
+  <text x="897" y="332" class="c">until COMMIT or ROLLBACK</text>
+  <path d="M50 352H1150" stroke="#d5cec2" stroke-width="1.5"/>
+  <text x="74" y="386" font-size="16" font-weight="700">Failure mode</text>
+  <text x="74" y="408" class="c">when the load is too high</text>
+  <text x="324" y="379" font-size="14.5" font-weight="700" style="fill:#0f4c8a">CPU and queries used for retries</text>
+  <g transform="translate(0 403)"><rect x="328" y="-12" width="24" height="24" rx="4" fill="none" stroke="#1668b8" stroke-width="2.2"/><rect x="335" y="-5" width="10" height="10" rx="2" fill="#1668b8"/><path d="M324 -6h4M352 -6h4M334 -16v4M334 12v4" stroke="#1668b8" stroke-width="2"/><path d="M324 0h4M352 0h4M340 -16v4M340 12v4" stroke="#1668b8" stroke-width="2"/><path d="M324 6h4M352 6h4M346 -16v4M346 12v4" stroke="#1668b8" stroke-width="2"/><path d="M386 -9a11 11 0 1 1 -9 5" fill="none" stroke="#c0283a" stroke-width="2.4" marker-end="url(#bad)"/><text x="404" y="5" font-size="12" style="fill:#8f1c2a" font-weight="700">retry</text></g>
+  <text x="472" y="408" class="c">then 409 for the caller</text>
+  <text x="749" y="379" font-size="14.5" font-weight="700" style="fill:#4c2a9c">Empty pool, timeouts, deadlocks</text>
+  <g transform="translate(0 403)"><rect x="749" y="-11" width="26" height="22" rx="5" fill="#f0eaff" stroke="#6d3fd1" stroke-width="1.8"/><rect x="833" y="-11" width="26" height="22" rx="5" fill="#f0eaff" stroke="#6d3fd1" stroke-width="1.8"/><path d="M779 -5H827" stroke="#c0283a" stroke-width="2.2" marker-end="url(#bad)"/><path d="M829 6H781" stroke="#c0283a" stroke-width="2.2" marker-end="url(#bad)"/></g>
+  <text x="897" y="408" class="c">also for other rows</text>
+  <path d="M50 428H1150" stroke="#d5cec2" stroke-width="1.5"/>
+  <text x="74" y="462" font-size="16" font-weight="700">Best for</text>
+  <text x="74" y="484" class="c">the work that fits the tool</text>
+  <text x="324" y="455" font-size="14.5" font-weight="700" style="fill:#0f4c8a">High traffic on many rows</text>
+  <g transform="translate(0 479)"><circle cx="340" cy="0" r="14" fill="none" stroke="#1668b8" stroke-width="2.2"/><circle cx="340" cy="0" r="8" fill="none" stroke="#1668b8" stroke-width="2.2"/><circle cx="340" cy="0" r="3" fill="#1668b8"/></g>
+  <text x="472" y="484" class="c">short logic that is cheap to repeat</text>
+  <text x="749" y="455" font-size="14.5" font-weight="700" style="fill:#4c2a9c">Few writers for each row</text>
+  <g transform="translate(0 479)"><circle cx="765" cy="0" r="14" fill="none" stroke="#6d3fd1" stroke-width="2.2"/><circle cx="765" cy="0" r="8" fill="none" stroke="#6d3fd1" stroke-width="2.2"/><circle cx="765" cy="0" r="3" fill="#6d3fd1"/></g>
+  <text x="897" y="484" class="c">or logic that is costly to repeat</text>
+  <rect x="50" y="518" width="1100" height="56" rx="16" fill="#e5f4ea" stroke="#2b7a4b" stroke-width="1.5"/>
+  <text x="74" y="543" font-size="14.5" style="fill:#1f5c38" font-weight="700">Correctness: the same. Neither tool loses an update.</text>
+  <text x="74" y="563" font-size="13.5" style="fill:#1f5c38">The numbers are from the tests in this lesson: 20 ms of logic, a pool of 10 connections, PostgreSQL 18.</text>
+</svg>

@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600" role="img" aria-label="A recap in four parts. One: the two tools give the same correctness and have different prices, time or repeated work. Two: under contention the row lock makes a line and the version check makes retries. Three: the row lock is right when few requests want the same row, when a retry costs more than a wait, or when each request must be done in order. Four: optimistic locking is the default for a payment gateway. The golden rule: choose the simplest solution that guarantees correctness and gives the performance that your system needs.">
+  <style>
+    text { font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", sans-serif; fill: #231c16; }
+    .m { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; }
+    .t { font-size: 17px; font-weight: 700; }
+    .c { font-size: 13.5px; fill: #4a4239; }
+    .k { font-size: 11.5px; font-weight: 700; letter-spacing: .07em; fill: #6d635a; }
+    .b { font-size: 14px; font-weight: 700; text-anchor: middle; }
+    .p { font-size: 12.5px; text-anchor: middle; }
+    .ln { font-size: 15px; font-weight: 700; }
+    .cd { font-size: 12px; fill: #efe7dd; }
+    .pulse { transform-box: fill-box; transform-origin: center; animation: pulse 1.8s ease-in-out infinite; }
+    .march { stroke-dasharray: 8 7; animation: march 1s linear infinite; }
+    .zz { animation: zz 2.4s ease-in-out infinite; }
+    @keyframes pulse { 50% { transform: scale(1.3); opacity: .4; } }
+    @keyframes march { to { stroke-dashoffset: -15; } }
+    @keyframes zz { 0%, 100% { opacity: .25; } 50% { opacity: 1; } }
+    @media (prefers-reduced-motion: reduce) { .pulse, .march, .zz { animation: none; } }
+  </style>
+  <defs>
+    <marker id="ink" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#231c16"/></marker>
+    <marker id="ok" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#2b7a4b"/></marker>
+    <marker id="bad" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#c0283a"/></marker>
+  </defs>
+  <rect width="1200" height="600" fill="#ffffff"/>
+  <text x="50" y="50" font-size="23" font-weight="700">Recap: optimistic or pessimistic</text>
+
+  <rect x="50" y="78" width="540" height="200" rx="16" fill="#ffffff" stroke="#d5cec2" stroke-width="1.5"/>
+  <rect x="70" y="94" width="26" height="26" rx="7" fill="#2b7a4b"/><text x="83" y="112" class="b" style="fill:#ffffff">1</text>
+  <text x="108" y="112" class="k" font-size="12.5" style="fill:#1f5c38">THE SAME CORRECTNESS, TWO PRICES</text>
+  <circle cx="79" cy="143" r="4" fill="#2b7a4b"/><text x="94" y="148" font-size="13.5">The two tools stop the lost update.</text>
+  <circle cx="79" cy="173" r="4" fill="#2b7a4b"/><text x="94" y="178" font-size="13.5">Row lock: prevent the conflict. The others wait.</text>
+  <circle cx="79" cy="203" r="4" fill="#2b7a4b"/><text x="94" y="208" font-size="13.5">Version check: find the conflict at the write. Try again.</text>
+  <circle cx="79" cy="233" r="4" fill="#2b7a4b"/><text x="94" y="238" font-size="13.5" font-weight="700">You pay with time, or you pay with repeated work.</text>
+  <rect x="610" y="78" width="540" height="200" rx="16" fill="#ffffff" stroke="#d5cec2" stroke-width="1.5"/>
+  <rect x="630" y="94" width="26" height="26" rx="7" fill="#b97500"/><text x="643" y="112" class="b" style="fill:#ffffff">2</text>
+  <text x="668" y="112" class="k" font-size="12.5" style="fill:#7a5000">UNDER CONTENTION</text>
+  <text x="634" y="146" font-size="13" font-weight="700" style="fill:#4c2a9c">Row lock</text>
+  <circle cx="756" cy="141" r="10" fill="#2b7a4b"/><path d="M751.8 141.2l3 3l5.5 -6.2" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><g opacity="1"><circle cx="786" cy="132" r="5" fill="#b97500"/><path d="M778 151a8 9 0 0 1 16 0z" fill="#b97500"/></g><g opacity="0.83"><circle cx="808" cy="132" r="5" fill="#b97500"/><path d="M800 151a8 9 0 0 1 16 0z" fill="#b97500"/></g><g opacity="0.6599999999999999"><circle cx="830" cy="132" r="5" fill="#b97500"/><path d="M822 151a8 9 0 0 1 16 0z" fill="#b97500"/></g><g opacity="0.49"><circle cx="852" cy="132" r="5" fill="#b97500"/><path d="M844 151a8 9 0 0 1 16 0z" fill="#b97500"/></g><g opacity="0.31999999999999995"><circle cx="874" cy="132" r="5" fill="#b97500"/><path d="M866 151a8 9 0 0 1 16 0z" fill="#b97500"/></g>
+  <text x="900" y="146" font-size="13" style="fill:#4a4239">a line: the wait grows</text>
+  <text x="634" y="200" font-size="13" font-weight="700" style="fill:#0f4c8a">Version check</text>
+  <circle cx="756" cy="195" r="9" fill="#fdeaec" stroke="#c0283a" stroke-width="1.6"/><path d="M752.5 191.5l7 7M759.5 191.5l-7 7" stroke="#c0283a" stroke-width="2" stroke-linecap="round"/><circle cx="780" cy="195" r="9" fill="#fdeaec" stroke="#c0283a" stroke-width="1.6"/><path d="M776.5 191.5l7 7M783.5 191.5l-7 7" stroke="#c0283a" stroke-width="2" stroke-linecap="round"/><circle cx="804" cy="195" r="9" fill="#fdeaec" stroke="#c0283a" stroke-width="1.6"/><path d="M800.5 191.5l7 7M807.5 191.5l-7 7" stroke="#c0283a" stroke-width="2" stroke-linecap="round"/><path d="M826 195H842" stroke="#231c16" stroke-width="1.5" marker-end="url(#ink)"/><circle cx="862" cy="195" r="10" fill="#2b7a4b"/><path d="M857.8 195.2l3 3l5.5 -6.2" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="900" y="200" font-size="13" style="fill:#4a4239">no line: retries grow</text>
+  <text x="634" y="250" font-size="13.5" font-weight="700">200 requests on 200 rows: 58 ms and 506 ms.</text>
+  <rect x="50" y="292" width="540" height="180" rx="16" fill="#ffffff" stroke="#d5cec2" stroke-width="1.5"/>
+  <rect x="70" y="308" width="26" height="26" rx="7" fill="#6d3fd1"/><text x="83" y="326" class="b" style="fill:#ffffff">3</text>
+  <text x="108" y="326" class="k" font-size="12.5" style="fill:#4c2a9c">WHEN THE ROW LOCK IS RIGHT</text>
+  <circle cx="79" cy="357" r="4" fill="#6d3fd1"/><text x="94" y="362" font-size="13.5">Few requests want the same row.</text>
+  <circle cx="79" cy="387" r="4" fill="#6d3fd1"/><text x="94" y="392" font-size="13.5">A retry costs more than a wait.</text>
+  <circle cx="79" cy="417" r="4" fill="#6d3fd1"/><text x="94" y="422" font-size="13.5">Each request must be done, in order, with no "try again".</text>
+  <text x="74" y="452" class="c">And always: keep the lock short.</text>
+  <rect x="610" y="292" width="540" height="180" rx="16" fill="#ffffff" stroke="#d5cec2" stroke-width="1.5"/>
+  <rect x="630" y="308" width="26" height="26" rx="7" fill="#1668b8"/><text x="643" y="326" class="b" style="fill:#ffffff">4</text>
+  <text x="668" y="326" class="k" font-size="12.5" style="fill:#0f4c8a">THE VERDICT</text>
+  <text x="634" y="366" font-size="20" font-weight="700" style="fill:#0f4c8a">Optimistic locking is the default</text>
+  <text x="634" y="394" font-size="13.5">for a payment gateway and for most systems with high traffic.</text>
+  <text x="634" y="424" font-size="13.5">It holds no lock, so the load does not make a line.</text>
+  <text x="634" y="452" class="c">There is no universal winner. The workload decides.</text>
+  <rect x="50" y="486" width="1100" height="88" rx="16" fill="#231c16"/>
+  <text x="74" y="516" class="k" style="fill:#e8c97a">THE GOLDEN RULE</text>
+  <text x="74" y="546" font-size="17" font-weight="700" style="fill:#ffffff">Choose the simplest solution that guarantees correctness and gives the performance that your system needs.</text>
+</svg>

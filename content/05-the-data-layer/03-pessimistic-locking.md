@@ -504,5 +504,7 @@ when it stays open for a long time.
 
 ## What comes next
 
-You now have the two tools. The next lesson puts optimistic and pessimistic
-locking side by side, and shows how to select one for each type of work.
+You now have the two tools.
+[The next lesson](/learn/the-data-layer/optimistic-or-pessimistic) puts
+optimistic and pessimistic locking in the same test, and shows how to select
+one for each type of work.

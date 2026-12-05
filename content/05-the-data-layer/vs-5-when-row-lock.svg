@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600" role="img" aria-label="Three cases where pessimistic locking is the right choice. One: few requests want the same row. With 5 requests on one row, the row lock needed 123 ms and the version check 184 ms. Two: a retry costs more than a wait. With 300 ms of logic and 10 requests, the row lock ran the logic 10 times for 10 results and the version check ran it 40 times for 5 results. Three: no request may get a try again answer, for example settlement or a stock reservation.">
+  <style>
+    text { font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", sans-serif; fill: #231c16; }
+    .m { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; }
+    .t { font-size: 17px; font-weight: 700; }
+    .c { font-size: 13.5px; fill: #4a4239; }
+    .k { font-size: 11.5px; font-weight: 700; letter-spacing: .07em; fill: #6d635a; }
+    .b { font-size: 14px; font-weight: 700; text-anchor: middle; }
+    .p { font-size: 12.5px; text-anchor: middle; }
+    .ln { font-size: 15px; font-weight: 700; }
+    .cd { font-size: 12px; fill: #efe7dd; }
+    .pulse { transform-box: fill-box; transform-origin: center; animation: pulse 1.8s ease-in-out infinite; }
+    .march { stroke-dasharray: 8 7; animation: march 1s linear infinite; }
+    .zz { animation: zz 2.4s ease-in-out infinite; }
+    @keyframes pulse { 50% { transform: scale(1.3); opacity: .4; } }
+    @keyframes march { to { stroke-dashoffset: -15; } }
+    @keyframes zz { 0%, 100% { opacity: .25; } 50% { opacity: 1; } }
+    @media (prefers-reduced-motion: reduce) { .pulse, .march, .zz { animation: none; } }
+  </style>
+  <defs>
+    <marker id="ink" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#231c16"/></marker>
+    <marker id="ok" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#2b7a4b"/></marker>
+    <marker id="bad" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#c0283a"/></marker>
+  </defs>
+  <rect width="1200" height="600" fill="#ffffff"/>
+  <text x="50" y="50" font-size="23" font-weight="700">When a row lock is still the right choice</text>
+
+  <rect x="50" y="84" width="1100" height="118" rx="16" fill="#ffffff" stroke="#d5cec2" stroke-width="1.5"/>
+  <circle cx="98" cy="143" r="24" fill="#2b7a4b"/><path d="M87.92 143.48l7.199999999999999 7.199999999999999l13.200000000000001 -14.879999999999999" fill="none" stroke="#ffffff" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="142" y="134" font-size="19" font-weight="700">Few requests want the same row</text>
+  <text x="142" y="162" class="c" font-size="14">Fewer than about 10 writes on one row at the same moment. The line is short.</text>
+  <path d="M700 102V184" stroke="#d5cec2" stroke-width="1.5"/>
+  <text x="724" y="120" class="k" style="fill:#4c2a9c">MEASURED: 5 REQUESTS, ONE ROW</text>
+  <text x="724" y="148" font-size="14" font-weight="700" style="fill:#4c2a9c">Row lock: 5 done in 123 ms, 5 attempts.</text>
+  <text x="724" y="172" font-size="14" style="fill:#4a4239">Version check: 5 done in 184 ms, 15 attempts.</text>
+  <rect x="50" y="216" width="1100" height="118" rx="16" fill="#ffffff" stroke="#d5cec2" stroke-width="1.5"/>
+  <circle cx="98" cy="275" r="24" fill="#2b7a4b"/><path d="M87.92 275.48l7.199999999999999 7.199999999999999l13.200000000000001 -14.879999999999999" fill="none" stroke="#ffffff" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="142" y="266" font-size="19" font-weight="700">A retry costs more than a wait</text>
+  <text x="142" y="294" class="c" font-size="14">The logic between the read and the write is long. To do it again is expensive.</text>
+  <path d="M700 234V316" stroke="#d5cec2" stroke-width="1.5"/>
+  <text x="724" y="252" class="k" style="fill:#4c2a9c">MEASURED: 10 REQUESTS, 300 MS OF LOGIC</text>
+  <text x="724" y="280" font-size="14" font-weight="700" style="fill:#4c2a9c">Row lock: 10 done. The logic ran 10 times.</text>
+  <text x="724" y="304" font-size="14" style="fill:#4a4239">Version check: 5 done. The logic ran 40 times.</text>
+  <rect x="50" y="348" width="1100" height="118" rx="16" fill="#ffffff" stroke="#d5cec2" stroke-width="1.5"/>
+  <circle cx="98" cy="407" r="24" fill="#2b7a4b"/><path d="M87.92 407.48l7.199999999999999 7.199999999999999l13.200000000000001 -14.879999999999999" fill="none" stroke="#ffffff" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="142" y="398" font-size="19" font-weight="700">No request may get "try again"</text>
+  <text x="142" y="426" class="c" font-size="14">Settlement, a stock reservation, a workflow with strict rules.</text>
+  <path d="M700 366V448" stroke="#d5cec2" stroke-width="1.5"/>
+  <text x="724" y="384" class="k" style="fill:#4c2a9c">WHAT YOU GET</text>
+  <text x="724" y="412" font-size="14" font-weight="700" style="fill:#4c2a9c">Each request is done one time, in the order</text>
+  <text x="724" y="436" font-size="14" style="fill:#4a4239">in which the requests got the lock.</text>
+  <rect x="50" y="484" width="1100" height="90" rx="16" fill="#f0eaff" stroke="#6d3fd1" stroke-width="1.5"/>
+  <g transform="translate(74 505)"><path d="M4 9v-6a7 7 0 0 1 14 0v6" fill="none" stroke="#6d3fd1" stroke-width="2.6" stroke-linecap="round"/><rect x="0" y="9" width="22" height="17" rx="4" fill="#6d3fd1"/></g>
+  <text x="116" y="522" font-size="17" style="fill:#4c2a9c" font-weight="700">Pessimistic locking is not wrong.</text>
+  <text x="116" y="550" font-size="15" style="fill:#4c2a9c">It is the wrong default for a payment gateway with high traffic. For these three cases, it is the right tool.</text>
+</svg>

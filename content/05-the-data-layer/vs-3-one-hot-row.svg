@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600" role="img" aria-label="One row and 5, 10, 25, 50 and 100 requests at the same instant. With the row lock, the longest time for an answer grows in a straight line to 2,427 ms, and each request is done. With the version check and 5 attempts, the longest time stays near 240 ms, but only about 10 requests are done and the others get an error.">
+  <style>
+    text { font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", sans-serif; fill: #231c16; }
+    .m { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; }
+    .t { font-size: 17px; font-weight: 700; }
+    .c { font-size: 13.5px; fill: #4a4239; }
+    .k { font-size: 11.5px; font-weight: 700; letter-spacing: .07em; fill: #6d635a; }
+    .b { font-size: 14px; font-weight: 700; text-anchor: middle; }
+    .p { font-size: 12.5px; text-anchor: middle; }
+    .ln { font-size: 15px; font-weight: 700; }
+    .cd { font-size: 12px; fill: #efe7dd; }
+    .pulse { transform-box: fill-box; transform-origin: center; animation: pulse 1.8s ease-in-out infinite; }
+    .march { stroke-dasharray: 8 7; animation: march 1s linear infinite; }
+    .zz { animation: zz 2.4s ease-in-out infinite; }
+    @keyframes pulse { 50% { transform: scale(1.3); opacity: .4; } }
+    @keyframes march { to { stroke-dashoffset: -15; } }
+    @keyframes zz { 0%, 100% { opacity: .25; } 50% { opacity: 1; } }
+    @media (prefers-reduced-motion: reduce) { .pulse, .march, .zz { animation: none; } }
+  </style>
+  <defs>
+    <marker id="ink" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#231c16"/></marker>
+    <marker id="ok" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#2b7a4b"/></marker>
+    <marker id="bad" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#c0283a"/></marker>
+  </defs>
+  <rect width="1200" height="600" fill="#ffffff"/>
+  <text x="50" y="50" font-size="23" font-weight="700">One hot row: a long wait, or a fast error</text>
+
+  <rect x="50" y="84" width="600" height="420" rx="16" fill="#ffffff" stroke="#d5cec2" stroke-width="1.5"/>
+  <text x="74" y="114" class="k">THE LONGEST TIME FOR AN ANSWER</text>
+  <path d="M110 440H610" stroke="#231c16" stroke-width="1.5"/><text x="102" y="444" font-size="11.5" text-anchor="end" style="fill:#6d635a">0</text>
+  <path d="M110 380H610" stroke="#ece6dc" stroke-width="1"/><text x="102" y="384" font-size="11.5" text-anchor="end" style="fill:#6d635a">0.5 s</text>
+  <path d="M110 320H610" stroke="#ece6dc" stroke-width="1"/><text x="102" y="324" font-size="11.5" text-anchor="end" style="fill:#6d635a">1 s</text>
+  <path d="M110 260H610" stroke="#ece6dc" stroke-width="1"/><text x="102" y="264" font-size="11.5" text-anchor="end" style="fill:#6d635a">1.5 s</text>
+  <path d="M110 200H610" stroke="#ece6dc" stroke-width="1"/><text x="102" y="204" font-size="11.5" text-anchor="end" style="fill:#6d635a">2 s</text>
+  <path d="M110 140H610" stroke="#ece6dc" stroke-width="1"/><text x="102" y="144" font-size="11.5" text-anchor="end" style="fill:#6d635a">2.5 s</text>
+  <text x="135" y="460" font-size="11.5" text-anchor="middle" style="fill:#6d635a">5</text>
+  <text x="160" y="460" font-size="11.5" text-anchor="middle" style="fill:#6d635a">10</text>
+  <text x="235" y="460" font-size="11.5" text-anchor="middle" style="fill:#6d635a">25</text>
+  <text x="360" y="460" font-size="11.5" text-anchor="middle" style="fill:#6d635a">50</text>
+  <text x="610" y="460" font-size="11.5" text-anchor="middle" style="fill:#6d635a">100</text>
+  <text x="360" y="484" font-size="12" text-anchor="middle" style="fill:#6d635a">requests for the same row, at the same instant</text>
+  <path d="M135 425.2L160 411.1L235 366L360 292.6L610 148.8" fill="none" stroke="#6d3fd1" stroke-width="3"/>
+  <path d="M135 417.9L160 411.9L235 412.6L360 410.4L610 411.1" fill="none" stroke="#1668b8" stroke-width="3"/>
+  <circle cx="135" cy="425.2" r="5" fill="#6d3fd1"/><circle cx="135" cy="417.9" r="5" fill="#1668b8"/>
+  <circle cx="160" cy="411.1" r="5" fill="#6d3fd1"/><circle cx="160" cy="411.9" r="5" fill="#1668b8"/>
+  <circle cx="235" cy="366" r="5" fill="#6d3fd1"/><circle cx="235" cy="412.6" r="5" fill="#1668b8"/>
+  <circle cx="360" cy="292.6" r="5" fill="#6d3fd1"/><circle cx="360" cy="410.4" r="5" fill="#1668b8"/>
+  <circle cx="610" cy="148.8" r="5" fill="#6d3fd1"/><circle cx="610" cy="411.1" r="5" fill="#1668b8"/>
+  <text x="598" y="152.8" font-size="13" text-anchor="end" style="fill:#4c2a9c" font-weight="700">row lock: 2,427 ms</text>
+  <text x="348" y="288.6" font-size="12.5" text-anchor="end" style="fill:#4c2a9c">1,228 ms</text>
+  <text x="610" y="397.1" font-size="13" text-anchor="end" style="fill:#0f4c8a" font-weight="700">version check: about 240 ms</text>
+  <text x="610" y="433.1" font-size="12" text-anchor="end" style="fill:#8f1c2a">but most of these answers are errors</text>
+  
+  <rect x="670" y="84" width="480" height="420" rx="16" fill="#ffffff" stroke="#d5cec2" stroke-width="1.5"/>
+  <text x="694" y="114" class="k">HOW MANY REQUESTS ARE DONE</text>
+  <text x="694" y="146" class="k">REQUESTS</text>
+  <text x="860" y="146" class="k" style="fill:#0f4c8a">VERSION CHECK</text>
+  <text x="1020" y="146" class="k" style="fill:#4c2a9c">ROW LOCK</text>
+  <path d="M694 156H1126" stroke="#d5cec2" stroke-width="1.5"/>
+  <text x="694" y="184" class="m" font-size="15" font-weight="700">5</text>
+  <text x="860" y="184" font-size="15" font-weight="700" style="fill:#1f5c38">5 done</text>
+  <text x="1020" y="184" font-size="15" font-weight="700" style="fill:#1f5c38">5 done</text>
+  <text x="694" y="218" class="m" font-size="15" font-weight="700">10</text>
+  <text x="860" y="218" font-size="15" font-weight="700" style="fill:#8f1c2a">8 done, 2 errors</text>
+  <text x="1020" y="218" font-size="15" font-weight="700" style="fill:#1f5c38">10 done</text>
+  <text x="694" y="252" class="m" font-size="15" font-weight="700">25</text>
+  <text x="860" y="252" font-size="15" font-weight="700" style="fill:#8f1c2a">9 done, 16 errors</text>
+  <text x="1020" y="252" font-size="15" font-weight="700" style="fill:#1f5c38">25 done</text>
+  <text x="694" y="286" class="m" font-size="15" font-weight="700">50</text>
+  <text x="860" y="286" font-size="15" font-weight="700" style="fill:#8f1c2a">10 done, 40 errors</text>
+  <text x="1020" y="286" font-size="15" font-weight="700" style="fill:#1f5c38">50 done</text>
+  <text x="694" y="320" class="m" font-size="15" font-weight="700">100</text>
+  <text x="860" y="320" font-size="15" font-weight="700" style="fill:#8f1c2a">11 done, 89 errors</text>
+  <text x="1020" y="320" font-size="15" font-weight="700" style="fill:#1f5c38">100 done</text>
+  <path d="M694 340H1126" stroke="#d5cec2" stroke-width="1.5"/>
+  <text x="694" y="368" class="k">100 REQUESTS, WITH MORE ATTEMPTS</text>
+  <text x="694" y="396" font-size="13.5">Version check, 20 attempts</text>
+  <text x="1126" y="396" font-size="13.5" text-anchor="end" font-weight="700">86 done, 2,308 ms</text>
+  <text x="694" y="422" font-size="13.5">Version check, 100 attempts</text>
+  <text x="1126" y="422" font-size="13.5" text-anchor="end" font-weight="700">100 done, 2,834 ms</text>
+  <text x="694" y="448" font-size="13.5">Row lock</text>
+  <text x="1126" y="448" font-size="13.5" text-anchor="end" font-weight="700">100 done, 2,479 ms</text>
+  <text x="694" y="482" class="c">1,348 attempts for the version check. 100 for the row lock.</text>
+  
+  <rect x="50" y="518" width="1100" height="56" rx="16" fill="#fff4d6" stroke="#b97500" stroke-width="1.5"/>
+  <text x="74" y="543" font-size="14.5" style="fill:#7a5000" font-weight="700">One row accepts one write at a time. No tool changes that.</text>
+  <text x="74" y="563" font-size="13.5" style="fill:#7a5000">The row lock makes the others wait. The version check makes them work again, or gives them an error.</text>
+</svg>
