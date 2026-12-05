@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600" role="img" aria-label="The story of this section in six steps. One: many payments change one balance at the same moment. Two: the lost update, where one write replaces the other and money is missing. Three: optimistic locking, which checks the version at the write and tries again. Four: pessimistic locking, which locks the row first. Five: the comparison, where the workload decides. Six: remove the hot row with balance shards.">
+  <style>
+    text { font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", sans-serif; fill: #231c16; }
+    .m { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; }
+    .t { font-size: 17px; font-weight: 700; }
+    .c { font-size: 13.5px; fill: #4a4239; }
+    .k { font-size: 11.5px; font-weight: 700; letter-spacing: .07em; fill: #6d635a; }
+    .b { font-size: 14px; font-weight: 700; text-anchor: middle; }
+    .p { font-size: 12.5px; text-anchor: middle; }
+    .ln { font-size: 15px; font-weight: 700; }
+    .cd { font-size: 12px; fill: #efe7dd; }
+    .pulse { transform-box: fill-box; transform-origin: center; animation: pulse 1.8s ease-in-out infinite; }
+    .march { stroke-dasharray: 8 7; animation: march 1s linear infinite; }
+    .zz { animation: zz 2.4s ease-in-out infinite; }
+    @keyframes pulse { 50% { transform: scale(1.3); opacity: .4; } }
+    @keyframes march { to { stroke-dashoffset: -15; } }
+    @keyframes zz { 0%, 100% { opacity: .25; } 50% { opacity: 1; } }
+    @media (prefers-reduced-motion: reduce) { .pulse, .march, .zz { animation: none; } }
+  </style>
+  <defs>
+    <marker id="ink" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#231c16"/></marker>
+    <marker id="ok" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#2b7a4b"/></marker>
+    <marker id="bad" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#c0283a"/></marker>
+  </defs>
+  <rect width="1200" height="600" fill="#ffffff"/>
+  <text x="50" y="50" font-size="23" font-weight="700">The story so far</text>
+
+  <text x="50" y="92" class="c" font-size="15">From one payment that works to a design that takes 500 payments each second. Each step fixed one limit and showed the next one.</text>
+  <rect x="50" y="116" width="170" height="320" rx="16" fill="#ffffff" stroke="#d5cec2" stroke-width="1.5"/>
+  <circle cx="135" cy="150" r="17" fill="none" stroke="#1668b8" stroke-width="2.5"/><text x="135" y="156" font-size="16" font-weight="700" text-anchor="middle" style="fill:#0f4c8a">1</text>
+  <text x="135" y="196" font-size="15" font-weight="700" text-anchor="middle" style="fill:#0f4c8a">The problem</text>
+  <g opacity="1"><circle cx="91" cy="215" r="5" fill="#1668b8"/><path d="M83 234a8 9 0 0 1 16 0z" fill="#1668b8"/></g><path d="M103 224L143 246" stroke="#1668b8" stroke-width="1.6"/><g opacity="1"><circle cx="91" cy="237" r="5" fill="#1668b8"/><path d="M83 256a8 9 0 0 1 16 0z" fill="#1668b8"/></g><path d="M103 246L143 246" stroke="#1668b8" stroke-width="1.6"/><g opacity="1"><circle cx="91" cy="259" r="5" fill="#1668b8"/><path d="M83 278a8 9 0 0 1 16 0z" fill="#1668b8"/></g><path d="M103 268L143 246" stroke="#1668b8" stroke-width="1.6"/><rect x="145" y="232" width="44" height="28" rx="6" fill="#e6f1fb" stroke="#1668b8" stroke-width="1.8"/>
+  <text x="135" y="308" font-size="12.5" text-anchor="middle" style="fill:#4a4239">Many payments change</text>
+  <text x="135" y="327" font-size="12.5" text-anchor="middle" style="fill:#4a4239">one balance at the</text>
+  <text x="135" y="346" font-size="12.5" text-anchor="middle" style="fill:#4a4239">same moment.</text>
+  <path d="M80 372H190" stroke="#1668b8" stroke-width="2"/>
+  <text x="135" y="402" font-size="12.5" font-weight="700" text-anchor="middle" style="fill:#0f4c8a">Two valid requests</text>
+  <path d="M222 246H233" stroke="#231c16" stroke-width="1.6" marker-end="url(#ink)"/>
+  <rect x="236" y="116" width="170" height="320" rx="16" fill="#ffffff" stroke="#d5cec2" stroke-width="1.5"/>
+  <circle cx="321" cy="150" r="17" fill="none" stroke="#c0283a" stroke-width="2.5"/><text x="321" y="156" font-size="16" font-weight="700" text-anchor="middle" style="fill:#8f1c2a">2</text>
+  <text x="321" y="196" font-size="15" font-weight="700" text-anchor="middle" style="fill:#8f1c2a">The lost update</text>
+  <rect x="269" y="230" width="46" height="32" rx="6" fill="#ffffff" stroke="#d5cec2" stroke-width="1.5"/><text x="292" y="251" font-size="13" text-anchor="middle" style="fill:#6d635a" font-weight="700">$200</text><path d="M273 256L311 236" stroke="#c0283a" stroke-width="2.4"/><rect x="327" y="230" width="46" height="32" rx="6" fill="#fdeaec" stroke="#c0283a" stroke-width="1.8"/><text x="350" y="251" font-size="13" text-anchor="middle" style="fill:#8f1c2a" font-weight="700">$150</text>
+  <text x="321" y="308" font-size="12.5" text-anchor="middle" style="fill:#4a4239">One write replaces</text>
+  <text x="321" y="327" font-size="12.5" text-anchor="middle" style="fill:#4a4239">the other. No error.</text>
+  <text x="321" y="346" font-size="12.5" text-anchor="middle" style="fill:#4a4239">The money is missing.</text>
+  <path d="M266 372H376" stroke="#c0283a" stroke-width="2"/>
+  <text x="321" y="402" font-size="12.5" font-weight="700" text-anchor="middle" style="fill:#8f1c2a">$50 is missing</text>
+  <path d="M408 246H419" stroke="#231c16" stroke-width="1.6" marker-end="url(#ink)"/>
+  <rect x="422" y="116" width="170" height="320" rx="16" fill="#ffffff" stroke="#d5cec2" stroke-width="1.5"/>
+  <circle cx="507" cy="150" r="17" fill="none" stroke="#2b7a4b" stroke-width="2.5"/><text x="507" y="156" font-size="16" font-weight="700" text-anchor="middle" style="fill:#1f5c38">3</text>
+  <text x="507" y="196" font-size="15" font-weight="700" text-anchor="middle" style="fill:#1f5c38">Optimistic locking</text>
+  <rect x="461" y="226" width="40" height="40" rx="6" fill="#e5f4ea" stroke="#2b7a4b" stroke-width="1.8"/><text x="481" y="251" class="m" font-size="13" text-anchor="middle" style="fill:#1f5c38" font-weight="700">v5</text><circle cx="523" cy="246" r="11" fill="#2b7a4b"/><path d="M518.38 246.22l3.3 3.3l6.050000000000001 -6.82" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="551" cy="246" r="11" fill="#fdeaec" stroke="#c0283a" stroke-width="1.6"/><path d="M547.5 242.5l7 7M554.5 242.5l-7 7" stroke="#c0283a" stroke-width="2" stroke-linecap="round"/>
+  <text x="507" y="308" font-size="12.5" text-anchor="middle" style="fill:#4a4239">Let all requests work.</text>
+  <text x="507" y="327" font-size="12.5" text-anchor="middle" style="fill:#4a4239">Check the version at</text>
+  <text x="507" y="346" font-size="12.5" text-anchor="middle" style="fill:#4a4239">the write. Try again.</text>
+  <path d="M452 372H562" stroke="#2b7a4b" stroke-width="2"/>
+  <text x="507" y="402" font-size="12.5" font-weight="700" text-anchor="middle" style="fill:#1f5c38">Pays with retries</text>
+  <path d="M594 246H605" stroke="#231c16" stroke-width="1.6" marker-end="url(#ink)"/>
+  <rect x="608" y="116" width="170" height="320" rx="16" fill="#ffffff" stroke="#d5cec2" stroke-width="1.5"/>
+  <circle cx="693" cy="150" r="17" fill="none" stroke="#6d3fd1" stroke-width="2.5"/><text x="693" y="156" font-size="16" font-weight="700" text-anchor="middle" style="fill:#4c2a9c">4</text>
+  <text x="693" y="196" font-size="15" font-weight="700" text-anchor="middle" style="fill:#4c2a9c">Pessimistic locking</text>
+  <g transform="translate(645 232)"><path d="M4 9v-6a7 7 0 0 1 14 0v6" fill="none" stroke="#6d3fd1" stroke-width="2.6" stroke-linecap="round"/><rect x="0" y="9" width="22" height="17" rx="4" fill="#6d3fd1"/></g><g opacity="1"><circle cx="689" cy="237" r="5" fill="#b97500"/><path d="M681 256a8 9 0 0 1 16 0z" fill="#b97500"/></g><g opacity="0.75"><circle cx="711" cy="237" r="5" fill="#b97500"/><path d="M703 256a8 9 0 0 1 16 0z" fill="#b97500"/></g><g opacity="0.5"><circle cx="733" cy="237" r="5" fill="#b97500"/><path d="M725 256a8 9 0 0 1 16 0z" fill="#b97500"/></g>
+  <text x="693" y="308" font-size="12.5" text-anchor="middle" style="fill:#4a4239">Lock the row first.</text>
+  <text x="693" y="327" font-size="12.5" text-anchor="middle" style="fill:#4a4239">One at a time.</text>
+  <text x="693" y="346" font-size="12.5" text-anchor="middle" style="fill:#4a4239">The others wait.</text>
+  <path d="M638 372H748" stroke="#6d3fd1" stroke-width="2"/>
+  <text x="693" y="402" font-size="12.5" font-weight="700" text-anchor="middle" style="fill:#4c2a9c">Pays with waiting</text>
+  <path d="M780 246H791" stroke="#231c16" stroke-width="1.6" marker-end="url(#ink)"/>
+  <rect x="794" y="116" width="170" height="320" rx="16" fill="#ffffff" stroke="#d5cec2" stroke-width="1.5"/>
+  <circle cx="879" cy="150" r="17" fill="none" stroke="#b97500" stroke-width="2.5"/><text x="879" y="156" font-size="16" font-weight="700" text-anchor="middle" style="fill:#7a5000">5</text>
+  <text x="879" y="196" font-size="15" font-weight="700" text-anchor="middle" style="fill:#7a5000">Compare</text>
+  <g transform="translate(879 246) scale(0.95)"><path d="M0 -22V20M-14 22H14" stroke="#231c16" stroke-width="2.6" stroke-linecap="round"/><path d="M-30 -18H30" stroke="#231c16" stroke-width="2.6" stroke-linecap="round"/><path d="M-30 -18l-9 18h18zM30 -18l-9 18h18z" fill="none" stroke="#231c16" stroke-width="1.6"/><path d="M-40 0a10 7 0 0 0 20 0z" fill="#1668b8"/><path d="M20 0a10 7 0 0 0 20 0z" fill="#6d3fd1"/></g>
+  <text x="879" y="308" font-size="12.5" text-anchor="middle" style="fill:#4a4239">No tool is the best</text>
+  <text x="879" y="327" font-size="12.5" text-anchor="middle" style="fill:#4a4239">for all work. The</text>
+  <text x="879" y="346" font-size="12.5" text-anchor="middle" style="fill:#4a4239">workload decides.</text>
+  <path d="M824 372H934" stroke="#b97500" stroke-width="2"/>
+  <text x="879" y="402" font-size="12.5" font-weight="700" text-anchor="middle" style="fill:#7a5000">Retries or waiting</text>
+  <path d="M966 246H977" stroke="#231c16" stroke-width="1.6" marker-end="url(#ink)"/>
+  <rect x="980" y="116" width="170" height="320" rx="16" fill="#ffffff" stroke="#d5cec2" stroke-width="1.5"/>
+  <circle cx="1065" cy="150" r="17" fill="none" stroke="#2b7a4b" stroke-width="2.5"/><text x="1065" y="156" font-size="16" font-weight="700" text-anchor="middle" style="fill:#1f5c38">6</text>
+  <text x="1065" y="196" font-size="15" font-weight="700" text-anchor="middle" style="fill:#1f5c38">Remove the hot row</text>
+  <rect x="1047" y="222" width="36" height="18" rx="5" fill="#fdeaec" stroke="#c0283a" stroke-width="1.8"/><path d="M1065 240L1031 254" stroke="#231c16" stroke-width="1.4"/><rect x="1018" y="254" width="26" height="16" rx="4" fill="#e5f4ea" stroke="#2b7a4b" stroke-width="1.6"/><path d="M1065 240L1065 254" stroke="#231c16" stroke-width="1.4"/><rect x="1052" y="254" width="26" height="16" rx="4" fill="#e5f4ea" stroke="#2b7a4b" stroke-width="1.6"/><path d="M1065 240L1099 254" stroke="#231c16" stroke-width="1.4"/><rect x="1086" y="254" width="26" height="16" rx="4" fill="#e5f4ea" stroke="#2b7a4b" stroke-width="1.6"/>
+  <text x="1065" y="308" font-size="12.5" text-anchor="middle" style="fill:#4a4239">Divide the balance</text>
+  <text x="1065" y="327" font-size="12.5" text-anchor="middle" style="fill:#4a4239">into shards. The</text>
+  <text x="1065" y="346" font-size="12.5" text-anchor="middle" style="fill:#4a4239">contention goes away.</text>
+  <path d="M1010 372H1120" stroke="#2b7a4b" stroke-width="2"/>
+  <text x="1065" y="402" font-size="12.5" font-weight="700" text-anchor="middle" style="fill:#1f5c38">191 done → 2,000 done</text>
+  <rect x="50" y="456" width="1100" height="114" rx="16" fill="#e5f4ea" stroke="#2b7a4b" stroke-width="1.5"/>
+  <text x="74" y="488" class="k" style="fill:#1f5c38">THE FULL STORY IN ONE LINE</text>
+  <text x="74" y="518" font-size="17" style="fill:#1f5c38" font-weight="700">From the lost update to balance shards: how to keep money correct, and then how to keep it fast.</text>
+  <text x="74" y="546" font-size="14" style="fill:#1f5c38">You do not get the final design in one step. You find a bottleneck, remove it, look at the next limit, and continue.</text>
+</svg>

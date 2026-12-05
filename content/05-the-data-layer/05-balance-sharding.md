@@ -496,5 +496,8 @@ An auditor calls and asks: *why is this balance $10,020?* "Look in the logs"
 is not a good answer for a system that keeps money. A financial system must
 also keep the full history of how each balance became what it is.
 
-The next lesson builds the **double-entry ledger**, the base that makes each
-balance traceable and possible to audit.
+That is the **double-entry ledger**, the base that makes each balance
+traceable and possible to audit. It is the next section.
+
+First, [the last lesson of this section](/learn/the-data-layer/the-story-so-far)
+puts the five lessons together in one story.

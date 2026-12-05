@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600" role="img" aria-label="Why the money disappeared. The balance of the store is $100. Customer A and customer B each pay $50 at the same moment. Each request reads $100 and writes $150. The row has $150 and the expected balance is $200, so $50 is missing. No error and no crash happened. This is the lost update.">
+  <style>
+    text { font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", sans-serif; fill: #231c16; }
+    .m { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; }
+    .t { font-size: 17px; font-weight: 700; }
+    .c { font-size: 13.5px; fill: #4a4239; }
+    .k { font-size: 11.5px; font-weight: 700; letter-spacing: .07em; fill: #6d635a; }
+    .b { font-size: 14px; font-weight: 700; text-anchor: middle; }
+    .p { font-size: 12.5px; text-anchor: middle; }
+    .ln { font-size: 15px; font-weight: 700; }
+    .cd { font-size: 12px; fill: #efe7dd; }
+    .pulse { transform-box: fill-box; transform-origin: center; animation: pulse 1.8s ease-in-out infinite; }
+    .march { stroke-dasharray: 8 7; animation: march 1s linear infinite; }
+    .zz { animation: zz 2.4s ease-in-out infinite; }
+    @keyframes pulse { 50% { transform: scale(1.3); opacity: .4; } }
+    @keyframes march { to { stroke-dashoffset: -15; } }
+    @keyframes zz { 0%, 100% { opacity: .25; } 50% { opacity: 1; } }
+    @media (prefers-reduced-motion: reduce) { .pulse, .march, .zz { animation: none; } }
+  </style>
+  <defs>
+    <marker id="ink" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#231c16"/></marker>
+    <marker id="ok" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#2b7a4b"/></marker>
+    <marker id="bad" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#c0283a"/></marker>
+  </defs>
+  <rect width="1200" height="600" fill="#ffffff"/>
+  <text x="50" y="50" font-size="23" font-weight="700">Why the money disappeared</text>
+
+  <rect x="50" y="84" width="1100" height="266" rx="16" fill="#ffffff" stroke="#d5cec2" stroke-width="1.5"/>
+  <g opacity="1"><circle cx="88" cy="151" r="5" fill="#1668b8"/><path d="M80 170a8 9 0 0 1 16 0z" fill="#1668b8"/></g><text x="112" y="158" font-size="15" font-weight="700" style="fill:#0f4c8a">Customer A</text><text x="112" y="177" font-size="13" style="fill:#0f4c8a">pays $50</text>
+  <path d="M214 160L318 196" fill="none" stroke="#1668b8" stroke-width="2.4" marker-end="url(#ink)"/>
+  <g opacity="1"><circle cx="88" cy="259" r="5" fill="#6d3fd1"/><path d="M80 278a8 9 0 0 1 16 0z" fill="#6d3fd1"/></g><text x="112" y="266" font-size="15" font-weight="700" style="fill:#4c2a9c">Customer B</text><text x="112" y="285" font-size="13" style="fill:#4c2a9c">pays $50</text>
+  <path d="M214 268L318 232" fill="none" stroke="#6d3fd1" stroke-width="2.4" marker-end="url(#ink)"/>
+  <rect x="326" y="138" width="174" height="152" rx="14" fill="#ffffff" stroke="#231c16" stroke-width="2"/>
+  <text x="413" y="172" class="k" text-anchor="middle">STORE BALANCE</text>
+  <text x="413" y="226" font-size="34" font-weight="700" text-anchor="middle">$100</text>
+  <text x="413" y="258" class="c" text-anchor="middle">at the start</text>
+  <path d="M506 160H566" fill="none" stroke="#1668b8" stroke-width="2.4" marker-end="url(#ink)"/>
+  <rect x="576" y="124" width="270" height="72" rx="12" fill="#e6f1fb" stroke="#1668b8" stroke-width="1.5"/>
+  <text x="596" y="150" class="k" style="fill:#0f4c8a">REQUEST A</text>
+  <text x="596" y="176" class="m" font-size="14" style="fill:#0f4c8a" font-weight="700">read $100, write $150</text>
+  <path d="M852 160H912" fill="none" stroke="#1668b8" stroke-width="2.4" marker-end="url(#ink)"/>
+  <path d="M506 268H566" fill="none" stroke="#6d3fd1" stroke-width="2.4" marker-end="url(#ink)"/>
+  <rect x="576" y="232" width="270" height="72" rx="12" fill="#f0eaff" stroke="#6d3fd1" stroke-width="1.5"/>
+  <text x="596" y="258" class="k" style="fill:#4c2a9c">REQUEST B</text>
+  <text x="596" y="284" class="m" font-size="14" style="fill:#4c2a9c" font-weight="700">read $100, write $150</text>
+  <path d="M852 268H912" fill="none" stroke="#6d3fd1" stroke-width="2.4" marker-end="url(#ink)"/>
+  <rect x="922" y="112" width="204" height="210" rx="14" fill="#fdeaec" stroke="#c0283a" stroke-width="2"/>
+  <text x="1024" y="144" class="k" text-anchor="middle" style="fill:#8f1c2a">IN THE ROW</text>
+  <text x="1024" y="188" font-size="36" font-weight="700" text-anchor="middle" style="fill:#8f1c2a">$150</text>
+  <path d="M946 210H1102" stroke="#c0283a" stroke-width="1.5" stroke-dasharray="5 4"/>
+  <text x="1024" y="240" class="k" text-anchor="middle" style="fill:#8f1c2a">EXPECTED</text>
+  <text x="1024" y="276" font-size="26" font-weight="700" text-anchor="middle" style="fill:#231c16">$200</text>
+  <text x="1024" y="304" font-size="13" font-weight="700" text-anchor="middle" style="fill:#8f1c2a">$50 is missing</text>
+  <rect x="50" y="368" width="720" height="202" rx="16" fill="#fdeaec" stroke="#c0283a" stroke-width="1.5"/>
+  <text x="74" y="400" class="k" style="fill:#8f1c2a">WHAT HAPPENED</text>
+  <circle cx="88" cy="427" r="12" fill="#c0283a"/><text x="88" y="432" class="b" style="fill:#ffffff">1</text><text x="112" y="432" font-size="14.5" style="fill:#8f1c2a">The two requests <tspan font-weight="700">read</tspan> the same balance: $100.</text>
+  <circle cx="88" cy="461" r="12" fill="#c0283a"/><text x="88" y="466" class="b" style="fill:#ffffff">2</text><text x="112" y="466" font-size="14.5" style="fill:#8f1c2a">Each one <tspan font-weight="700">calculated</tspan> its result alone: $150.</text>
+  <circle cx="88" cy="495" r="12" fill="#c0283a"/><text x="88" y="500" class="b" style="fill:#ffffff">3</text><text x="112" y="500" font-size="14.5" style="fill:#8f1c2a">One write <tspan font-weight="700">replaced</tspan> the other.</text>
+  <circle cx="88" cy="529" r="12" fill="#c0283a"/><text x="88" y="534" class="b" style="fill:#ffffff">4</text><text x="112" y="534" font-size="14.5" style="fill:#8f1c2a">No error and no crash. Each request got "success".</text>
+  <rect x="790" y="368" width="360" height="202" rx="16" fill="#fff4d6" stroke="#b97500" stroke-width="1.5"/>
+  <text x="814" y="400" class="k" style="fill:#7a5000">THE NAME</text>
+  <text x="814" y="434" font-size="24" font-weight="700" style="fill:#7a5000">The lost update</text>
+  <text x="814" y="462" font-size="13.5" style="fill:#7a5000">The business logic was correct.</text>
+  <text x="814" y="482" font-size="13.5" style="fill:#7a5000">The problem is the timing: two</text>
+  <text x="814" y="502" font-size="13.5" style="fill:#7a5000">requests, one row, the same moment.</text>
+  <text x="814" y="544" font-size="12.5" font-weight="700" style="fill:#7a5000">100 deposits: $5,100 expected, $150 kept.</text>
+</svg>

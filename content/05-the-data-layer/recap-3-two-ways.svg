@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600" role="img" aria-label="Two ways to protect the data. Optimistic locking finds the conflict later: all requests read and work at the same time, the write checks the version number, and a conflict means read again and work again. It is best when conflicts are rare. Pessimistic locking prevents the conflict first: SELECT FOR UPDATE locks the row, no other request can change it, and the others wait. It is best when conflicts are likely or a retry is costly. The two tools stop the lost update.">
+  <style>
+    text { font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", sans-serif; fill: #231c16; }
+    .m { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; }
+    .t { font-size: 17px; font-weight: 700; }
+    .c { font-size: 13.5px; fill: #4a4239; }
+    .k { font-size: 11.5px; font-weight: 700; letter-spacing: .07em; fill: #6d635a; }
+    .b { font-size: 14px; font-weight: 700; text-anchor: middle; }
+    .p { font-size: 12.5px; text-anchor: middle; }
+    .ln { font-size: 15px; font-weight: 700; }
+    .cd { font-size: 12px; fill: #efe7dd; }
+    .pulse { transform-box: fill-box; transform-origin: center; animation: pulse 1.8s ease-in-out infinite; }
+    .march { stroke-dasharray: 8 7; animation: march 1s linear infinite; }
+    .zz { animation: zz 2.4s ease-in-out infinite; }
+    @keyframes pulse { 50% { transform: scale(1.3); opacity: .4; } }
+    @keyframes march { to { stroke-dashoffset: -15; } }
+    @keyframes zz { 0%, 100% { opacity: .25; } 50% { opacity: 1; } }
+    @media (prefers-reduced-motion: reduce) { .pulse, .march, .zz { animation: none; } }
+  </style>
+  <defs>
+    <marker id="ink" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#231c16"/></marker>
+    <marker id="ok" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#2b7a4b"/></marker>
+    <marker id="bad" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#c0283a"/></marker>
+  </defs>
+  <rect width="1200" height="600" fill="#ffffff"/>
+  <text x="50" y="50" font-size="23" font-weight="700">Two ways to protect the data</text>
+
+  <rect x="50" y="84" width="490" height="390" rx="16" fill="#ffffff" stroke="#1668b8" stroke-width="1.5"/>
+  <rect x="74" y="106" width="250" height="34" rx="9" fill="#e6f1fb" stroke="#1668b8" stroke-width="1.5"/><text x="199" y="129" font-size="14.5" font-weight="700" text-anchor="middle" style="fill:#0f4c8a">OPTIMISTIC LOCKING</text>
+  <text x="74" y="172" font-size="19" font-weight="700">Find the conflict later</text>
+  <g opacity="1"><circle cx="84" cy="189" r="5" fill="#1668b8"/><path d="M76 208a8 9 0 0 1 16 0z" fill="#1668b8"/></g><path d="M100 198H170" stroke="#1668b8" stroke-width="1.6" marker-end="url(#ok)"/><g opacity="1"><circle cx="84" cy="207" r="5" fill="#1668b8"/><path d="M76 226a8 9 0 0 1 16 0z" fill="#1668b8"/></g><path d="M100 216H170" stroke="#1668b8" stroke-width="1.6" marker-end="url(#ok)"/><g opacity="1"><circle cx="84" cy="225" r="5" fill="#1668b8"/><path d="M76 244a8 9 0 0 1 16 0z" fill="#1668b8"/></g><path d="M100 234H170" stroke="#1668b8" stroke-width="1.6" marker-end="url(#ok)"/><rect x="182" y="192" width="60" height="48" rx="8" fill="#e6f1fb" stroke="#1668b8" stroke-width="1.8"/><text x="212" y="221" class="m" font-size="13" text-anchor="middle" style="fill:#0f4c8a" font-weight="700">v5</text>
+  <path d="M250 206H288" stroke="#2b7a4b" stroke-width="1.6" marker-end="url(#ok)"/><circle cx="306" cy="204" r="11" fill="#2b7a4b"/><path d="M301.38 204.22l3.3 3.3l6.050000000000001 -6.82" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><text x="326" y="209" font-size="12.5" style="fill:#1f5c38">write is done</text>
+  <path d="M250 228H288" stroke="#c0283a" stroke-width="1.6" class="march" marker-end="url(#bad)"/><circle cx="306" cy="230" r="11" fill="#fdeaec" stroke="#c0283a" stroke-width="1.6"/><path d="M302.5 226.5l7 7M309.5 226.5l-7 7" stroke="#c0283a" stroke-width="2" stroke-linecap="round"/><text x="326" y="235" font-size="12.5" style="fill:#8f1c2a">version changed: try again</text>
+  <circle cx="83" cy="275" r="9" fill="#1668b8"/><path d="M79.22 275.18l2.6999999999999997 2.6999999999999997l4.95 -5.58" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><text x="102" y="280" font-size="14" style="fill:#231c16">All requests read and work at the same time.</text>
+  <circle cx="83" cy="305" r="9" fill="#1668b8"/><path d="M79.22 305.18l2.6999999999999997 2.6999999999999997l4.95 -5.58" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><text x="102" y="310" font-size="14" style="fill:#231c16">The write checks the version number.</text>
+  <circle cx="83" cy="335" r="9" fill="#1668b8"/><path d="M79.22 335.18l2.6999999999999997 2.6999999999999997l4.95 -5.58" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><text x="102" y="340" font-size="14" style="fill:#231c16">A conflict means: read again, work again.</text>
+  <circle cx="83" cy="365" r="9" fill="#1668b8"/><path d="M79.22 365.18l2.6999999999999997 2.6999999999999997l4.95 -5.58" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><text x="102" y="370" font-size="14" style="fill:#231c16">No request waits for a different request.</text>
+  <rect x="74" y="404" width="442" height="46" rx="10" fill="#e6f1fb" stroke="#1668b8" stroke-width="1.5"/><text x="94" y="432" font-size="14.5" font-weight="700" style="fill:#0f4c8a">Best when conflicts are rare.</text>
+  <rect x="660" y="84" width="490" height="390" rx="16" fill="#ffffff" stroke="#6d3fd1" stroke-width="1.5"/>
+  <rect x="684" y="106" width="250" height="34" rx="9" fill="#f0eaff" stroke="#6d3fd1" stroke-width="1.5"/><text x="809" y="129" font-size="14.5" font-weight="700" text-anchor="middle" style="fill:#4c2a9c">PESSIMISTIC LOCKING</text>
+  <text x="684" y="172" font-size="19" font-weight="700">Prevent the conflict first</text>
+  <g opacity="1"><circle cx="694" cy="207" r="5" fill="#6d3fd1"/><path d="M686 226a8 9 0 0 1 16 0z" fill="#6d3fd1"/></g><path d="M710 216H780" stroke="#6d3fd1" stroke-width="1.6" marker-end="url(#ink)"/>
+  <rect x="792" y="192" width="60" height="48" rx="8" fill="#f0eaff" stroke="#6d3fd1" stroke-width="1.8"/><g transform="translate(811 202)"><path d="M4 9v-6a7 7 0 0 1 14 0v6" fill="none" stroke="#6d3fd1" stroke-width="2.6" stroke-linecap="round"/><rect x="0" y="9" width="22" height="17" rx="4" fill="#6d3fd1"/></g>
+  <path d="M860 216H898" stroke="#b97500" stroke-width="1.6" stroke-dasharray="4 4"/><g opacity="1"><circle cx="916" cy="207" r="5" fill="#b97500"/><path d="M908 226a8 9 0 0 1 16 0z" fill="#b97500"/></g><g opacity="0.78"><circle cx="940" cy="207" r="5" fill="#b97500"/><path d="M932 226a8 9 0 0 1 16 0z" fill="#b97500"/></g><g opacity="0.56"><circle cx="964" cy="207" r="5" fill="#b97500"/><path d="M956 226a8 9 0 0 1 16 0z" fill="#b97500"/></g><text x="996" y="221" font-size="12.5" style="fill:#7a5000">the others wait</text>
+  <circle cx="693" cy="275" r="9" fill="#6d3fd1"/><path d="M689.22 275.18l2.6999999999999997 2.6999999999999997l4.95 -5.58" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><text x="712" y="280" font-size="14" style="fill:#231c16">SELECT … FOR UPDATE locks the row first.</text>
+  <circle cx="693" cy="305" r="9" fill="#6d3fd1"/><path d="M689.22 305.18l2.6999999999999997 2.6999999999999997l4.95 -5.58" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><text x="712" y="310" font-size="14" style="fill:#231c16">No other request can change the row.</text>
+  <circle cx="693" cy="335" r="9" fill="#6d3fd1"/><path d="M689.22 335.18l2.6999999999999997 2.6999999999999997l4.95 -5.58" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><text x="712" y="340" font-size="14" style="fill:#231c16">No conflict happens, so there is no retry.</text>
+  <circle cx="693" cy="365" r="9" fill="#6d3fd1"/><path d="M689.22 365.18l2.6999999999999997 2.6999999999999997l4.95 -5.58" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><text x="712" y="370" font-size="14" style="fill:#231c16">The other requests wait in a line.</text>
+  <rect x="684" y="404" width="442" height="46" rx="10" fill="#f0eaff" stroke="#6d3fd1" stroke-width="1.5"/><text x="704" y="432" font-size="14.5" font-weight="700" style="fill:#4c2a9c">Best when conflicts are likely, or a retry is costly.</text>
+  <circle cx="600" cy="278" r="30" fill="#ffffff" stroke="#b97500" stroke-width="2.5"/><text x="600" y="284" font-size="17" font-weight="700" text-anchor="middle" style="fill:#7a5000">or</text>
+  <path d="M600 100V240M600 316V460" stroke="#d5cec2" stroke-width="2" stroke-dasharray="5 6"/>
+  <rect x="50" y="490" width="1100" height="80" rx="16" fill="#fff4d6" stroke="#b97500" stroke-width="1.5"/>
+  <text x="74" y="520" class="k" style="fill:#7a5000">THE SAME AIM, A DIFFERENT MOMENT</text>
+  <text x="74" y="548" font-size="15.5" style="fill:#7a5000" font-weight="700">The two tools stop the lost update. They are different in when they handle the conflict: at the write, or before the read.</text>
+</svg>
