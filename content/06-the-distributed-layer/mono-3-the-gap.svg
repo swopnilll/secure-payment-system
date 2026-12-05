@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600" role="img" aria-label="One click on buy with two databases. The order service inserts the order and commits in the order database. Then there is a gap: a network call with no transaction open across it. Then the payment service inserts the payment and commits in the payment database. Each commit is final in its own database. In the gap, the payment can be refused, the answer can fail to arrive, the process can stop, or the network can fail. The result is a partial failure.">
+  <style>
+    text { font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", sans-serif; fill: #231c16; }
+    .m { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; }
+    .t { font-size: 17px; font-weight: 700; }
+    .c { font-size: 13.5px; fill: #4a4239; }
+    .k { font-size: 11.5px; font-weight: 700; letter-spacing: .07em; fill: #6d635a; }
+    .b { font-size: 14px; font-weight: 700; text-anchor: middle; }
+    .p { font-size: 12.5px; text-anchor: middle; }
+    .ln { font-size: 15px; font-weight: 700; }
+    .cd { font-size: 12px; fill: #efe7dd; }
+    .pulse { transform-box: fill-box; transform-origin: center; animation: pulse 1.8s ease-in-out infinite; }
+    .march { stroke-dasharray: 8 7; animation: march 1s linear infinite; }
+    .zz { animation: zz 2.4s ease-in-out infinite; }
+    @keyframes pulse { 50% { transform: scale(1.3); opacity: .4; } }
+    @keyframes march { to { stroke-dashoffset: -15; } }
+    @keyframes zz { 0%, 100% { opacity: .25; } 50% { opacity: 1; } }
+    @media (prefers-reduced-motion: reduce) { .pulse, .march, .zz { animation: none; } }
+  </style>
+  <defs>
+    <marker id="ink" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#231c16"/></marker>
+    <marker id="ok" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#2b7a4b"/></marker>
+    <marker id="bad" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#c0283a"/></marker>
+  </defs>
+  <rect width="1200" height="600" fill="#ffffff"/>
+  <text x="50" y="50" font-size="23" font-weight="700">Two commits, and a gap between them</text>
+
+  <rect x="50" y="84" width="1100" height="250" rx="16" fill="#ffffff" stroke="#d5cec2" stroke-width="1.5"/>
+  <text x="74" y="114" class="k">ONE CLICK ON "BUY", TWO DATABASES</text>
+  <g opacity="1"><circle cx="96" cy="207" r="5" fill="#231c16"/><path d="M88 226a8 9 0 0 1 16 0z" fill="#231c16"/></g><text x="96" y="250" font-size="12" text-anchor="middle">customer</text><path d="M116 216H166" fill="none" stroke="#231c16" stroke-width="2" marker-end="url(#ink)" />
+  <rect x="176" y="180" width="150" height="72" rx="10" fill="#e5f4ea" stroke="#2b7a4b" stroke-width="1.8"/><text x="251" y="214" font-size="14" font-weight="700" text-anchor="middle" style="fill:#1f5c38">Order service</text><text x="251" y="232" font-size="11.5" text-anchor="middle" style="fill:#1f5c38">INSERT order</text>
+  <path d="M330 216H372" fill="none" stroke="#2b7a4b" stroke-width="2" marker-end="url(#ok)" />
+  <rect x="380" y="186" width="130" height="60" rx="10" fill="#2b7a4b"/><text x="445" y="212" class="m" font-size="13" font-weight="700" text-anchor="middle" style="fill:#ffffff">COMMIT 1</text><text x="445" y="232" font-size="11.5" text-anchor="middle" style="fill:#ffffff">order DB: final</text>
+  <rect x="528" y="150" width="200" height="132" rx="14" fill="#fdeaec" stroke="#c0283a" stroke-width="2" stroke-dasharray="7 5"/>
+  <text x="628" y="182" class="k" text-anchor="middle" style="fill:#8f1c2a">THE GAP</text>
+  <text x="628" y="214" font-size="14" font-weight="700" text-anchor="middle" style="fill:#8f1c2a">a network call</text>
+  <text x="628" y="236" font-size="12.5" text-anchor="middle" style="fill:#8f1c2a">no transaction is open</text>
+  <text x="628" y="256" font-size="12.5" text-anchor="middle" style="fill:#8f1c2a">across this line</text>
+  <rect x="748" y="180" width="150" height="72" rx="10" fill="#e6f1fb" stroke="#1668b8" stroke-width="1.8"/><text x="823" y="214" font-size="14" font-weight="700" text-anchor="middle" style="fill:#0f4c8a">Payment service</text><text x="823" y="232" font-size="11.5" text-anchor="middle" style="fill:#0f4c8a">INSERT payment</text>
+  <path d="M902 216H944" fill="none" stroke="#1668b8" stroke-width="2" marker-end="url(#ink)" />
+  <rect x="952" y="186" width="130" height="60" rx="10" fill="#1668b8"/><text x="1017" y="212" class="m" font-size="13" font-weight="700" text-anchor="middle" style="fill:#ffffff">COMMIT 2</text><text x="1017" y="232" font-size="11.5" text-anchor="middle" style="fill:#ffffff">payment DB: final</text>
+  <text x="74" y="312" class="c">Each commit is final in its own database. Commit 1 cannot wait for commit 2, and commit 2 cannot undo commit 1.</text>
+  <text x="50" y="364" class="k">WHAT CAN HAPPEN IN THE GAP</text>
+  <rect x="50" y="378" width="263" height="100" rx="16" fill="#fff4d6" stroke="#b97500" stroke-width="1.5"/>
+  <text x="70" y="410" font-size="15" font-weight="700" style="fill:#7a5000">The payment is refused</text><text x="70" y="434" font-size="12.5" style="fill:#7a5000">The card has no funds, or a rule</text>
+  <text x="70" y="452" font-size="12.5" style="fill:#7a5000">says no.</text>
+  <rect x="329" y="378" width="263" height="100" rx="16" fill="#fdeaec" stroke="#c0283a" stroke-width="1.5"/>
+  <text x="349" y="410" font-size="15" font-weight="700" style="fill:#8f1c2a">The answer does not arrive</text><text x="349" y="434" font-size="12.5" style="fill:#8f1c2a">A timeout. Was the customer</text>
+  <text x="349" y="452" font-size="12.5" style="fill:#8f1c2a">charged or not?</text>
+  <rect x="608" y="378" width="263" height="100" rx="16" fill="#fdeaec" stroke="#c0283a" stroke-width="1.5"/>
+  <text x="628" y="410" font-size="15" font-weight="700" style="fill:#8f1c2a">The process stops</text><text x="628" y="434" font-size="12.5" style="fill:#8f1c2a">A deploy, a crash, no memory.</text>
+  <text x="628" y="452" font-size="12.5" style="fill:#8f1c2a">Nobody continues.</text>
+  <rect x="887" y="378" width="263" height="100" rx="16" fill="#fff4d6" stroke="#b97500" stroke-width="1.5"/>
+  <text x="907" y="410" font-size="15" font-weight="700" style="fill:#7a5000">The network fails</text><text x="907" y="434" font-size="12.5" style="fill:#7a5000">The call does not reach the</text>
+  <text x="907" y="452" font-size="12.5" style="fill:#7a5000">payment service.</text>
+  <rect x="50" y="494" width="1100" height="76" rx="16" fill="#ffffff" stroke="#d5cec2" stroke-width="1.5"/>
+  <text x="74" y="524" font-size="15.5" font-weight="700">In one database, a failure between two writes means ROLLBACK. Here, it means two databases that do not agree.</text>
+  <text x="74" y="548" font-size="14">This is a partial failure: one part of the operation is done, and the other part is not.</text>
+</svg>

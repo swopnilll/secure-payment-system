@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600" role="img" aria-label="One transaction in one database. An order of $80 runs BEGIN, insert order, insert payment, update stock, COMMIT, and all of it is saved at the same instant. An order of $900 runs BEGIN, insert order, then the payment is refused, and ROLLBACK removes the order too. Measured: after the two orders, the database has 1 order and 1 payment.">
+  <style>
+    text { font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", sans-serif; fill: #231c16; }
+    .m { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; }
+    .t { font-size: 17px; font-weight: 700; }
+    .c { font-size: 13.5px; fill: #4a4239; }
+    .k { font-size: 11.5px; font-weight: 700; letter-spacing: .07em; fill: #6d635a; }
+    .b { font-size: 14px; font-weight: 700; text-anchor: middle; }
+    .p { font-size: 12.5px; text-anchor: middle; }
+    .ln { font-size: 15px; font-weight: 700; }
+    .cd { font-size: 12px; fill: #efe7dd; }
+    .pulse { transform-box: fill-box; transform-origin: center; animation: pulse 1.8s ease-in-out infinite; }
+    .march { stroke-dasharray: 8 7; animation: march 1s linear infinite; }
+    .zz { animation: zz 2.4s ease-in-out infinite; }
+    @keyframes pulse { 50% { transform: scale(1.3); opacity: .4; } }
+    @keyframes march { to { stroke-dashoffset: -15; } }
+    @keyframes zz { 0%, 100% { opacity: .25; } 50% { opacity: 1; } }
+    @media (prefers-reduced-motion: reduce) { .pulse, .march, .zz { animation: none; } }
+  </style>
+  <defs>
+    <marker id="ink" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#231c16"/></marker>
+    <marker id="ok" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#2b7a4b"/></marker>
+    <marker id="bad" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#c0283a"/></marker>
+  </defs>
+  <rect width="1200" height="600" fill="#ffffff"/>
+  <text x="50" y="50" font-size="23" font-weight="700">One transaction: all the writes, or none of them</text>
+
+  <rect x="50" y="84" width="1100" height="182" rx="16" fill="#ffffff" stroke="#d5cec2" stroke-width="1.5"/>
+  <text x="74" y="114" class="k" style="fill:#1f5c38">AN ORDER OF $80: ALL THE STEPS SUCCEED</text>
+  <rect x="74" y="134" width="96" height="46" rx="10" fill="#231c16"/><text x="122" y="162" class="m" font-size="13" font-weight="700" text-anchor="middle" style="fill:#ffffff">BEGIN</text>
+  <path d="M174 157H190" stroke="#231c16" stroke-width="1.8" marker-end="url(#ink)"/><rect x="196" y="134" width="190" height="46" rx="10" fill="#e5f4ea" stroke="#2b7a4b" stroke-width="1.5"/><text x="291" y="162" font-size="13.5" font-weight="700" text-anchor="middle" style="fill:#1f5c38">INSERT order</text>
+  <path d="M390 157H406" stroke="#231c16" stroke-width="1.8" marker-end="url(#ink)"/><rect x="412" y="134" width="190" height="46" rx="10" fill="#e5f4ea" stroke="#2b7a4b" stroke-width="1.5"/><text x="507" y="162" font-size="13.5" font-weight="700" text-anchor="middle" style="fill:#1f5c38">INSERT payment</text>
+  <path d="M606 157H622" stroke="#231c16" stroke-width="1.8" marker-end="url(#ink)"/><rect x="628" y="134" width="190" height="46" rx="10" fill="#e5f4ea" stroke="#2b7a4b" stroke-width="1.5"/><text x="723" y="162" font-size="13.5" font-weight="700" text-anchor="middle" style="fill:#1f5c38">UPDATE stock</text>
+  <path d="M822 157H838" stroke="#231c16" stroke-width="1.8" marker-end="url(#ink)"/><rect x="844" y="134" width="120" height="46" rx="10" fill="#2b7a4b"/><text x="904" y="162" class="m" font-size="13" font-weight="700" text-anchor="middle" style="fill:#ffffff">COMMIT</text>
+  <text x="988" y="154" font-size="13.5" font-weight="700" style="fill:#1f5c38">All of it is saved</text><text x="988" y="174" font-size="12.5" style="fill:#1f5c38">at the same instant.</text>
+  <path d="M74 216H964" stroke="#2b7a4b" stroke-width="2"/><path d="M74 208V224M964 208V224" stroke="#2b7a4b" stroke-width="2"/>
+  <text x="519" y="246" font-size="13" text-anchor="middle" style="fill:#1f5c38" font-weight="700">one transaction: all the writes become real together</text>
+  <rect x="50" y="280" width="1100" height="182" rx="16" fill="#ffffff" stroke="#d5cec2" stroke-width="1.5"/>
+  <text x="74" y="310" class="k" style="fill:#8f1c2a">AN ORDER OF $900: THE PAYMENT IS REFUSED</text>
+  <rect x="74" y="330" width="96" height="46" rx="10" fill="#231c16"/><text x="122" y="358" class="m" font-size="13" font-weight="700" text-anchor="middle" style="fill:#ffffff">BEGIN</text>
+  <path d="M174 353H190" stroke="#231c16" stroke-width="1.8" marker-end="url(#ink)"/><rect x="196" y="330" width="190" height="46" rx="10" fill="#fff4d6" stroke="#b97500" stroke-width="1.5"/><text x="291" y="358" font-size="13.5" font-weight="700" text-anchor="middle" style="fill:#7a5000">INSERT order</text>
+  <path d="M390 353H406" stroke="#231c16" stroke-width="1.8" marker-end="url(#ink)"/><rect x="412" y="330" width="190" height="46" rx="10" fill="#fdeaec" stroke="#c0283a" stroke-width="1.5"/><text x="507" y="358" font-size="13.5" font-weight="700" text-anchor="middle" style="fill:#8f1c2a">INSERT payment</text>
+  <path d="M606 353H622" stroke="#231c16" stroke-width="1.8" marker-end="url(#ink)"/><rect x="628" y="330" width="190" height="46" rx="10" fill="#ffffff" stroke="#d5cec2" stroke-width="1.5"/><text x="723" y="358" font-size="13.5" font-weight="700" text-anchor="middle" style="fill:#6d635a">not reached</text>
+  <path d="M822 353H838" stroke="#231c16" stroke-width="1.8" marker-end="url(#ink)"/><rect x="844" y="330" width="120" height="46" rx="10" fill="#c0283a"/><text x="904" y="358" class="m" font-size="13" font-weight="700" text-anchor="middle" style="fill:#ffffff">ROLLBACK</text>
+  <text x="988" y="350" font-size="13.5" font-weight="700" style="fill:#8f1c2a">None of it is saved.</text><text x="988" y="370" font-size="12.5" style="fill:#8f1c2a">The order is gone too.</text>
+  <path d="M74 412H964" stroke="#c0283a" stroke-width="2"/><path d="M74 404V420M964 404V420" stroke="#c0283a" stroke-width="2"/>
+  <text x="519" y="442" font-size="13" text-anchor="middle" style="fill:#8f1c2a" font-weight="700">one transaction: one failure removes all the writes</text>
+  <rect x="50" y="476" width="1100" height="94" rx="16" fill="#e5f4ea" stroke="#2b7a4b" stroke-width="1.5"/>
+  <text x="74" y="506" class="k" style="fill:#1f5c38">MEASURED, ONE DATABASE</text>
+  <text x="74" y="534" class="m" font-size="14" font-weight="700" style="fill:#1f5c38">order of $80: ok</text><text x="270" y="534" class="m" font-size="14" font-weight="700" style="fill:#8f1c2a">order of $900: failed</text><text x="510" y="534" class="m" font-size="14" font-weight="700" style="fill:#1f5c38">at the end: orders 1, payments 1</text>
+  <text x="74" y="556" font-size="13.5" style="fill:#1f5c38">The order of $900 left no row in any table. You wrote no code for that. The database did it.</text>
+</svg>

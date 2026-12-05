@@ -1,0 +1,5 @@
+{
+  "title": "The distributed layer",
+  "blurb": "What happens when the data no longer lives in one database: the transaction that is gone, why two-phase commit fails in production, and how to stay consistent without it.",
+  "icon": "network"
+}
