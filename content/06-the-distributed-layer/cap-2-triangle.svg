@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600" role="img" aria-label="The CAP triangle. C is consistency: all clients see the same data and there is no stale read. A is availability: each request gets an answer, also when parts of the system fail. P is partition tolerance: the system continues when the link between servers fails. The theorem: during a partition, a distributed system cannot guarantee consistency and availability at the same time. On a healthy network you can have all three. CAP is not select two of three. It is: what do you give up when the network fails?">
+  <style>
+    text { font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", sans-serif; fill: #231c16; }
+    .m { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; }
+    .t { font-size: 17px; font-weight: 700; }
+    .c { font-size: 13.5px; fill: #4a4239; }
+    .k { font-size: 11.5px; font-weight: 700; letter-spacing: .07em; fill: #6d635a; }
+    .b { font-size: 14px; font-weight: 700; text-anchor: middle; }
+    .p { font-size: 12.5px; text-anchor: middle; }
+    .ln { font-size: 15px; font-weight: 700; }
+    .cd { font-size: 12px; fill: #efe7dd; }
+    .pulse { transform-box: fill-box; transform-origin: center; animation: pulse 1.8s ease-in-out infinite; }
+    .march { stroke-dasharray: 8 7; animation: march 1s linear infinite; }
+    .zz { animation: zz 2.4s ease-in-out infinite; }
+    @keyframes pulse { 50% { transform: scale(1.3); opacity: .4; } }
+    @keyframes march { to { stroke-dashoffset: -15; } }
+    @keyframes zz { 0%, 100% { opacity: .25; } 50% { opacity: 1; } }
+    @media (prefers-reduced-motion: reduce) { .pulse, .march, .zz { animation: none; } }
+  </style>
+  <defs>
+    <marker id="ink" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#231c16"/></marker>
+    <marker id="ok" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#2b7a4b"/></marker>
+    <marker id="bad" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#c0283a"/></marker>
+  </defs>
+  <rect width="1200" height="600" fill="#ffffff"/>
+  <text x="50" y="50" font-size="23" font-weight="700">The CAP triangle</text>
+
+  <path d="M600,94L450,352L750,352Z" fill="none" stroke="#231c16" stroke-width="2.6" stroke-linejoin="round"/><circle cx="600" cy="94" r="30" fill="#e5f4ea" stroke="#2b7a4b" stroke-width="2.4"/><text x="600" y="105.25" font-size="31.5" font-weight="700" text-anchor="middle" style="fill:#1f5c38">C</text><circle cx="450" cy="352" r="30" fill="#fdeaec" stroke="#c0283a" stroke-width="2.4"/><text x="450" y="363.25" font-size="31.5" font-weight="700" text-anchor="middle" style="fill:#8f1c2a">A</text><circle cx="750" cy="352" r="30" fill="#e6f1fb" stroke="#1668b8" stroke-width="2.4"/><text x="750" y="363.25" font-size="31.5" font-weight="700" text-anchor="middle" style="fill:#0f4c8a">P</text><text x="600" y="246" font-size="34" font-weight="700" text-anchor="middle">CAP</text>
+  <text x="600" y="274" font-size="12.5" text-anchor="middle" style="fill:#6d635a">when the link fails:</text><text x="600" y="292" font-size="12.5" font-weight="700" text-anchor="middle">C or A, not the two</text>
+  <rect x="50" y="84" width="330" height="150" rx="16" fill="#e5f4ea" stroke="#2b7a4b" stroke-width="1.5"/>
+  <text x="74" y="114" class="k" style="fill:#1f5c38">C: CONSISTENCY</text>
+  <text x="74" y="142" font-size="16" font-weight="700" style="fill:#1f5c38">All see the same data.</text>
+  <text x="74" y="168" font-size="13" style="fill:#1f5c38">No stale read. After a transfer of $100,</text>
+  <text x="74" y="187" font-size="13" style="fill:#1f5c38">each client gets the new balance.</text>
+  <text x="74" y="206" font-size="13" style="fill:#1f5c38">There is one truth.</text>
+  <path d="M384 130L566 88" stroke="#2b7a4b" stroke-width="1.6" stroke-dasharray="4 4"/>
+  <rect x="50" y="318" width="330" height="150" rx="16" fill="#fdeaec" stroke="#c0283a" stroke-width="1.5"/>
+  <text x="74" y="348" class="k" style="fill:#8f1c2a">A: AVAILABILITY</text>
+  <text x="74" y="376" font-size="16" font-weight="700" style="fill:#8f1c2a">Each request gets an answer.</text>
+  <text x="74" y="402" font-size="13" style="fill:#8f1c2a">Also when parts of the system fail.</text>
+  <text x="74" y="421" font-size="13" style="fill:#8f1c2a">The system continues to serve users.</text>
+  <text x="74" y="440" font-size="13" style="fill:#8f1c2a">Nobody waits without an end.</text>
+  <path d="M384 380L418 352" stroke="#c0283a" stroke-width="1.6" stroke-dasharray="4 4"/>
+  <rect x="820" y="318" width="330" height="150" rx="16" fill="#e6f1fb" stroke="#1668b8" stroke-width="1.5"/>
+  <text x="844" y="348" class="k" style="fill:#0f4c8a">P: PARTITION TOLERANCE</text>
+  <text x="844" y="376" font-size="16" font-weight="700" style="fill:#0f4c8a">It continues when the link fails.</text>
+  <text x="844" y="402" font-size="13" style="fill:#0f4c8a">The servers cannot talk to each other,</text>
+  <text x="844" y="421" font-size="13" style="fill:#0f4c8a">and the system still operates.</text>
+  <text x="844" y="440" font-size="13" style="fill:#0f4c8a">Not a choice. The network decides.</text>
+  <path d="M816 380L782 352" stroke="#1668b8" stroke-width="1.6" stroke-dasharray="4 4"/>
+  <rect x="820" y="84" width="330" height="214" rx="16" fill="#ffffff" stroke="#c0283a" stroke-width="1.8" stroke-dasharray="7 5"/>
+  <text x="844" y="114" class="k" style="fill:#8f1c2a">THE THEOREM</text>
+  <text x="844" y="142" font-size="14.5" font-weight="700">During a partition, a distributed</text>
+  <text x="844" y="164" font-size="14.5" font-weight="700">system cannot guarantee</text>
+  <text x="844" y="186" font-size="14.5" font-weight="700">consistency and availability</text>
+  <text x="844" y="208" font-size="14.5" font-weight="700">at the same time.</text>
+  <text x="844" y="244" font-size="13" style="fill:#4a4239">On a healthy network you can have</text>
+  <text x="844" y="263" font-size="13" style="fill:#4a4239">all three. CAP is about the bad day.</text>
+  <rect x="50" y="486" width="1100" height="88" rx="16" fill="#231c16"/>
+  <text x="74" y="516" class="k" style="fill:#e8c97a">HOW AN ARCHITECT READS IT</text>
+  <text x="74" y="544" font-size="16.5" font-weight="700" style="fill:#ffffff">CAP is not "select two of three". It is: what do you give up when the network fails?</text>
+  <text x="74" y="564" font-size="13.5" style="fill:#efe7dd">Not "which database is CAP compliant?" but "when the link breaks, what do my users expect to happen?"</text>
+</svg>

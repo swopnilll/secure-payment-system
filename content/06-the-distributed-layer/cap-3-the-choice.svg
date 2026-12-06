@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600" role="img" aria-label="The choice during a partition. One account has two replicas. A debit of $1,000 arrived at replica A, so it has $3,000. Then the link failed, and replica B still has $4,000. A customer asks replica B for the balance. With availability first, replica B answers 4000, which is stale, because the true balance is 3000. With consistency first, replica B refuses with error 503 until the replicas agree. There is no third thing to do.">
+  <style>
+    text { font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", sans-serif; fill: #231c16; }
+    .m { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; }
+    .t { font-size: 17px; font-weight: 700; }
+    .c { font-size: 13.5px; fill: #4a4239; }
+    .k { font-size: 11.5px; font-weight: 700; letter-spacing: .07em; fill: #6d635a; }
+    .b { font-size: 14px; font-weight: 700; text-anchor: middle; }
+    .p { font-size: 12.5px; text-anchor: middle; }
+    .ln { font-size: 15px; font-weight: 700; }
+    .cd { font-size: 12px; fill: #efe7dd; }
+    .pulse { transform-box: fill-box; transform-origin: center; animation: pulse 1.8s ease-in-out infinite; }
+    .march { stroke-dasharray: 8 7; animation: march 1s linear infinite; }
+    .zz { animation: zz 2.4s ease-in-out infinite; }
+    @keyframes pulse { 50% { transform: scale(1.3); opacity: .4; } }
+    @keyframes march { to { stroke-dashoffset: -15; } }
+    @keyframes zz { 0%, 100% { opacity: .25; } 50% { opacity: 1; } }
+    @media (prefers-reduced-motion: reduce) { .pulse, .march, .zz { animation: none; } }
+  </style>
+  <defs>
+    <marker id="ink" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#231c16"/></marker>
+    <marker id="ok" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#2b7a4b"/></marker>
+    <marker id="bad" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#c0283a"/></marker>
+  </defs>
+  <rect width="1200" height="600" fill="#ffffff"/>
+  <text x="50" y="50" font-size="23" font-weight="700">The choice: a stale answer, or no answer</text>
+
+  <rect x="50" y="84" width="1100" height="210" rx="16" fill="#ffffff" stroke="#d5cec2" stroke-width="1.5"/>
+  <text x="74" y="114" class="k">ONE ACCOUNT, TWO REPLICAS. A DEBIT OF $1,000 ARRIVED AT REPLICA A, THEN THE LINK FAILED</text>
+  <rect x="170" y="150" width="200" height="110" rx="12" fill="#e5f4ea" stroke="#2b7a4b" stroke-width="1.8"/>
+  <text x="270" y="178" class="k" text-anchor="middle" style="fill:#1f5c38">REPLICA A</text>
+  <text x="270" y="218" font-size="28" font-weight="700" text-anchor="middle" style="fill:#1f5c38">$3,000</text>
+  <text x="270" y="244" font-size="12" text-anchor="middle" style="fill:#1f5c38">has the debit</text>
+  <rect x="600" y="150" width="200" height="110" rx="12" fill="#fff4d6" stroke="#b97500" stroke-width="1.8"/>
+  <text x="700" y="178" class="k" text-anchor="middle" style="fill:#7a5000">REPLICA B</text>
+  <text x="700" y="218" font-size="28" font-weight="700" text-anchor="middle" style="fill:#7a5000">$4,000</text>
+  <text x="700" y="244" font-size="12" text-anchor="middle" style="fill:#7a5000">did not get the debit</text>
+  <path d="M374 205H452M514 205H596" stroke="#c0283a" stroke-width="3" stroke-dasharray="7 6"/><path d="M487 185l-12 22h12l-8 20l18 -26h-12l6 -16z" fill="#c0283a"/>
+  <g opacity="1"><circle cx="950" cy="191" r="5" fill="#231c16"/><path d="M942 210a8 9 0 0 1 16 0z" fill="#231c16"/></g><path d="M934 205H808" fill="none" stroke="#231c16" stroke-width="2" marker-end="url(#ink)"/>
+  <text x="872" y="194" font-size="12.5" font-weight="700" text-anchor="middle">"my balance?"</text>
+  <text x="950" y="238" font-size="12" text-anchor="middle">a customer, at replica B</text>
+  <text x="74" y="280" class="c">Replica B cannot ask replica A. It has two things that it can do.</text>
+  <rect x="50" y="310" width="540" height="180" rx="16" fill="#fdeaec" stroke="#c0283a" stroke-width="1.5"/>
+  <circle cx="84" cy="342" r="14" fill="#c0283a"/><text x="84" y="347" class="b" style="fill:#ffffff">A</text><text x="108" y="338" class="k" style="fill:#8f1c2a">AVAILABILITY FIRST</text><text x="108" y="358" font-size="16" font-weight="700" style="fill:#8f1c2a">Answer now, with what it has</text>
+  <rect x="74" y="376" width="492" height="40" rx="9" fill="#ffffff" stroke="#c0283a" stroke-width="1.3"/>
+  <text x="90" y="401" class="m" font-size="13" font-weight="700">answer 4000   (the true balance is 3000)</text>
+  <text x="74" y="442" font-size="13.5" style="fill:#8f1c2a">The customer gets an answer. The answer is stale.</text>
+  <text x="74" y="463" font-size="13.5" style="fill:#8f1c2a">You gave up consistency.</text>
+  <rect x="610" y="310" width="540" height="180" rx="16" fill="#e5f4ea" stroke="#2b7a4b" stroke-width="1.5"/>
+  <circle cx="644" cy="342" r="14" fill="#2b7a4b"/><text x="644" y="347" class="b" style="fill:#ffffff">C</text><text x="668" y="338" class="k" style="fill:#1f5c38">CONSISTENCY FIRST</text><text x="668" y="358" font-size="16" font-weight="700" style="fill:#1f5c38">Refuse until the replicas agree</text>
+  <rect x="634" y="376" width="492" height="40" rx="9" fill="#ffffff" stroke="#2b7a4b" stroke-width="1.3"/>
+  <text x="650" y="401" class="m" font-size="13" font-weight="700">error 503: no route to the other side</text>
+  <text x="634" y="442" font-size="13.5" style="fill:#1f5c38">The customer never sees a wrong balance.</text>
+  <text x="634" y="463" font-size="13.5" style="fill:#1f5c38">The customer also gets no balance. You gave up availability.</text>
+  <rect x="50" y="506" width="1100" height="64" rx="16" fill="#ffffff" stroke="#d5cec2" stroke-width="1.5"/>
+  <text x="74" y="533" font-size="15.5" font-weight="700">There is no third thing to do. In each case you give up something.</text>
+  <text x="74" y="555" font-size="13.5">The two answers are measured, with two databases and a link that the test switched off.</text>
+</svg>

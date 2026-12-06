@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600" role="img" aria-label="The lessons of this part of the course. Five lessons from two-phase commit: locks do not scale, to wait is expensive, the coordinator is a risk, partitions will happen, and one slow part hurts all. The CAP reality: during a partition, P is given and you select C or A. A checklist: design for failure, keep locks short, have no single point that all must ask, make each operation idempotent, accept correct later and build the repair, and think of the business. Great systems are not the ones that never fail. They make the right trade-offs and recover well.">
+  <style>
+    text { font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", sans-serif; fill: #231c16; }
+    .m { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; }
+    .t { font-size: 17px; font-weight: 700; }
+    .c { font-size: 13.5px; fill: #4a4239; }
+    .k { font-size: 11.5px; font-weight: 700; letter-spacing: .07em; fill: #6d635a; }
+    .b { font-size: 14px; font-weight: 700; text-anchor: middle; }
+    .p { font-size: 12.5px; text-anchor: middle; }
+    .ln { font-size: 15px; font-weight: 700; }
+    .cd { font-size: 12px; fill: #efe7dd; }
+    .pulse { transform-box: fill-box; transform-origin: center; animation: pulse 1.8s ease-in-out infinite; }
+    .march { stroke-dasharray: 8 7; animation: march 1s linear infinite; }
+    .zz { animation: zz 2.4s ease-in-out infinite; }
+    @keyframes pulse { 50% { transform: scale(1.3); opacity: .4; } }
+    @keyframes march { to { stroke-dashoffset: -15; } }
+    @keyframes zz { 0%, 100% { opacity: .25; } 50% { opacity: 1; } }
+    @media (prefers-reduced-motion: reduce) { .pulse, .march, .zz { animation: none; } }
+  </style>
+  <defs>
+    <marker id="ink" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#231c16"/></marker>
+    <marker id="ok" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#2b7a4b"/></marker>
+    <marker id="bad" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#c0283a"/></marker>
+  </defs>
+  <rect width="1200" height="600" fill="#ffffff"/>
+  <text x="50" y="50" font-size="23" font-weight="700">What to keep from two-phase commit and CAP</text>
+
+  <text x="50" y="92" class="k">FIVE LESSONS FROM TWO-PHASE COMMIT</text>
+  <rect x="50" y="104" width="204" height="190" rx="16" fill="#ffffff" stroke="#c0283a" stroke-width="1.5"/>
+  <circle cx="78" cy="132" r="12" fill="#c0283a"/><text x="78" y="137" class="b" style="fill:#ffffff">1</text><g transform="translate(211 118)"><path d="M4 9v-6a7 7 0 0 1 14 0v6" fill="none" stroke="#c0283a" stroke-width="2.6" stroke-linecap="round"/><rect x="0" y="9" width="22" height="17" rx="4" fill="#c0283a"/></g><text x="68" y="170" font-size="14.5" font-weight="700" style="fill:#8f1c2a">Locks do not scale</text>
+  <text x="68" y="196" font-size="12.5" style="fill:#4a4239">Locks that go across</text>
+  <text x="68" y="214" font-size="12.5" style="fill:#4a4239">services stay when one</text>
+  <text x="68" y="232" font-size="12.5" style="fill:#4a4239">part fails. All the</text>
+  <text x="68" y="250" font-size="12.5" style="fill:#4a4239">others wait.</text>
+  <rect x="274" y="104" width="204" height="190" rx="16" fill="#ffffff" stroke="#b97500" stroke-width="1.5"/>
+  <circle cx="302" cy="132" r="12" fill="#b97500"/><text x="302" y="137" class="b" style="fill:#ffffff">2</text><circle cx="446" cy="132" r="13" fill="none" stroke="#b97500" stroke-width="2.4"/><path d="M446 125V132l5 4" fill="none" stroke="#b97500" stroke-width="2.4" stroke-linecap="round"/><text x="292" y="170" font-size="14.5" font-weight="700" style="fill:#7a5000">To wait is expensive</text>
+  <text x="292" y="196" font-size="12.5" style="fill:#4a4239">Each participant and</text>
+  <text x="292" y="214" font-size="12.5" style="fill:#4a4239">each network call adds</text>
+  <text x="292" y="232" font-size="12.5" style="fill:#4a4239">latency. A slow payment</text>
+  <text x="292" y="250" font-size="12.5" style="fill:#4a4239">is an abandoned payment.</text>
+  <rect x="498" y="104" width="204" height="190" rx="16" fill="#ffffff" stroke="#6d3fd1" stroke-width="1.5"/>
+  <circle cx="526" cy="132" r="12" fill="#6d3fd1"/><text x="526" y="137" class="b" style="fill:#ffffff">3</text><g opacity="1"><circle cx="670" cy="123" r="5" fill="#6d3fd1"/><path d="M662 142a8 9 0 0 1 16 0z" fill="#6d3fd1"/></g><circle cx="686" cy="120" r="8" fill="#fdeaec" stroke="#c0283a" stroke-width="1.6"/><path d="M682.5 116.5l7 7M689.5 116.5l-7 7" stroke="#c0283a" stroke-width="2" stroke-linecap="round"/><text x="516" y="170" font-size="14.5" font-weight="700" style="fill:#4c2a9c">The coordinator risk</text>
+  <text x="516" y="196" font-size="12.5" style="fill:#4a4239">All depend on one</text>
+  <text x="516" y="214" font-size="12.5" style="fill:#4a4239">machine. If it stops at</text>
+  <text x="516" y="232" font-size="12.5" style="fill:#4a4239">the wrong moment,</text>
+  <text x="516" y="250" font-size="12.5" style="fill:#4a4239">nobody knows the result.</text>
+  <rect x="722" y="104" width="204" height="190" rx="16" fill="#ffffff" stroke="#1668b8" stroke-width="1.5"/>
+  <circle cx="750" cy="132" r="12" fill="#1668b8"/><text x="750" y="137" class="b" style="fill:#ffffff">4</text><path d="M897 117l-12 16.5h12l-8 15l13.5 -19.5h-12l4.5 -12z" fill="#c0283a"/><text x="740" y="170" font-size="14.5" font-weight="700" style="fill:#0f4c8a">Partitions will happen</text>
+  <text x="740" y="196" font-size="12.5" style="fill:#4a4239">Not "possible".</text>
+  <text x="740" y="214" font-size="12.5" style="fill:#4a4239">"Will happen". Design</text>
+  <text x="740" y="232" font-size="12.5" style="fill:#4a4239">for a network that fails,</text>
+  <text x="740" y="250" font-size="12.5" style="fill:#4a4239">not for a perfect one.</text>
+  <rect x="946" y="104" width="204" height="190" rx="16" fill="#ffffff" stroke="#2b7a4b" stroke-width="1.5"/>
+  <circle cx="974" cy="132" r="12" fill="#2b7a4b"/><text x="974" y="137" class="b" style="fill:#ffffff">5</text><path d="M1104 140a14 14 0 0 1 28 0" fill="none" stroke="#2b7a4b" stroke-width="2.6"/><path d="M1118 140L1109 130" stroke="#2b7a4b" stroke-width="2.6" stroke-linecap="round"/><text x="964" y="170" font-size="14.5" font-weight="700" style="fill:#1f5c38">One slow part hurts all</text>
+  <text x="964" y="196" font-size="12.5" style="fill:#4a4239">A payment provider, a</text>
+  <text x="964" y="214" font-size="12.5" style="fill:#4a4239">fraud check, a bank. If all</text>
+  <text x="964" y="232" font-size="12.5" style="fill:#4a4239">wait for it, it is the</text>
+  <text x="964" y="250" font-size="12.5" style="fill:#4a4239">problem of all.</text>
+  <rect x="50" y="308" width="400" height="164" rx="16" fill="#ffffff" stroke="#d5cec2" stroke-width="1.5"/>
+  <text x="74" y="336" class="k">THE CAP REALITY</text>
+  <path d="M150,370L106,445.68L194,445.68Z" fill="none" stroke="#231c16" stroke-width="2.6" stroke-linejoin="round"/><circle cx="150" cy="370" r="8.8" fill="#e5f4ea" stroke="#2b7a4b" stroke-width="2.4"/><text x="150" y="373.3" font-size="9.24" font-weight="700" text-anchor="middle" style="fill:#1f5c38">C</text><circle cx="106" cy="445.68" r="8.8" fill="#fdeaec" stroke="#c0283a" stroke-width="2.4"/><text x="106" y="448.98" font-size="9.24" font-weight="700" text-anchor="middle" style="fill:#8f1c2a">A</text><circle cx="194" cy="445.68" r="8.8" fill="#e6f1fb" stroke="#1668b8" stroke-width="2.4"/><text x="194" y="448.98" font-size="9.24" font-weight="700" text-anchor="middle" style="fill:#0f4c8a">P</text><text x="236" y="364" font-size="14" font-weight="700">During a partition:</text>
+  <text x="236" y="388" font-size="14" font-weight="700">P is given.</text>
+  <text x="236" y="412" font-size="14" font-weight="700">You select C or A.</text>
+  <text x="236" y="448" font-size="12.5" style="fill:#4a4239">Decide for each operation.</text>
+  <rect x="470" y="308" width="680" height="164" rx="16" fill="#e5f4ea" stroke="#2b7a4b" stroke-width="1.5"/>
+  <text x="494" y="336" class="k" style="fill:#1f5c38">A CHECKLIST FOR EACH DISTRIBUTED DESIGN</text>
+  <circle cx="503" cy="359" r="9" fill="#2b7a4b"/><path d="M499.22 359.18l2.6999999999999997 2.6999999999999997l4.95 -5.58" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><text x="522" y="364" font-size="13.5" style="fill:#1f5c38">Design for failure, not only for success</text>
+  <circle cx="503" cy="387" r="9" fill="#2b7a4b"/><path d="M499.22 387.18l2.6999999999999997 2.6999999999999997l4.95 -5.58" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><text x="522" y="392" font-size="13.5" style="fill:#1f5c38">Keep locks short, or use no locks</text>
+  <circle cx="503" cy="415" r="9" fill="#2b7a4b"/><path d="M499.22 415.18l2.6999999999999997 2.6999999999999997l4.95 -5.58" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><text x="522" y="420" font-size="13.5" style="fill:#1f5c38">No single point that all must ask</text>
+  <circle cx="829" cy="359" r="9" fill="#2b7a4b"/><path d="M825.22 359.18l2.6999999999999997 2.6999999999999997l4.95 -5.58" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><text x="848" y="364" font-size="13.5" style="fill:#1f5c38">Make each operation idempotent</text>
+  <circle cx="829" cy="387" r="9" fill="#2b7a4b"/><path d="M825.22 387.18l2.6999999999999997 2.6999999999999997l4.95 -5.58" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><text x="848" y="392" font-size="13.5" style="fill:#1f5c38">Accept "correct later", and build the repair</text>
+  <circle cx="829" cy="415" r="9" fill="#2b7a4b"/><path d="M825.22 415.18l2.6999999999999997 2.6999999999999997l4.95 -5.58" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><text x="848" y="420" font-size="13.5" style="fill:#1f5c38">Think of the business, not only the data</text>
+  <text x="494" y="454" font-size="12.5" style="fill:#1f5c38">Not "how do I keep all of it consistent?" but "what is the safest trade for the business?"</text>
+  <rect x="50" y="486" width="1100" height="88" rx="16" fill="#231c16"/>
+  <text x="74" y="516" class="k" style="fill:#e8c97a">THE SENTENCE TO KEEP</text>
+  <text x="74" y="542" font-size="16.5" font-weight="700" style="fill:#ffffff">Great systems are not the ones that never fail.</text>
+  <text x="74" y="564" font-size="14.5" style="fill:#efe7dd">They make the right trade-offs, recover well, and keep the money correct when a failure comes.</text>
+</svg>

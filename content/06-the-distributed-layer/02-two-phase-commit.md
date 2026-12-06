@@ -475,4 +475,5 @@ this field: the **CAP theorem**.
 
 After it, you will not ask "how do I keep all the data consistent all the
 time?". You will ask the question of an architect: "what do I give up when
-the network fails?" That is the next lesson.
+the network fails?" That is
+[the next lesson](/learn/the-distributed-layer/the-cap-theorem).
