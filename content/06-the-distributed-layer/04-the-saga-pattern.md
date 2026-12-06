@@ -342,7 +342,8 @@ these services?
 
 In this lesson, each service listened for the event of the service before
 it. That is one way. There is a second way, and the two are fundamentally
-different. They are named **choreography** and **orchestration**. The next
-lesson compares them.
+different. They are named **choreography** and **orchestration**.
+[The next lesson](/learn/the-distributed-layer/choreography-and-orchestration)
+compares them.
 
-Compensation comes after that, in its own lesson.
+Compensation has its own lesson, later in this section.

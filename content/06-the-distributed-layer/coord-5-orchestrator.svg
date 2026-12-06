@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600" role="img" aria-label="What the orchestrator does, and what it costs. It knows the full business flow, sends each command to the right service, waits for the replies, decides the next step, does the retries, decides when to compensate and keeps the progress of each saga. It does no business work itself. Measured: when the item had no stock, one query in the orchestrator database gave the state FAILED at ReserveInventory, no stock. When the orchestrator stopped after the charge, a new process continued from the saved state and sent the charge again, and there was 1 payment, not 2. When the orchestrator was down, 20 customers got 20 answers of 503 although all four services were healthy. So the orchestrator must be stateless, idempotent, highly available and able to scale out.">
+  <style>
+    text { font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", sans-serif; fill: #231c16; }
+    .m { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; }
+    .t { font-size: 17px; font-weight: 700; }
+    .c { font-size: 13.5px; fill: #4a4239; }
+    .k { font-size: 11.5px; font-weight: 700; letter-spacing: .07em; fill: #6d635a; }
+    .b { font-size: 14px; font-weight: 700; text-anchor: middle; }
+    .p { font-size: 12.5px; text-anchor: middle; }
+    .ln { font-size: 15px; font-weight: 700; }
+    .cd { font-size: 12px; fill: #efe7dd; }
+    .pulse { transform-box: fill-box; transform-origin: center; animation: pulse 1.8s ease-in-out infinite; }
+    .march { stroke-dasharray: 8 7; animation: march 1s linear infinite; }
+    .zz { animation: zz 2.4s ease-in-out infinite; }
+    @keyframes pulse { 50% { transform: scale(1.3); opacity: .4; } }
+    @keyframes march { to { stroke-dashoffset: -15; } }
+    @keyframes zz { 0%, 100% { opacity: .25; } 50% { opacity: 1; } }
+    @media (prefers-reduced-motion: reduce) { .pulse, .march, .zz { animation: none; } }
+  </style>
+  <defs>
+    <marker id="ink" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#231c16"/></marker>
+    <marker id="ok" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#2b7a4b"/></marker>
+    <marker id="bad" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#c0283a"/></marker>
+  </defs>
+  <rect width="1200" height="600" fill="#ffffff"/>
+  <text x="50" y="50" font-size="23" font-weight="700">The orchestrator: its job, and its price</text>
+
+  <rect x="50" y="84" width="420" height="486" rx="16" fill="#f0eaff" stroke="#6d3fd1" stroke-width="1.5"/>
+  <text x="74" y="114" class="k" style="fill:#4c2a9c">WHAT MOVED INTO THE ORCHESTRATOR</text>
+  <circle cx="83" cy="147" r="9" fill="#6d3fd1"/><path d="M79.22 147.18l2.6999999999999997 2.6999999999999997l4.95 -5.58" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><text x="102" y="152" font-size="14.5" style="fill:#4c2a9c">It knows the full business flow</text>
+  <circle cx="83" cy="185" r="9" fill="#6d3fd1"/><path d="M79.22 185.18l2.6999999999999997 2.6999999999999997l4.95 -5.58" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><text x="102" y="190" font-size="14.5" style="fill:#4c2a9c">It sends each command to the right service</text>
+  <circle cx="83" cy="223" r="9" fill="#6d3fd1"/><path d="M79.22 223.18l2.6999999999999997 2.6999999999999997l4.95 -5.58" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><text x="102" y="228" font-size="14.5" style="fill:#4c2a9c">It waits for the replies</text>
+  <circle cx="83" cy="261" r="9" fill="#6d3fd1"/><path d="M79.22 261.18l2.6999999999999997 2.6999999999999997l4.95 -5.58" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><text x="102" y="266" font-size="14.5" style="fill:#4c2a9c">It decides the next step</text>
+  <circle cx="83" cy="299" r="9" fill="#6d3fd1"/><path d="M79.22 299.18l2.6999999999999997 2.6999999999999997l4.95 -5.58" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><text x="102" y="304" font-size="14.5" style="fill:#4c2a9c">It does the retries</text>
+  <circle cx="83" cy="337" r="9" fill="#6d3fd1"/><path d="M79.22 337.18l2.6999999999999997 2.6999999999999997l4.95 -5.58" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><text x="102" y="342" font-size="14.5" style="fill:#4c2a9c">It decides when to compensate</text>
+  <circle cx="83" cy="375" r="9" fill="#6d3fd1"/><path d="M79.22 375.18l2.6999999999999997 2.6999999999999997l4.95 -5.58" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><text x="102" y="380" font-size="14.5" style="fill:#4c2a9c">It keeps the progress of each saga</text>
+  <text x="74" y="446" font-size="14.5" font-weight="700" style="fill:#4c2a9c">It does no business work itself.</text><text x="74" y="472" font-size="14" style="fill:#4c2a9c">It does not charge a card, and it does not</text>
+  <text x="74" y="494" font-size="14" style="fill:#4c2a9c">reserve stock. It coordinates the services</text>
+  <text x="74" y="516" font-size="14" style="fill:#4c2a9c">that do.</text>
+  <rect x="490" y="84" width="660" height="150" rx="16" fill="#e5f4ea" stroke="#2b7a4b" stroke-width="1.5"/>
+  <text x="514" y="114" class="k" style="fill:#1f5c38">MEASURED: ONE PLACE TO LOOK</text>
+  <text x="514" y="146" font-size="14.5" style="fill:#1f5c38">The item has no stock. One query in the orchestrator database gives:</text>
+  <rect x="514" y="162" width="612" height="46" rx="8" fill="#231c16"/><text x="534" y="190" class="m cd" font-size="14">FAILED at ReserveInventory: no stock</text>
+  <rect x="490" y="252" width="660" height="150" rx="16" fill="#fff4d6" stroke="#b97500" stroke-width="1.5"/>
+  <text x="514" y="282" class="k" style="fill:#7a5000">MEASURED: THE ORCHESTRATOR STOPS AFTER THE CHARGE</text><text x="514" y="312" font-size="14.5" style="fill:#7a5000">The saved state says "CreateOrder done". A new process starts from there,</text>
+  <text x="514" y="336" font-size="14.5" style="fill:#7a5000">and sends ChargePayment again. The charge is idempotent:</text>
+  <text x="514" y="372" font-size="15.5" font-weight="700" style="fill:#7a5000">payments 1, not 2. The saga ends as COMPLETED.</text>
+  <rect x="490" y="420" width="660" height="150" rx="16" fill="#fdeaec" stroke="#c0283a" stroke-width="1.5"/>
+  <text x="514" y="450" class="k" style="fill:#8f1c2a">MEASURED: THE ORCHESTRATOR IS DOWN, 20 CUSTOMERS</text>
+  <text x="514" y="486" font-size="20" font-weight="700" style="fill:#8f1c2a">20 x 503. No order, no payment.</text>
+  <text x="514" y="516" font-size="14" style="fill:#8f1c2a">All four services were healthy. Each checkout depends on this one component.</text>
+  <text x="514" y="538" font-size="14" style="fill:#8f1c2a">So it must be stateless, idempotent, highly available, and able to scale out.</text>
+</svg>

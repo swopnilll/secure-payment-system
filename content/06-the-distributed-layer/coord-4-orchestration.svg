@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600" role="img" aria-label="Design option B: orchestration. A central component, the orchestrator, knows the full business flow. It sends a command to a service, waits for the reply and decides the next step, as a conductor with the score. The orchestrator sends CreateOrder to the order service, ChargePayment to the payment service, ReserveInventory to the inventory service and ScheduleShipping to the shipping service. Each service does its local work, commits and replies done or failed. The services do not know each other. Measured: 4 commands, 4 replies, saga completed after 6 ms, and one query in one database shows where the order is.">
+  <style>
+    text { font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", sans-serif; fill: #231c16; }
+    .m { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; }
+    .t { font-size: 17px; font-weight: 700; }
+    .c { font-size: 13.5px; fill: #4a4239; }
+    .k { font-size: 11.5px; font-weight: 700; letter-spacing: .07em; fill: #6d635a; }
+    .b { font-size: 14px; font-weight: 700; text-anchor: middle; }
+    .p { font-size: 12.5px; text-anchor: middle; }
+    .ln { font-size: 15px; font-weight: 700; }
+    .cd { font-size: 12px; fill: #efe7dd; }
+    .pulse { transform-box: fill-box; transform-origin: center; animation: pulse 1.8s ease-in-out infinite; }
+    .march { stroke-dasharray: 8 7; animation: march 1s linear infinite; }
+    .zz { animation: zz 2.4s ease-in-out infinite; }
+    @keyframes pulse { 50% { transform: scale(1.3); opacity: .4; } }
+    @keyframes march { to { stroke-dashoffset: -15; } }
+    @keyframes zz { 0%, 100% { opacity: .25; } 50% { opacity: 1; } }
+    @media (prefers-reduced-motion: reduce) { .pulse, .march, .zz { animation: none; } }
+  </style>
+  <defs>
+    <marker id="ink" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#231c16"/></marker>
+    <marker id="ok" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#2b7a4b"/></marker>
+    <marker id="bad" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#c0283a"/></marker>
+  </defs>
+  <rect width="1200" height="600" fill="#ffffff"/>
+  <text x="50" y="50" font-size="23" font-weight="700">Option B: orchestration</text>
+
+  <rect x="50" y="78" width="1100" height="76" rx="16" fill="#f0eaff" stroke="#6d3fd1" stroke-width="1.5"/>
+  <text x="74" y="110" font-size="15" style="fill:#4c2a9c">A central component, the orchestrator, knows the full business flow. It sends a command to a service,</text>
+  <text x="74" y="134" font-size="15" style="fill:#4c2a9c">waits for the reply, and decides the next step. As a conductor does: one person has the score.</text>
+  <g opacity="1"><circle cx="76" cy="307" r="5" fill="#231c16"/><path d="M68 326a8 9 0 0 1 16 0z" fill="#231c16"/></g><text x="76" y="350" class="p">customer</text><path d="M92 314L124 314" stroke="#231c16" stroke-width="2" fill="none" marker-end="url(#ink)" />
+  <rect x="130" y="176" width="230" height="284" rx="14" fill="#f0eaff" stroke="#6d3fd1" stroke-width="2"/>
+  <text x="245" y="208" font-size="17" font-weight="700" text-anchor="middle" style="fill:#4c2a9c">Orchestrator</text>
+  <text x="245" y="228" font-size="12.5" text-anchor="middle" style="fill:#4c2a9c">the workflow of the saga</text>
+  <rect x="152" y="250" width="186" height="34" rx="7" fill="#ffffff" stroke="#6d3fd1" stroke-width="1.3"/><circle cx="170" cy="267" r="10" fill="#6d3fd1"/><text x="170" y="271" font-size="11.5" font-weight="700" text-anchor="middle" style="fill:#ffffff">1</text><text x="190" y="272" class="m" font-size="12.5" style="fill:#4c2a9c">CreateOrder</text>
+  <rect x="700" y="176" width="200" height="56" rx="10" fill="#e6f1fb" stroke="#1668b8" stroke-width="1.8"/><text x="800" y="209" font-size="14" font-weight="700" text-anchor="middle" style="fill:#0f4c8a">Order service</text>
+  <path d="M920 190v24a20 7 0 0 0 40 0v-24" fill="#e6f1fb" stroke="#1668b8" stroke-width="1.8"/><ellipse cx="940" cy="190" rx="20" ry="7" fill="#ffffff" stroke="#1668b8" stroke-width="1.8"/><circle cx="958" cy="218" r="8" fill="#2b7a4b"/><path d="M954.64 218.16l2.4 2.4l4.4 -4.96" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M364 194H694" stroke="#6d3fd1" stroke-width="2" marker-end="url(#ink)"/><text x="530" y="188" class="m" font-size="12.5" font-weight="700" text-anchor="middle" style="fill:#4c2a9c">1. CreateOrder</text>
+  <path d="M696 216H370" stroke="#2b7a4b" stroke-width="2" stroke-dasharray="6 5" marker-end="url(#ok)"/><text x="530" y="232" font-size="12" text-anchor="middle" style="fill:#1f5c38">done, or failed</text>
+  <rect x="152" y="296" width="186" height="34" rx="7" fill="#ffffff" stroke="#6d3fd1" stroke-width="1.3"/><circle cx="170" cy="313" r="10" fill="#6d3fd1"/><text x="170" y="317" font-size="11.5" font-weight="700" text-anchor="middle" style="fill:#ffffff">2</text><text x="190" y="318" class="m" font-size="12.5" style="fill:#4c2a9c">ChargePayment</text>
+  <rect x="700" y="248" width="200" height="56" rx="10" fill="#e6f1fb" stroke="#1668b8" stroke-width="1.8"/><text x="800" y="281" font-size="14" font-weight="700" text-anchor="middle" style="fill:#0f4c8a">Payment service</text>
+  <path d="M920 262v24a20 7 0 0 0 40 0v-24" fill="#e6f1fb" stroke="#1668b8" stroke-width="1.8"/><ellipse cx="940" cy="262" rx="20" ry="7" fill="#ffffff" stroke="#1668b8" stroke-width="1.8"/><circle cx="958" cy="290" r="8" fill="#2b7a4b"/><path d="M954.64 290.16l2.4 2.4l4.4 -4.96" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M364 266H694" stroke="#6d3fd1" stroke-width="2" marker-end="url(#ink)"/><text x="530" y="260" class="m" font-size="12.5" font-weight="700" text-anchor="middle" style="fill:#4c2a9c">2. ChargePayment</text>
+  <path d="M696 288H370" stroke="#2b7a4b" stroke-width="2" stroke-dasharray="6 5" marker-end="url(#ok)"/><text x="530" y="304" font-size="12" text-anchor="middle" style="fill:#1f5c38">done, or failed</text>
+  <rect x="152" y="342" width="186" height="34" rx="7" fill="#ffffff" stroke="#6d3fd1" stroke-width="1.3"/><circle cx="170" cy="359" r="10" fill="#6d3fd1"/><text x="170" y="363" font-size="11.5" font-weight="700" text-anchor="middle" style="fill:#ffffff">3</text><text x="190" y="364" class="m" font-size="12.5" style="fill:#4c2a9c">ReserveInventory</text>
+  <rect x="700" y="320" width="200" height="56" rx="10" fill="#e6f1fb" stroke="#1668b8" stroke-width="1.8"/><text x="800" y="353" font-size="14" font-weight="700" text-anchor="middle" style="fill:#0f4c8a">Inventory service</text>
+  <path d="M920 334v24a20 7 0 0 0 40 0v-24" fill="#e6f1fb" stroke="#1668b8" stroke-width="1.8"/><ellipse cx="940" cy="334" rx="20" ry="7" fill="#ffffff" stroke="#1668b8" stroke-width="1.8"/><circle cx="958" cy="362" r="8" fill="#2b7a4b"/><path d="M954.64 362.16l2.4 2.4l4.4 -4.96" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M364 338H694" stroke="#6d3fd1" stroke-width="2" marker-end="url(#ink)"/><text x="530" y="332" class="m" font-size="12.5" font-weight="700" text-anchor="middle" style="fill:#4c2a9c">3. ReserveInventory</text>
+  <path d="M696 360H370" stroke="#2b7a4b" stroke-width="2" stroke-dasharray="6 5" marker-end="url(#ok)"/><text x="530" y="376" font-size="12" text-anchor="middle" style="fill:#1f5c38">done, or failed</text>
+  <rect x="152" y="388" width="186" height="34" rx="7" fill="#ffffff" stroke="#6d3fd1" stroke-width="1.3"/><circle cx="170" cy="405" r="10" fill="#6d3fd1"/><text x="170" y="409" font-size="11.5" font-weight="700" text-anchor="middle" style="fill:#ffffff">4</text><text x="190" y="410" class="m" font-size="12.5" style="fill:#4c2a9c">ScheduleShipping</text>
+  <rect x="700" y="392" width="200" height="56" rx="10" fill="#e6f1fb" stroke="#1668b8" stroke-width="1.8"/><text x="800" y="425" font-size="14" font-weight="700" text-anchor="middle" style="fill:#0f4c8a">Shipping service</text>
+  <path d="M920 406v24a20 7 0 0 0 40 0v-24" fill="#e6f1fb" stroke="#1668b8" stroke-width="1.8"/><ellipse cx="940" cy="406" rx="20" ry="7" fill="#ffffff" stroke="#1668b8" stroke-width="1.8"/><circle cx="958" cy="434" r="8" fill="#2b7a4b"/><path d="M954.64 434.16l2.4 2.4l4.4 -4.96" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M364 410H694" stroke="#6d3fd1" stroke-width="2" marker-end="url(#ink)"/><text x="530" y="404" class="m" font-size="12.5" font-weight="700" text-anchor="middle" style="fill:#4c2a9c">4. ScheduleShipping</text>
+  <path d="M696 432H370" stroke="#2b7a4b" stroke-width="2" stroke-dasharray="6 5" marker-end="url(#ok)"/><text x="530" y="448" font-size="12" text-anchor="middle" style="fill:#1f5c38">done, or failed</text>
+  <text x="1000" y="200" font-size="13" style="fill:#6d635a">does the local</text><text x="1000" y="218" font-size="13" style="fill:#6d635a">work, commits,</text><text x="1000" y="236" font-size="13" style="fill:#6d635a">and replies</text>
+  <rect x="50" y="484" width="540" height="86" rx="16" fill="#ffffff" stroke="#d5cec2" stroke-width="1.5"/>
+  <text x="74" y="512" class="k">THE SERVICES DO NOT KNOW EACH OTHER</text><text x="74" y="536" font-size="13.5">The order service does not know that a payment service exists.</text>
+  <text x="74" y="556" font-size="13.5">Each one does the command that it gets, and returns the result.</text>
+  <rect x="610" y="484" width="540" height="86" rx="16" fill="#f0eaff" stroke="#6d3fd1" stroke-width="1.5"/>
+  <text x="634" y="512" class="k" style="fill:#4c2a9c">MEASURED, ONE CHECKOUT</text><text x="634" y="536" font-size="13.5" style="fill:#4c2a9c">4 commands, 4 replies, saga COMPLETED after 6 ms.</text>
+  <text x="634" y="556" font-size="13.5" style="fill:#4c2a9c">Where is the order? One query, in one database.</text>
+</svg>
