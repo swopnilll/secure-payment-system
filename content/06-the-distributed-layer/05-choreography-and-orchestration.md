@@ -420,4 +420,4 @@ Now you know two ways to build a saga. One question is left: which one do
 teams really select in production? And what vocabulary do architects use
 when they talk about these systems?
 
-That is the next lesson.
+That is [the next lesson](/learn/the-distributed-layer/saga-vocabulary-and-verdict).

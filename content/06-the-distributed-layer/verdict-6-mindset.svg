@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600" role="img" aria-label="The mindset of an architect, in five points. Good architecture is not about patterns, it is about decisions. One: start with the business result. What happens if this transaction fails, and how much inconsistency is acceptable? Two: accept the distributed reality. Delays, partial failures, duplicate messages and retries are normal. Three: choose by trade-offs. No architecture is perfect. Four: design for recovery. Make the recovery predictable, reliable and automatic. Five: make it operable. If nobody can monitor, debug and support it at 3 in the morning, it is not ready for production. An architect does not remove complexity. An architect manages it with clarity and foresight.">
+  <style>
+    text { font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", sans-serif; fill: #231c16; }
+    .m { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; }
+    .t { font-size: 17px; font-weight: 700; }
+    .c { font-size: 13.5px; fill: #4a4239; }
+    .k { font-size: 11.5px; font-weight: 700; letter-spacing: .07em; fill: #6d635a; }
+    .b { font-size: 14px; font-weight: 700; text-anchor: middle; }
+    .p { font-size: 12.5px; text-anchor: middle; }
+    .ln { font-size: 15px; font-weight: 700; }
+    .cd { font-size: 12px; fill: #efe7dd; }
+    .pulse { transform-box: fill-box; transform-origin: center; animation: pulse 1.8s ease-in-out infinite; }
+    .march { stroke-dasharray: 8 7; animation: march 1s linear infinite; }
+    .zz { animation: zz 2.4s ease-in-out infinite; }
+    @keyframes pulse { 50% { transform: scale(1.3); opacity: .4; } }
+    @keyframes march { to { stroke-dashoffset: -15; } }
+    @keyframes zz { 0%, 100% { opacity: .25; } 50% { opacity: 1; } }
+    @media (prefers-reduced-motion: reduce) { .pulse, .march, .zz { animation: none; } }
+  </style>
+  <defs>
+    <marker id="ink" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#231c16"/></marker>
+    <marker id="ok" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#2b7a4b"/></marker>
+    <marker id="bad" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#c0283a"/></marker>
+  </defs>
+  <rect width="1200" height="600" fill="#ffffff"/>
+  <text x="50" y="50" font-size="23" font-weight="700">The mindset of an architect</text>
+
+  <text x="50" y="96" font-size="16" style="fill:#6d635a">Good architecture is not about patterns. It is about decisions.</text>
+  <rect x="50" y="120" width="208" height="290" rx="16" fill="#e5f4ea" stroke="#2b7a4b" stroke-width="1.5"/>
+  <circle cx="84" cy="156" r="16" fill="#2b7a4b"/><text x="84" y="161" class="b" style="fill:#ffffff">1</text><text x="70" y="204" font-size="15.5" font-weight="700" style="fill:#1f5c38">Start with the</text><text x="70" y="225" font-size="15.5" font-weight="700" style="fill:#1f5c38">business result</text>
+  <text x="70" y="264" font-size="13" style="fill:#1f5c38">What happens if this</text>
+  <text x="70" y="287" font-size="13" style="fill:#1f5c38">transaction fails? How</text>
+  <text x="70" y="310" font-size="13" style="fill:#1f5c38">much inconsistency is</text>
+  <text x="70" y="333" font-size="13" style="fill:#1f5c38">acceptable? Technology</text>
+  <text x="70" y="356" font-size="13" style="fill:#1f5c38">serves the answers.</text>
+  <rect x="273" y="120" width="208" height="290" rx="16" fill="#e6f1fb" stroke="#1668b8" stroke-width="1.5"/>
+  <circle cx="307" cy="156" r="16" fill="#1668b8"/><text x="307" y="161" class="b" style="fill:#ffffff">2</text><text x="293" y="204" font-size="15.5" font-weight="700" style="fill:#0f4c8a">Accept the</text><text x="293" y="225" font-size="15.5" font-weight="700" style="fill:#0f4c8a">distributed reality</text>
+  <text x="293" y="264" font-size="13" style="fill:#0f4c8a">Delays, partial failures,</text>
+  <text x="293" y="287" font-size="13" style="fill:#0f4c8a">duplicate messages and</text>
+  <text x="293" y="310" font-size="13" style="fill:#0f4c8a">retries are not rare</text>
+  <text x="293" y="333" font-size="13" style="fill:#0f4c8a">cases. They are normal.</text>
+  <rect x="496" y="120" width="208" height="290" rx="16" fill="#fdeaec" stroke="#c0283a" stroke-width="1.5"/>
+  <circle cx="530" cy="156" r="16" fill="#c0283a"/><text x="530" y="161" class="b" style="fill:#ffffff">3</text><text x="516" y="204" font-size="15.5" font-weight="700" style="fill:#8f1c2a">Choose by</text><text x="516" y="225" font-size="15.5" font-weight="700" style="fill:#8f1c2a">trade-offs</text>
+  <text x="516" y="264" font-size="13" style="fill:#8f1c2a">No architecture is</text>
+  <text x="516" y="287" font-size="13" style="fill:#8f1c2a">perfect. Each decision</text>
+  <text x="516" y="310" font-size="13" style="fill:#8f1c2a">makes one thing better</text>
+  <text x="516" y="333" font-size="13" style="fill:#8f1c2a">and a different thing</text>
+  <text x="516" y="356" font-size="13" style="fill:#8f1c2a">harder.</text>
+  <rect x="719" y="120" width="208" height="290" rx="16" fill="#fff4d6" stroke="#b97500" stroke-width="1.5"/>
+  <circle cx="753" cy="156" r="16" fill="#b97500"/><text x="753" y="161" class="b" style="fill:#ffffff">4</text><text x="739" y="204" font-size="15.5" font-weight="700" style="fill:#7a5000">Design for</text><text x="739" y="225" font-size="15.5" font-weight="700" style="fill:#7a5000">recovery</text>
+  <text x="739" y="264" font-size="13" style="fill:#7a5000">You cannot prevent each</text>
+  <text x="739" y="287" font-size="13" style="fill:#7a5000">failure. Make recovery</text>
+  <text x="739" y="310" font-size="13" style="fill:#7a5000">predictable, reliable</text>
+  <text x="739" y="333" font-size="13" style="fill:#7a5000">and automatic.</text>
+  <rect x="942" y="120" width="208" height="290" rx="16" fill="#f0eaff" stroke="#6d3fd1" stroke-width="1.5"/>
+  <circle cx="976" cy="156" r="16" fill="#6d3fd1"/><text x="976" y="161" class="b" style="fill:#ffffff">5</text><text x="962" y="204" font-size="15.5" font-weight="700" style="fill:#4c2a9c">Make it</text><text x="962" y="225" font-size="15.5" font-weight="700" style="fill:#4c2a9c">operable</text>
+  <text x="962" y="264" font-size="13" style="fill:#4c2a9c">If nobody can monitor</text>
+  <text x="962" y="287" font-size="13" style="fill:#4c2a9c">it, debug it and support</text>
+  <text x="962" y="310" font-size="13" style="fill:#4c2a9c">it at 3 in the morning,</text>
+  <text x="962" y="333" font-size="13" style="fill:#4c2a9c">it is not ready for</text>
+  <text x="962" y="356" font-size="13" style="fill:#4c2a9c">production.</text>
+  <rect x="50" y="430" width="1100" height="140" rx="16" fill="#ffffff" stroke="#d5cec2" stroke-width="1.5"/>
+  <text x="74" y="460" class="k">WHAT AN ARCHITECT DOES</text>
+  <text x="74" y="500" font-size="23" font-weight="700">An architect does not remove complexity.</text>
+  <text x="74" y="532" font-size="23" font-weight="700">An architect manages it, with clarity and foresight.</text>
+  <text x="790" y="494" font-size="14" style="fill:#6d635a">Saga, outbox, CQRS, event sourcing:</text><text x="790" y="516" font-size="14" style="fill:#6d635a">all of them are tools. The skill is</text><text x="790" y="538" font-size="14" style="fill:#6d635a">to know when to use one, and why.</text>
+</svg>

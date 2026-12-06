@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600" role="img" aria-label="Saga state, retry and timeout, measured. A saga has a state: in progress, then completed, or compensating and then failed. Four tests. A temporary failure: the provider failed 2 times and then worked, and the saga was completed after 180 ms with 1 payment. No time limit: the provider never answered and the saga was still in progress after 2,001 ms. A time limit of 300 ms and 3 tries: the saga moved to compensating after 1,061 ms. A timeout is not a no: the provider needed 400 ms and worked, so all 3 tries had a timeout but the provider did the work 3 times. Because the charge was idempotent there was 1 payment. Retries need a limit, a time limit and idempotency.">
+  <style>
+    text { font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", sans-serif; fill: #231c16; }
+    .m { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; }
+    .t { font-size: 17px; font-weight: 700; }
+    .c { font-size: 13.5px; fill: #4a4239; }
+    .k { font-size: 11.5px; font-weight: 700; letter-spacing: .07em; fill: #6d635a; }
+    .b { font-size: 14px; font-weight: 700; text-anchor: middle; }
+    .p { font-size: 12.5px; text-anchor: middle; }
+    .ln { font-size: 15px; font-weight: 700; }
+    .cd { font-size: 12px; fill: #efe7dd; }
+    .pulse { transform-box: fill-box; transform-origin: center; animation: pulse 1.8s ease-in-out infinite; }
+    .march { stroke-dasharray: 8 7; animation: march 1s linear infinite; }
+    .zz { animation: zz 2.4s ease-in-out infinite; }
+    @keyframes pulse { 50% { transform: scale(1.3); opacity: .4; } }
+    @keyframes march { to { stroke-dashoffset: -15; } }
+    @keyframes zz { 0%, 100% { opacity: .25; } 50% { opacity: 1; } }
+    @media (prefers-reduced-motion: reduce) { .pulse, .march, .zz { animation: none; } }
+  </style>
+  <defs>
+    <marker id="ink" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#231c16"/></marker>
+    <marker id="ok" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#2b7a4b"/></marker>
+    <marker id="bad" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#c0283a"/></marker>
+  </defs>
+  <rect width="1200" height="600" fill="#ffffff"/>
+  <text x="50" y="50" font-size="23" font-weight="700">State, retry and timeout</text>
+
+  <rect x="50" y="84" width="1100" height="92" rx="16" fill="#ffffff" stroke="#d5cec2" stroke-width="1.5"/>
+  <text x="74" y="114" class="k">SAGA STATE: WHERE IS THIS SAGA NOW?</text>
+  <rect x="74" y="130" width="130" height="30" rx="15" fill="#e6f1fb" stroke="#1668b8" stroke-width="1.5"/><text x="139" y="150" class="m" font-size="12.5" font-weight="700" text-anchor="middle" style="fill:#0f4c8a">IN_PROGRESS</text><path d="M208 145L246 145" stroke="#231c16" stroke-width="2" fill="none" marker-end="url(#ink)" />
+  <rect x="252" y="130" width="120" height="30" rx="15" fill="#e5f4ea" stroke="#2b7a4b" stroke-width="1.5"/><text x="312" y="150" class="m" font-size="12.5" font-weight="700" text-anchor="middle" style="fill:#1f5c38">COMPLETED</text><text x="400" y="150" font-size="13.5" style="fill:#6d635a">or</text><rect x="430" y="130" width="140" height="30" rx="15" fill="#fff4d6" stroke="#b97500" stroke-width="1.5"/><text x="500" y="150" class="m" font-size="12.5" font-weight="700" text-anchor="middle" style="fill:#7a5000">COMPENSATING</text><path d="M574 145L612 145" stroke="#231c16" stroke-width="2" fill="none" marker-end="url(#ink)" />
+  <rect x="618" y="130" width="90" height="30" rx="15" fill="#fdeaec" stroke="#c0283a" stroke-width="1.5"/><text x="663" y="150" class="m" font-size="12.5" font-weight="700" text-anchor="middle" style="fill:#8f1c2a">FAILED</text><text x="740" y="150" font-size="13.5">With no saved state, there is no recovery.</text>
+  <rect x="50" y="194" width="263" height="290" rx="16" fill="#e5f4ea" stroke="#2b7a4b" stroke-width="1.5"/>
+  <text x="68" y="222" class="k" style="fill:#1f5c38">A TEMPORARY FAILURE</text><text x="68" y="248" font-size="13" style="fill:#1f5c38">Fails 2 times, then works</text>
+  <rect x="68" y="262" width="227" height="80" rx="8" fill="#231c16"/><text x="84" y="288" class="m cd" xml:space="preserve">try 1: 503</text><text x="84" y="308" class="m cd" xml:space="preserve">try 2: 503</text><text x="84" y="328" class="m cd" xml:space="preserve">try 3: ok</text>
+  <text x="68" y="372" font-size="11.5" style="fill:#1f5c38">state:</text><text x="68" y="394" class="m" font-size="13" font-weight="700" style="fill:#1f5c38">COMPLETED after 180 ms</text><text x="68" y="430" font-size="13.5" font-weight="700" style="fill:#1f5c38">A retry repairs it. Payments: 1.</text>
+  <rect x="329" y="194" width="263" height="290" rx="16" fill="#fdeaec" stroke="#c0283a" stroke-width="1.5"/>
+  <text x="347" y="222" class="k" style="fill:#8f1c2a">NO TIME LIMIT</text><text x="347" y="248" font-size="13" style="fill:#8f1c2a">Never answers</text>
+  <rect x="347" y="262" width="227" height="80" rx="8" fill="#231c16"/><text x="363" y="288" class="m cd" xml:space="preserve">try 1: ...</text><text x="363" y="308" class="m cd" xml:space="preserve"></text><text x="363" y="328" class="m cd" xml:space="preserve"></text>
+  <text x="347" y="372" font-size="11.5" style="fill:#8f1c2a">state:</text><text x="347" y="394" class="m" font-size="13" font-weight="700" style="fill:#8f1c2a">IN_PROGRESS after 2,001 ms</text><text x="347" y="430" font-size="13.5" font-weight="700" style="fill:#8f1c2a">The saga is stuck. Nothing</text>
+  <text x="347" y="450" font-size="13.5" font-weight="700" style="fill:#8f1c2a">decides.</text>
+  <rect x="608" y="194" width="263" height="290" rx="16" fill="#fff4d6" stroke="#b97500" stroke-width="1.5"/>
+  <text x="626" y="222" class="k" style="fill:#7a5000">A TIME LIMIT OF 300 MS</text><text x="626" y="248" font-size="13" style="fill:#7a5000">Never answers</text>
+  <rect x="626" y="262" width="227" height="80" rx="8" fill="#231c16"/><text x="642" y="288" class="m cd" xml:space="preserve">try 1: timeout</text><text x="642" y="308" class="m cd" xml:space="preserve">try 2: timeout</text><text x="642" y="328" class="m cd" xml:space="preserve">try 3: timeout</text>
+  <text x="626" y="372" font-size="11.5" style="fill:#7a5000">state:</text><text x="626" y="394" class="m" font-size="13" font-weight="700" style="fill:#7a5000">COMPENSATING after 1,061 ms</text><text x="626" y="430" font-size="13.5" font-weight="700" style="fill:#7a5000">The saga stops waiting, and</text>
+  <text x="626" y="450" font-size="13.5" font-weight="700" style="fill:#7a5000">decides.</text>
+  <rect x="887" y="194" width="263" height="290" rx="16" fill="#f0eaff" stroke="#6d3fd1" stroke-width="1.5"/>
+  <text x="905" y="222" class="k" style="fill:#4c2a9c">A TIMEOUT IS NOT A "NO"</text><text x="905" y="248" font-size="13" style="fill:#4c2a9c">Needs 400 ms, and works</text>
+  <rect x="905" y="262" width="227" height="80" rx="8" fill="#231c16"/><text x="921" y="288" class="m cd" xml:space="preserve">try 1: timeout</text><text x="921" y="308" class="m cd" xml:space="preserve">try 2: timeout</text><text x="921" y="328" class="m cd" xml:space="preserve">try 3: timeout</text>
+  <text x="905" y="372" font-size="11.5" style="fill:#4c2a9c">state:</text><text x="905" y="394" class="m" font-size="13" font-weight="700" style="fill:#4c2a9c">COMPENSATING</text><text x="905" y="430" font-size="13.5" font-weight="700" style="fill:#4c2a9c">But the provider did the work 3</text>
+  <text x="905" y="450" font-size="13.5" font-weight="700" style="fill:#4c2a9c">times.</text>
+  <rect x="50" y="500" width="1100" height="70" rx="16" fill="#ffffff" stroke="#d5cec2" stroke-width="1.5"/>
+  <text x="74" y="530" font-size="15" font-weight="700">Retries need a limit, a time limit, and idempotency. These three are always used together.</text>
+  <text x="74" y="553" font-size="13.5" style="fill:#6d635a">In the last test, the charge was idempotent: 3 calls arrived, and there was 1 payment. Without that, the customer pays 3 times.</text>
+</svg>

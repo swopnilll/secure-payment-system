@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600" role="img" aria-label="The outbox pattern, measured. Commit then publish: the order is written to the database and then the event is published, as two writes to two systems. If the process stops between them the event is gone. With 100 orders and a stop for 1 order in 10, there were 100 orders and 90 payments, and 10 orders will never be charged. The outbox pattern: the order and the event are written in one local transaction and a relay publishes each event. With the same orders and the same stops there were 100 orders and 100 payments. The relay sent 10 events late and lost none. The outbox sends each event at least one time, not exactly one time, so the receiver must be idempotent.">
+  <style>
+    text { font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", sans-serif; fill: #231c16; }
+    .m { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; }
+    .t { font-size: 17px; font-weight: 700; }
+    .c { font-size: 13.5px; fill: #4a4239; }
+    .k { font-size: 11.5px; font-weight: 700; letter-spacing: .07em; fill: #6d635a; }
+    .b { font-size: 14px; font-weight: 700; text-anchor: middle; }
+    .p { font-size: 12.5px; text-anchor: middle; }
+    .ln { font-size: 15px; font-weight: 700; }
+    .cd { font-size: 12px; fill: #efe7dd; }
+    .pulse { transform-box: fill-box; transform-origin: center; animation: pulse 1.8s ease-in-out infinite; }
+    .march { stroke-dasharray: 8 7; animation: march 1s linear infinite; }
+    .zz { animation: zz 2.4s ease-in-out infinite; }
+    @keyframes pulse { 50% { transform: scale(1.3); opacity: .4; } }
+    @keyframes march { to { stroke-dashoffset: -15; } }
+    @keyframes zz { 0%, 100% { opacity: .25; } 50% { opacity: 1; } }
+    @media (prefers-reduced-motion: reduce) { .pulse, .march, .zz { animation: none; } }
+  </style>
+  <defs>
+    <marker id="ink" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#231c16"/></marker>
+    <marker id="ok" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#2b7a4b"/></marker>
+    <marker id="bad" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#c0283a"/></marker>
+  </defs>
+  <rect width="1200" height="600" fill="#ffffff"/>
+  <text x="50" y="50" font-size="23" font-weight="700">The outbox: do not lose the event</text>
+
+  <rect x="50" y="84" width="540" height="372" rx="16" fill="#fdeaec" stroke="#c0283a" stroke-width="1.5"/>
+  <text x="74" y="114" class="k" style="fill:#8f1c2a">COMMIT, THEN PUBLISH</text>
+  <rect x="74" y="130" width="492" height="80" rx="8" fill="#231c16"/><text x="90" y="156" class="m cd" xml:space="preserve">await db.query('INSERT INTO orders ...');</text><text x="90" y="176" class="m cd" xml:space="preserve">// the process stops here</text><text x="90" y="196" class="m cd" xml:space="preserve">await events.publish('OrderCreated', order);</text>
+  <path d="M74 172H566" stroke="#c0283a" stroke-width="1.5" stroke-dasharray="5 4" opacity=".0"/><text x="74" y="242" font-size="14.5" style="fill:#8f1c2a">Two writes, to two systems. Nothing makes them one unit.</text>
+  <text x="74" y="266" font-size="14.5" style="fill:#8f1c2a">If the process stops between them, the event is gone.</text>
+  <text x="74" y="312" class="k" style="fill:#8f1c2a">MEASURED: 100 ORDERS, A STOP FOR 1 IN 10</text>
+  <text x="74" y="352" font-size="26" font-weight="700" style="fill:#8f1c2a">orders 100, payments 90</text>
+  <text x="74" y="386" font-size="14.5" style="fill:#8f1c2a">10 orders will never be charged.</text>
+  <text x="74" y="410" font-size="14.5" style="fill:#8f1c2a">No event exists that a retry can send.</text>
+  <rect x="610" y="84" width="540" height="372" rx="16" fill="#e5f4ea" stroke="#2b7a4b" stroke-width="1.5"/>
+  <text x="634" y="114" class="k" style="fill:#1f5c38">THE OUTBOX PATTERN</text>
+  <rect x="634" y="130" width="492" height="100" rx="8" fill="#231c16"/><text x="650" y="156" class="m cd" xml:space="preserve">BEGIN;</text><text x="650" y="176" class="m cd" xml:space="preserve">  INSERT INTO orders ...;</text><text x="650" y="196" class="m cd" xml:space="preserve">  INSERT INTO outbox ('OrderCreated', ...);</text><text x="650" y="216" class="m cd" xml:space="preserve">COMMIT;</text>
+  <text x="634" y="262" font-size="14.5" style="fill:#1f5c38">The order and the event are one local transaction.</text>
+  <text x="634" y="286" font-size="14.5" style="fill:#1f5c38">A relay reads the outbox and publishes each event.</text>
+  <text x="634" y="324" class="k" style="fill:#1f5c38">MEASURED: THE SAME 100 ORDERS, THE SAME STOPS</text>
+  <text x="634" y="364" font-size="26" font-weight="700" style="fill:#1f5c38">orders 100, payments 100</text>
+  <text x="634" y="398" font-size="14.5" style="fill:#1f5c38">The relay sent 10 events late, on its next run. Lost: 0.</text>
+  <text x="634" y="422" font-size="14.5" style="fill:#1f5c38">All 100 events sent one more time: payments 100.</text>
+  <rect x="50" y="474" width="1100" height="96" rx="16" fill="#ffffff" stroke="#d5cec2" stroke-width="1.5"/>
+  <text x="74" y="504" class="k">WHAT THE OUTBOX GIVES, AND WHAT IT NEEDS</text>
+  <text x="74" y="534" font-size="15" font-weight="700">It gives: each event is sent at least one time. It does not give: exactly one time.</text>
+  <text x="74" y="556" font-size="14" style="fill:#6d635a">So the receiver must be idempotent. The outbox and idempotency are always used together.</text>
+</svg>

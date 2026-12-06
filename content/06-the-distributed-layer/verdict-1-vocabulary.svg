@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600" role="img" aria-label="The vocabulary of sagas, twelve terms. Saga: one business operation as a sequence of local transactions. Local transaction: a transaction in one service and its own database, with the full ACID guarantees. Event: a message that says this happened. Command: a message that says do this. Choreography: no central coordinator, services publish events and others react. Orchestration: a central component knows the flow, sends commands and decides the next step. Compensating transaction: a new operation that reverses the business effect of a committed step. Saga state: where one saga is now. Idempotency: to do the same operation again gives the same final result. Outbox pattern: write the data and the event in one local transaction. Retry: do the operation again after a temporary failure, with a limit. Timeout: the time limit for an answer.">
+  <style>
+    text { font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", sans-serif; fill: #231c16; }
+    .m { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; }
+    .t { font-size: 17px; font-weight: 700; }
+    .c { font-size: 13.5px; fill: #4a4239; }
+    .k { font-size: 11.5px; font-weight: 700; letter-spacing: .07em; fill: #6d635a; }
+    .b { font-size: 14px; font-weight: 700; text-anchor: middle; }
+    .p { font-size: 12.5px; text-anchor: middle; }
+    .ln { font-size: 15px; font-weight: 700; }
+    .cd { font-size: 12px; fill: #efe7dd; }
+    .pulse { transform-box: fill-box; transform-origin: center; animation: pulse 1.8s ease-in-out infinite; }
+    .march { stroke-dasharray: 8 7; animation: march 1s linear infinite; }
+    .zz { animation: zz 2.4s ease-in-out infinite; }
+    @keyframes pulse { 50% { transform: scale(1.3); opacity: .4; } }
+    @keyframes march { to { stroke-dashoffset: -15; } }
+    @keyframes zz { 0%, 100% { opacity: .25; } 50% { opacity: 1; } }
+    @media (prefers-reduced-motion: reduce) { .pulse, .march, .zz { animation: none; } }
+  </style>
+  <defs>
+    <marker id="ink" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#231c16"/></marker>
+    <marker id="ok" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#2b7a4b"/></marker>
+    <marker id="bad" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#c0283a"/></marker>
+  </defs>
+  <rect width="1200" height="600" fill="#ffffff"/>
+  <text x="50" y="50" font-size="23" font-weight="700">The vocabulary of an architect</text>
+
+  <rect x="50" y="84" width="263" height="150" rx="14" fill="#ffffff" stroke="#d5cec2" stroke-width="1.5"/><rect x="50" y="84" width="263" height="44" rx="14" fill="#e5f4ea"/><rect x="50" y="112" width="263" height="16" fill="#e5f4ea"/><rect x="50" y="84" width="263" height="150" rx="14" fill="none" stroke="#2b7a4b" stroke-width="1.5"/>
+  <text x="68" y="113" font-size="15.5" font-weight="700" style="fill:#1f5c38">Saga</text>
+  <text x="68" y="156" font-size="13">One business operation as a</text>
+  <text x="68" y="177" font-size="13">sequence of local transactions.</text>
+  <text x="68" y="198" font-size="13">Each step commits its own work.</text>
+  <rect x="329" y="84" width="263" height="150" rx="14" fill="#ffffff" stroke="#d5cec2" stroke-width="1.5"/><rect x="329" y="84" width="263" height="44" rx="14" fill="#e5f4ea"/><rect x="329" y="112" width="263" height="16" fill="#e5f4ea"/><rect x="329" y="84" width="263" height="150" rx="14" fill="none" stroke="#2b7a4b" stroke-width="1.5"/>
+  <text x="347" y="113" font-size="15.5" font-weight="700" style="fill:#1f5c38">Local transaction</text>
+  <text x="347" y="156" font-size="13">A transaction in one service and</text>
+  <text x="347" y="177" font-size="13">its own database. It has the full</text>
+  <text x="347" y="198" font-size="13">ACID guarantees.</text>
+  <rect x="608" y="84" width="263" height="150" rx="14" fill="#ffffff" stroke="#d5cec2" stroke-width="1.5"/><rect x="608" y="84" width="263" height="44" rx="14" fill="#fff4d6"/><rect x="608" y="112" width="263" height="16" fill="#fff4d6"/><rect x="608" y="84" width="263" height="150" rx="14" fill="none" stroke="#b97500" stroke-width="1.5"/>
+  <text x="626" y="113" font-size="15.5" font-weight="700" style="fill:#7a5000">Event</text>
+  <text x="626" y="156" font-size="13">A message that says: this</text>
+  <text x="626" y="177" font-size="13">happened. It is a fact. It tells</text>
+  <text x="626" y="198" font-size="13">nobody what to do.</text>
+  <rect x="887" y="84" width="263" height="150" rx="14" fill="#ffffff" stroke="#d5cec2" stroke-width="1.5"/><rect x="887" y="84" width="263" height="44" rx="14" fill="#f0eaff"/><rect x="887" y="112" width="263" height="16" fill="#f0eaff"/><rect x="887" y="84" width="263" height="150" rx="14" fill="none" stroke="#6d3fd1" stroke-width="1.5"/>
+  <text x="905" y="113" font-size="15.5" font-weight="700" style="fill:#4c2a9c">Command</text>
+  <text x="905" y="156" font-size="13">A message that says: do this.</text>
+  <text x="905" y="177" font-size="13">An instruction to one service.</text>
+  <text x="905" y="198" font-size="13">It expects a reply.</text>
+  <rect x="50" y="250" width="263" height="150" rx="14" fill="#ffffff" stroke="#d5cec2" stroke-width="1.5"/><rect x="50" y="250" width="263" height="44" rx="14" fill="#fff4d6"/><rect x="50" y="278" width="263" height="16" fill="#fff4d6"/><rect x="50" y="250" width="263" height="150" rx="14" fill="none" stroke="#b97500" stroke-width="1.5"/>
+  <text x="68" y="279" font-size="15.5" font-weight="700" style="fill:#7a5000">Choreography</text>
+  <text x="68" y="322" font-size="13">No central coordinator. Services</text>
+  <text x="68" y="343" font-size="13">publish events, and other services</text>
+  <text x="68" y="364" font-size="13">react to them.</text>
+  <rect x="329" y="250" width="263" height="150" rx="14" fill="#ffffff" stroke="#d5cec2" stroke-width="1.5"/><rect x="329" y="250" width="263" height="44" rx="14" fill="#f0eaff"/><rect x="329" y="278" width="263" height="16" fill="#f0eaff"/><rect x="329" y="250" width="263" height="150" rx="14" fill="none" stroke="#6d3fd1" stroke-width="1.5"/>
+  <text x="347" y="279" font-size="15.5" font-weight="700" style="fill:#4c2a9c">Orchestration</text>
+  <text x="347" y="322" font-size="13">A central component knows the</text>
+  <text x="347" y="343" font-size="13">flow, sends commands, waits for</text>
+  <text x="347" y="364" font-size="13">replies, and decides what is next.</text>
+  <rect x="608" y="250" width="263" height="150" rx="14" fill="#ffffff" stroke="#d5cec2" stroke-width="1.5"/><rect x="608" y="250" width="263" height="44" rx="14" fill="#fdeaec"/><rect x="608" y="278" width="263" height="16" fill="#fdeaec"/><rect x="608" y="250" width="263" height="150" rx="14" fill="none" stroke="#c0283a" stroke-width="1.5"/>
+  <text x="626" y="279" font-size="15.5" font-weight="700" style="fill:#8f1c2a">Compensating transaction</text>
+  <text x="626" y="322" font-size="13">A new operation that reverses the</text>
+  <text x="626" y="343" font-size="13">business effect of a step that is</text>
+  <text x="626" y="364" font-size="13">already committed.</text>
+  <rect x="887" y="250" width="263" height="150" rx="14" fill="#ffffff" stroke="#d5cec2" stroke-width="1.5"/><rect x="887" y="250" width="263" height="44" rx="14" fill="#e6f1fb"/><rect x="887" y="278" width="263" height="16" fill="#e6f1fb"/><rect x="887" y="250" width="263" height="150" rx="14" fill="none" stroke="#1668b8" stroke-width="1.5"/>
+  <text x="905" y="279" font-size="15.5" font-weight="700" style="fill:#0f4c8a">Saga state</text>
+  <text x="905" y="322" font-size="13">Where one saga is now: in</text>
+  <text x="905" y="343" font-size="13">progress, completed, failed, or</text>
+  <text x="905" y="364" font-size="13">compensating. It is in a database.</text>
+  <rect x="50" y="416" width="263" height="150" rx="14" fill="#ffffff" stroke="#d5cec2" stroke-width="1.5"/><rect x="50" y="416" width="263" height="44" rx="14" fill="#e6f1fb"/><rect x="50" y="444" width="263" height="16" fill="#e6f1fb"/><rect x="50" y="416" width="263" height="150" rx="14" fill="none" stroke="#1668b8" stroke-width="1.5"/>
+  <text x="68" y="445" font-size="15.5" font-weight="700" style="fill:#0f4c8a">Idempotency</text>
+  <text x="68" y="488" font-size="13">To do the same operation again</text>
+  <text x="68" y="509" font-size="13">gives the same final result.</text>
+  <text x="68" y="530" font-size="13">No second charge.</text>
+  <rect x="329" y="416" width="263" height="150" rx="14" fill="#ffffff" stroke="#d5cec2" stroke-width="1.5"/><rect x="329" y="416" width="263" height="44" rx="14" fill="#e6f1fb"/><rect x="329" y="444" width="263" height="16" fill="#e6f1fb"/><rect x="329" y="416" width="263" height="150" rx="14" fill="none" stroke="#1668b8" stroke-width="1.5"/>
+  <text x="347" y="445" font-size="15.5" font-weight="700" style="fill:#0f4c8a">Outbox pattern</text>
+  <text x="347" y="488" font-size="13">Write the data and the event in</text>
+  <text x="347" y="509" font-size="13">one local transaction. A relay</text>
+  <text x="347" y="530" font-size="13">publishes the event after that.</text>
+  <rect x="608" y="416" width="263" height="150" rx="14" fill="#ffffff" stroke="#d5cec2" stroke-width="1.5"/><rect x="608" y="416" width="263" height="44" rx="14" fill="#e6f1fb"/><rect x="608" y="444" width="263" height="16" fill="#e6f1fb"/><rect x="608" y="416" width="263" height="150" rx="14" fill="none" stroke="#1668b8" stroke-width="1.5"/>
+  <text x="626" y="445" font-size="15.5" font-weight="700" style="fill:#0f4c8a">Retry</text>
+  <text x="626" y="488" font-size="13">Do the operation again after a</text>
+  <text x="626" y="509" font-size="13">temporary failure. With a limit,</text>
+  <text x="626" y="530" font-size="13">and only with idempotency.</text>
+  <rect x="887" y="416" width="263" height="150" rx="14" fill="#ffffff" stroke="#d5cec2" stroke-width="1.5"/><rect x="887" y="416" width="263" height="44" rx="14" fill="#e6f1fb"/><rect x="887" y="444" width="263" height="16" fill="#e6f1fb"/><rect x="887" y="416" width="263" height="150" rx="14" fill="none" stroke="#1668b8" stroke-width="1.5"/>
+  <text x="905" y="445" font-size="15.5" font-weight="700" style="fill:#0f4c8a">Timeout</text>
+  <text x="905" y="488" font-size="13">The time limit for an answer.</text>
+  <text x="905" y="509" font-size="13">After it, the saga decides: retry,</text>
+  <text x="905" y="530" font-size="13">wait, or compensate.</text>
+</svg>

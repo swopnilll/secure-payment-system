@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600" role="img" aria-label="The verdict. Choreography, as dancers who react to the music: best for simple event-driven flows, very decoupled, scales, good for high availability, but harder to trace and debug, and failure handling is in each service. Orchestration, as a conductor who guides the orchestra: best for complex long workflows, central visibility and control, retries and timeouts and compensation in one place, but each service is tied to the orchestrator and it is one more component to operate and scale. When you are not sure, ask four questions. Is the flow simple? Must the services stay independent? Then choreography. Do you need central visibility? Are there many decisions and will the flow grow? Then orchestration. For a short time an order exists and its payment is not done. That is acceptable: eventual consistency in exchange for high availability.">
+  <style>
+    text { font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", sans-serif; fill: #231c16; }
+    .m { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; }
+    .t { font-size: 17px; font-weight: 700; }
+    .c { font-size: 13.5px; fill: #4a4239; }
+    .k { font-size: 11.5px; font-weight: 700; letter-spacing: .07em; fill: #6d635a; }
+    .b { font-size: 14px; font-weight: 700; text-anchor: middle; }
+    .p { font-size: 12.5px; text-anchor: middle; }
+    .ln { font-size: 15px; font-weight: 700; }
+    .cd { font-size: 12px; fill: #efe7dd; }
+    .pulse { transform-box: fill-box; transform-origin: center; animation: pulse 1.8s ease-in-out infinite; }
+    .march { stroke-dasharray: 8 7; animation: march 1s linear infinite; }
+    .zz { animation: zz 2.4s ease-in-out infinite; }
+    @keyframes pulse { 50% { transform: scale(1.3); opacity: .4; } }
+    @keyframes march { to { stroke-dashoffset: -15; } }
+    @keyframes zz { 0%, 100% { opacity: .25; } 50% { opacity: 1; } }
+    @media (prefers-reduced-motion: reduce) { .pulse, .march, .zz { animation: none; } }
+  </style>
+  <defs>
+    <marker id="ink" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#231c16"/></marker>
+    <marker id="ok" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#2b7a4b"/></marker>
+    <marker id="bad" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#c0283a"/></marker>
+  </defs>
+  <rect width="1200" height="600" fill="#ffffff"/>
+  <text x="50" y="50" font-size="23" font-weight="700">The verdict: the right design for the problem</text>
+
+  <rect x="50" y="84" width="540" height="262" rx="16" fill="#fff4d6" stroke="#b97500" stroke-width="1.5"/>
+  <text x="74" y="114" class="k" style="fill:#7a5000">CHOREOGRAPHY: DANCERS REACT TO THE MUSIC</text>
+  <circle cx="83" cy="147" r="9" fill="#b97500"/><path d="M79.22 147.18l2.6999999999999997 2.6999999999999997l4.95 -5.58" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><text x="102" y="152" font-size="14.5" style="fill:#7a5000">Best for simple, event-driven flows</text>
+  <circle cx="83" cy="181" r="9" fill="#b97500"/><path d="M79.22 181.18l2.6999999999999997 2.6999999999999997l4.95 -5.58" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><text x="102" y="186" font-size="14.5" style="fill:#7a5000">Very decoupled, and it scales</text>
+  <circle cx="83" cy="215" r="9" fill="#b97500"/><path d="M79.22 215.18l2.6999999999999997 2.6999999999999997l4.95 -5.58" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><text x="102" y="220" font-size="14.5" style="fill:#7a5000">Good for high availability</text>
+  <circle cx="83" cy="249" r="9" fill="#fdeaec" stroke="#c0283a" stroke-width="1.6"/><path d="M79.5 245.5l7 7M86.5 245.5l-7 7" stroke="#c0283a" stroke-width="2" stroke-linecap="round"/><text x="102" y="254" font-size="14.5" style="fill:#7a5000">Harder to trace and debug</text>
+  <circle cx="83" cy="283" r="9" fill="#fdeaec" stroke="#c0283a" stroke-width="1.6"/><path d="M79.5 279.5l7 7M86.5 279.5l-7 7" stroke="#c0283a" stroke-width="2" stroke-linecap="round"/><text x="102" y="288" font-size="14.5" style="fill:#7a5000">Failure handling is in each service</text>
+  <text x="74" y="328" font-size="13" style="fill:#7a5000">Example: order, then payment, and perhaps one more service.</text>
+  <rect x="610" y="84" width="540" height="262" rx="16" fill="#f0eaff" stroke="#6d3fd1" stroke-width="1.5"/>
+  <text x="634" y="114" class="k" style="fill:#4c2a9c">ORCHESTRATION: A CONDUCTOR GUIDES THE ORCHESTRA</text>
+  <circle cx="643" cy="147" r="9" fill="#6d3fd1"/><path d="M639.22 147.18l2.6999999999999997 2.6999999999999997l4.95 -5.58" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><text x="662" y="152" font-size="14.5" style="fill:#4c2a9c">Best for complex, long workflows</text>
+  <circle cx="643" cy="181" r="9" fill="#6d3fd1"/><path d="M639.22 181.18l2.6999999999999997 2.6999999999999997l4.95 -5.58" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><text x="662" y="186" font-size="14.5" style="fill:#4c2a9c">Central visibility and control</text>
+  <circle cx="643" cy="215" r="9" fill="#6d3fd1"/><path d="M639.22 215.18l2.6999999999999997 2.6999999999999997l4.95 -5.58" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><text x="662" y="220" font-size="14.5" style="fill:#4c2a9c">Retries, timeouts, compensation: one place</text>
+  <circle cx="643" cy="249" r="9" fill="#fdeaec" stroke="#c0283a" stroke-width="1.6"/><path d="M639.5 245.5l7 7M646.5 245.5l-7 7" stroke="#c0283a" stroke-width="2" stroke-linecap="round"/><text x="662" y="254" font-size="14.5" style="fill:#4c2a9c">Each service is tied to the orchestrator</text>
+  <circle cx="643" cy="283" r="9" fill="#fdeaec" stroke="#c0283a" stroke-width="1.6"/><path d="M639.5 279.5l7 7M646.5 279.5l-7 7" stroke="#c0283a" stroke-width="2" stroke-linecap="round"/><text x="662" y="288" font-size="14.5" style="fill:#4c2a9c">One more component to operate and scale</text>
+  <text x="634" y="328" font-size="13" style="fill:#4c2a9c">Example: a checkout that goes through 10 or 15 services.</text>
+  <rect x="50" y="364" width="1100" height="130" rx="16" fill="#ffffff" stroke="#d5cec2" stroke-width="1.5"/>
+  <text x="74" y="394" class="k">WHEN YOU ARE NOT SURE, ASK</text>
+  <text x="74" y="422" font-size="13.5">Is the flow simple,</text><text x="74" y="441" font-size="13.5">with a small number of steps?</text><text x="74" y="470" font-size="14" font-weight="700" style="fill:#7a5000">yes: Choreography</text>
+  <path d="M326 408V480" stroke="#d5cec2" stroke-width="1"/><text x="342" y="422" font-size="13.5">Must the services stay</text><text x="342" y="441" font-size="13.5">fully independent?</text><text x="342" y="470" font-size="14" font-weight="700" style="fill:#7a5000">yes: Choreography</text>
+  <path d="M594 408V480" stroke="#d5cec2" stroke-width="1"/><text x="610" y="422" font-size="13.5">Do you need central</text><text x="610" y="441" font-size="13.5">visibility for operations?</text><text x="610" y="470" font-size="14" font-weight="700" style="fill:#4c2a9c">yes: Orchestration</text>
+  <path d="M862 408V480" stroke="#d5cec2" stroke-width="1"/><text x="878" y="422" font-size="13.5">Are there many decisions,</text><text x="878" y="441" font-size="13.5">and will the flow grow?</text><text x="878" y="470" font-size="14" font-weight="700" style="fill:#4c2a9c">yes: Orchestration</text>
+  <rect x="50" y="512" width="1100" height="58" rx="16" fill="#e5f4ea" stroke="#2b7a4b" stroke-width="1.5"/>
+  <text x="74" y="538" font-size="14.5" font-weight="700" style="fill:#1f5c38">For a short time, an order exists and its payment is not done. That is acceptable.</text>
+  <text x="74" y="558" font-size="13.5" style="fill:#1f5c38">It is eventual consistency, in exchange for high availability.</text>
+</svg>

@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600" role="img" aria-label="Recap of the saga lessons. What a saga is: one business operation as a sequence of local ACID transactions. Each step commits and then an event or a command starts the next one. If all steps succeed the saga is complete, and if a step fails the steps before it are compensated. Two ways to coordinate: choreography with events, decentralized, good for simple flows and harder to trace; orchestration with commands, central control, a good view and one more component. The building blocks: events, commands, compensation, local transactions, idempotency and the outbox. The trade: a saga gives up immediate consistency to get availability. One database is correct at each moment. A distributed system is correct over time.">
+  <style>
+    text { font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", sans-serif; fill: #231c16; }
+    .m { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; }
+    .t { font-size: 17px; font-weight: 700; }
+    .c { font-size: 13.5px; fill: #4a4239; }
+    .k { font-size: 11.5px; font-weight: 700; letter-spacing: .07em; fill: #6d635a; }
+    .b { font-size: 14px; font-weight: 700; text-anchor: middle; }
+    .p { font-size: 12.5px; text-anchor: middle; }
+    .ln { font-size: 15px; font-weight: 700; }
+    .cd { font-size: 12px; fill: #efe7dd; }
+    .pulse { transform-box: fill-box; transform-origin: center; animation: pulse 1.8s ease-in-out infinite; }
+    .march { stroke-dasharray: 8 7; animation: march 1s linear infinite; }
+    .zz { animation: zz 2.4s ease-in-out infinite; }
+    @keyframes pulse { 50% { transform: scale(1.3); opacity: .4; } }
+    @keyframes march { to { stroke-dashoffset: -15; } }
+    @keyframes zz { 0%, 100% { opacity: .25; } 50% { opacity: 1; } }
+    @media (prefers-reduced-motion: reduce) { .pulse, .march, .zz { animation: none; } }
+  </style>
+  <defs>
+    <marker id="ink" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#231c16"/></marker>
+    <marker id="ok" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#2b7a4b"/></marker>
+    <marker id="bad" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#c0283a"/></marker>
+  </defs>
+  <rect width="1200" height="600" fill="#ffffff"/>
+  <text x="50" y="50" font-size="23" font-weight="700">Recap: the saga so far</text>
+
+  <rect x="50" y="84" width="350" height="300" rx="16" fill="#e5f4ea" stroke="#2b7a4b" stroke-width="1.5"/>
+  <text x="74" y="114" class="k" style="fill:#1f5c38">WHAT A SAGA IS</text>
+  <circle cx="96" cy="150" r="17" fill="#ffffff" stroke="#2b7a4b" stroke-width="2"/><text x="96" y="155" class="b" style="fill:#1f5c38">1</text><path d="M116 150h30" stroke="#2b7a4b" stroke-width="2" marker-end="url(#ok)"/><circle cx="168" cy="150" r="17" fill="#ffffff" stroke="#2b7a4b" stroke-width="2"/><text x="168" y="155" class="b" style="fill:#1f5c38">2</text><path d="M188 150h30" stroke="#2b7a4b" stroke-width="2" marker-end="url(#ok)"/><circle cx="240" cy="150" r="17" fill="#ffffff" stroke="#2b7a4b" stroke-width="2"/><text x="240" y="155" class="b" style="fill:#1f5c38">3</text><path d="M260 150h30" stroke="#2b7a4b" stroke-width="2" marker-end="url(#ok)"/><circle cx="312" cy="150" r="17" fill="#ffffff" stroke="#2b7a4b" stroke-width="2"/><text x="312" y="155" class="b" style="fill:#1f5c38">N</text><text x="74" y="204" font-size="13.5" style="fill:#1f5c38">One business operation as a sequence</text>
+  <text x="74" y="225" font-size="13.5" style="fill:#1f5c38">of local ACID transactions.</text>
+  <text x="74" y="246" font-size="13.5" style="fill:#1f5c38"></text>
+  <text x="74" y="267" font-size="13.5" style="fill:#1f5c38">Each step commits, then an event or a</text>
+  <text x="74" y="288" font-size="13.5" style="fill:#1f5c38">command starts the next one.</text>
+  <text x="74" y="309" font-size="13.5" style="fill:#1f5c38"></text>
+  <text x="74" y="330" font-size="13.5" style="fill:#1f5c38">All steps succeed: the saga is complete.</text>
+  <text x="74" y="351" font-size="13.5" style="fill:#1f5c38">A step fails: compensate the steps before.</text>
+  <rect x="416" y="84" width="350" height="300" rx="16" fill="#ffffff" stroke="#d5cec2" stroke-width="1.5"/>
+  <text x="440" y="114" class="k">TWO WAYS TO COORDINATE</text>
+  <text x="440" y="146" font-size="15" font-weight="700" style="fill:#7a5000">Choreography</text><text x="440" y="170" font-size="13.5" style="fill:#7a5000">Events. Decentralized. Good for simple</text>
+  <text x="440" y="191" font-size="13.5" style="fill:#7a5000">flows. Harder to trace.</text>
+  <path d="M440 216H742" stroke="#d5cec2" stroke-width="1"/><text x="440" y="248" font-size="15" font-weight="700" style="fill:#4c2a9c">Orchestration</text><text x="440" y="272" font-size="13.5" style="fill:#4c2a9c">Commands. Central control. Good view</text>
+  <text x="440" y="293" font-size="13.5" style="fill:#4c2a9c">and debugging. One more component.</text>
+  <path d="M440 318H742" stroke="#d5cec2" stroke-width="1"/><text x="440" y="346" font-size="13.5" font-weight="700">Neither is better in all cases.</text>
+  <text x="440" y="367" font-size="13.5" font-weight="700">Autonomy, or visibility and control.</text>
+  <rect x="782" y="84" width="368" height="300" rx="16" fill="#e6f1fb" stroke="#1668b8" stroke-width="1.5"/>
+  <text x="806" y="114" class="k" style="fill:#0f4c8a">THE BUILDING BLOCKS</text>
+  <circle cx="812" cy="145" r="5" fill="#1668b8"/><text x="828" y="150" font-size="14" style="fill:#0f4c8a"><tspan font-weight="700">Events</tspan> say what happened</text>
+  <circle cx="812" cy="185" r="5" fill="#1668b8"/><text x="828" y="190" font-size="14" style="fill:#0f4c8a"><tspan font-weight="700">Commands</tspan> say what to do</text>
+  <circle cx="812" cy="225" r="5" fill="#1668b8"/><text x="828" y="230" font-size="14" style="fill:#0f4c8a"><tspan font-weight="700">Compensation</tspan> reverses a business effect</text>
+  <circle cx="812" cy="265" r="5" fill="#1668b8"/><text x="828" y="270" font-size="14" style="fill:#0f4c8a"><tspan font-weight="700">Local transactions</tspan> keep a service correct</text>
+  <circle cx="812" cy="305" r="5" fill="#1668b8"/><text x="828" y="310" font-size="14" style="fill:#0f4c8a"><tspan font-weight="700">Idempotency</tspan> makes retries safe</text>
+  <circle cx="812" cy="345" r="5" fill="#1668b8"/><text x="828" y="350" font-size="14" style="fill:#0f4c8a"><tspan font-weight="700">The outbox</tspan> does not lose an event</text>
+  <rect x="50" y="402" width="1100" height="168" rx="16" fill="#fff4d6" stroke="#b97500" stroke-width="1.5"/>
+  <text x="74" y="432" class="k" style="fill:#7a5000">THE TRADE</text>
+  <text x="74" y="470" font-size="22" font-weight="700" style="fill:#7a5000">A saga gives up immediate consistency, to get availability.</text>
+  <text x="74" y="502" font-size="14.5" style="fill:#7a5000">For short periods the system is not consistent. That is acceptable, because it arrives at the correct state.</text>
+  <text x="74" y="526" font-size="14.5" style="fill:#7a5000">One database is correct at each moment. A distributed system is correct over time.</text>
+  <path d="M920 462H1100" stroke="#b97500" stroke-width="3" stroke-linecap="round" transform="rotate(-7 1010 462)"/><path d="M1010 466l-16 26h32z" fill="#b97500"/>
+  <text x="912" y="440" font-size="12" text-anchor="middle" style="fill:#7a5000">consistency now</text><text x="1096" y="424" font-size="12" font-weight="700" text-anchor="middle" style="fill:#7a5000">availability</text>
+</svg>
