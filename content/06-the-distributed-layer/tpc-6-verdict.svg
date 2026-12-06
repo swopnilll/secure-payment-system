@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600" role="img" aria-label="The verdict on two-phase commit. In an interview, the answer that two-phase commit guarantees consistency gets a no hire. The design was not incorrect, but it optimized for the wrong thing. When the coordinator stopped, consistency was kept: no wrong row, no order without a payment. But availability was lost: customers could not buy the product and the store got no money until a person repaired it. A beginner optimizes for correctness. An architect optimizes for correctness under failure. Next: the CAP theorem.">
+  <style>
+    text { font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", sans-serif; fill: #231c16; }
+    .m { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; }
+    .t { font-size: 17px; font-weight: 700; }
+    .c { font-size: 13.5px; fill: #4a4239; }
+    .k { font-size: 11.5px; font-weight: 700; letter-spacing: .07em; fill: #6d635a; }
+    .b { font-size: 14px; font-weight: 700; text-anchor: middle; }
+    .p { font-size: 12.5px; text-anchor: middle; }
+    .ln { font-size: 15px; font-weight: 700; }
+    .cd { font-size: 12px; fill: #efe7dd; }
+    .pulse { transform-box: fill-box; transform-origin: center; animation: pulse 1.8s ease-in-out infinite; }
+    .march { stroke-dasharray: 8 7; animation: march 1s linear infinite; }
+    .zz { animation: zz 2.4s ease-in-out infinite; }
+    @keyframes pulse { 50% { transform: scale(1.3); opacity: .4; } }
+    @keyframes march { to { stroke-dashoffset: -15; } }
+    @keyframes zz { 0%, 100% { opacity: .25; } 50% { opacity: 1; } }
+    @media (prefers-reduced-motion: reduce) { .pulse, .march, .zz { animation: none; } }
+  </style>
+  <defs>
+    <marker id="ink" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#231c16"/></marker>
+    <marker id="ok" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#2b7a4b"/></marker>
+    <marker id="bad" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#c0283a"/></marker>
+  </defs>
+  <rect width="1200" height="600" fill="#ffffff"/>
+  <text x="50" y="50" font-size="23" font-weight="700">The verdict: consistent, and not available</text>
+
+  <rect x="50" y="84" width="400" height="300" rx="16" fill="#fdeaec" stroke="#c0283a" stroke-width="1.5"/>
+  <text x="74" y="114" class="k" style="fill:#8f1c2a">THE INTERVIEW</text>
+  <text x="74" y="146" font-size="15" font-style="italic" style="fill:#8f1c2a">"We use two-phase commit to</text>
+  <text x="74" y="169" font-size="15" font-style="italic" style="fill:#8f1c2a">guarantee consistency in</text>
+  <text x="74" y="192" font-size="15" font-style="italic" style="fill:#8f1c2a">the two databases."</text>
+  <rect x="74" y="232" width="200" height="60" rx="8" fill="none" stroke="#c0283a" stroke-width="3.5" transform="rotate(-4 174 262)"/>
+  <text x="174" y="273" font-size="30" font-weight="700" text-anchor="middle" style="fill:#c0283a" transform="rotate(-4 174 262)">NO HIRE</text>
+  <text x="74" y="332" font-size="14" font-weight="700" style="fill:#8f1c2a">The design was not incorrect.</text>
+  <text x="74" y="354" font-size="14" font-weight="700" style="fill:#8f1c2a">It optimized for the wrong thing.</text>
+  <rect x="470" y="84" width="680" height="300" rx="16" fill="#ffffff" stroke="#d5cec2" stroke-width="1.5"/>
+  <text x="494" y="114" class="k">WHAT THE DESIGN DID WHEN THE COORDINATOR STOPPED</text>
+  <rect x="494" y="130" width="306" height="150" rx="12" fill="#e5f4ea" stroke="#2b7a4b" stroke-width="1.5"/>
+  <text x="514" y="158" class="k" style="fill:#1f5c38">CONSISTENCY: KEPT</text>
+  <circle cx="530" cy="190" r="12" fill="#2b7a4b"/><path d="M524.96 190.24l3.5999999999999996 3.5999999999999996l6.6000000000000005 -7.4399999999999995" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><text x="552" y="195" font-size="14" style="fill:#1f5c38">No wrong row in any database</text>
+  <circle cx="530" cy="222" r="12" fill="#2b7a4b"/><path d="M524.96 222.24l3.5999999999999996 3.5999999999999996l6.6000000000000005 -7.4399999999999995" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><text x="552" y="227" font-size="14" style="fill:#1f5c38">No order without a payment</text>
+  <circle cx="530" cy="254" r="12" fill="#2b7a4b"/><path d="M524.96 254.24l3.5999999999999996 3.5999999999999996l6.6000000000000005 -7.4399999999999995" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><text x="552" y="259" font-size="14" style="fill:#1f5c38">No payment without an order</text>
+  <rect x="820" y="130" width="306" height="150" rx="12" fill="#fdeaec" stroke="#c0283a" stroke-width="1.5"/>
+  <text x="840" y="158" class="k" style="fill:#8f1c2a">AVAILABILITY: LOST</text>
+  <circle cx="856" cy="190" r="12" fill="#fdeaec" stroke="#c0283a" stroke-width="1.6"/><path d="M852.5 186.5l7 7M859.5 186.5l-7 7" stroke="#c0283a" stroke-width="2" stroke-linecap="round"/><text x="878" y="195" font-size="14" style="fill:#8f1c2a">Customers cannot buy</text>
+  <circle cx="856" cy="222" r="12" fill="#fdeaec" stroke="#c0283a" stroke-width="1.6"/><path d="M852.5 218.5l7 7M859.5 218.5l-7 7" stroke="#c0283a" stroke-width="2" stroke-linecap="round"/><text x="878" y="227" font-size="14" style="fill:#8f1c2a">The store gets no money</text>
+  <circle cx="856" cy="254" r="12" fill="#fdeaec" stroke="#c0283a" stroke-width="1.6"/><path d="M852.5 250.5l7 7M859.5 250.5l-7 7" stroke="#c0283a" stroke-width="2" stroke-linecap="round"/><text x="878" y="259" font-size="14" style="fill:#8f1c2a">Until a person repairs it</text>
+  <text x="494" y="316" font-size="17" font-weight="700">You selected consistency over availability.</text>
+  <text x="494" y="342" class="c">In a sale with millions of customers, minutes of blocked payments are a large loss.</text>
+  <text x="494" y="362" class="c">Availability is not a luxury. It is a business requirement.</text>
+  <rect x="50" y="402" width="540" height="168" rx="16" fill="#fff4d6" stroke="#b97500" stroke-width="1.5"/>
+  <text x="74" y="432" class="k" style="fill:#7a5000">THE CHANGE IN HOW YOU THINK</text>
+  <text x="74" y="466" font-size="15" style="fill:#7a5000">A beginner optimizes for <tspan font-weight="700">correctness</tspan>.</text>
+  <text x="74" y="494" font-size="15" style="fill:#7a5000">An architect optimizes for <tspan font-weight="700">correctness under failure</tspan>.</text>
+  <text x="74" y="526" font-size="13.5" style="fill:#7a5000">A system is judged by what it does when things</text>
+  <text x="74" y="546" font-size="13.5" style="fill:#7a5000">go wrong, not by what it does on a good day.</text>
+  <rect x="610" y="402" width="540" height="168" rx="16" fill="#e6f1fb" stroke="#1668b8" stroke-width="1.5"/>
+  <text x="634" y="432" class="k" style="fill:#0f4c8a">WHAT COMES NEXT</text>
+  <text x="634" y="466" font-size="19" font-weight="700" style="fill:#0f4c8a">The CAP theorem</text>
+  <text x="634" y="494" font-size="13.5" style="fill:#0f4c8a">The protocol is not badly made. It tries to get a thing that</text>
+  <text x="634" y="514" font-size="13.5" style="fill:#0f4c8a">no distributed system can guarantee in all conditions.</text>
+  <text x="634" y="534" font-size="13.5" style="fill:#0f4c8a">The question becomes: what do I give up when the</text>
+  <text x="634" y="554" font-size="13.5" style="fill:#0f4c8a">network fails?</text>
+</svg>

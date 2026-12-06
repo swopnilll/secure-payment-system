@@ -307,5 +307,6 @@ all of them to commit together. It sounds correct, and on paper it is
 correct.
 
 But production systems do not run on paper. They run on networks that lose
-messages, services that are slow, and machines that stop. The next lesson
-looks at two-phase commit: how it works, and why it fails there.
+messages, services that are slow, and machines that stop.
+[The next lesson](/learn/the-distributed-layer/two-phase-commit) looks at
+two-phase commit: how it works, and why it fails there.

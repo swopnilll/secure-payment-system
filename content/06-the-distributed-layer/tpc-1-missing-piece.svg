@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600" role="img" aria-label="A customer clicks checkout. The order database must save the new order and the payment database must charge the card. They are two independent systems that share no memory, no transaction and no database. The business expects both or none. What belongs between the two databases? Most engineers answer: a distributed transaction, two-phase commit.">
+  <style>
+    text { font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", sans-serif; fill: #231c16; }
+    .m { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; }
+    .t { font-size: 17px; font-weight: 700; }
+    .c { font-size: 13.5px; fill: #4a4239; }
+    .k { font-size: 11.5px; font-weight: 700; letter-spacing: .07em; fill: #6d635a; }
+    .b { font-size: 14px; font-weight: 700; text-anchor: middle; }
+    .p { font-size: 12.5px; text-anchor: middle; }
+    .ln { font-size: 15px; font-weight: 700; }
+    .cd { font-size: 12px; fill: #efe7dd; }
+    .pulse { transform-box: fill-box; transform-origin: center; animation: pulse 1.8s ease-in-out infinite; }
+    .march { stroke-dasharray: 8 7; animation: march 1s linear infinite; }
+    .zz { animation: zz 2.4s ease-in-out infinite; }
+    @keyframes pulse { 50% { transform: scale(1.3); opacity: .4; } }
+    @keyframes march { to { stroke-dashoffset: -15; } }
+    @keyframes zz { 0%, 100% { opacity: .25; } 50% { opacity: 1; } }
+    @media (prefers-reduced-motion: reduce) { .pulse, .march, .zz { animation: none; } }
+  </style>
+  <defs>
+    <marker id="ink" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#231c16"/></marker>
+    <marker id="ok" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#2b7a4b"/></marker>
+    <marker id="bad" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#c0283a"/></marker>
+  </defs>
+  <rect width="1200" height="600" fill="#ffffff"/>
+  <text x="50" y="50" font-size="23" font-weight="700">The missing piece between two databases</text>
+
+  <rect x="50" y="84" width="1100" height="300" rx="16" fill="#ffffff" stroke="#d5cec2" stroke-width="1.5"/>
+  <text x="74" y="114" class="k">A CUSTOMER CLICKS "CHECKOUT"</text>
+  <g opacity="1"><circle cx="110" cy="217" r="5" fill="#231c16"/><path d="M102 236a8 9 0 0 1 16 0z" fill="#231c16"/></g><rect x="140" y="204" width="130" height="44" rx="22" fill="#231c16"/><text x="205" y="232" font-size="14" font-weight="700" text-anchor="middle" style="fill:#ffffff">Checkout</text>
+  <path d="M276 226H352" fill="none" stroke="#231c16" stroke-width="2" marker-end="url(#ink)" />
+  <path d="M375 170v112a75 10 0 0 0 150 0v-112" fill="#e5f4ea" stroke="#2b7a4b" stroke-width="1.8"/><ellipse cx="450" cy="170" rx="75" ry="10" fill="#e5f4ea" stroke="#2b7a4b" stroke-width="1.8"/>
+  <text x="450" y="236" font-size="13" font-weight="700" text-anchor="middle" style="fill:#1f5c38">ORDER DB</text><text x="450" y="253" font-size="11.5" text-anchor="middle" style="fill:#1f5c38">save the new order</text>
+  <path d="M805 170v112a75 10 0 0 0 150 0v-112" fill="#e6f1fb" stroke="#1668b8" stroke-width="1.8"/><ellipse cx="880" cy="170" rx="75" ry="10" fill="#e6f1fb" stroke="#1668b8" stroke-width="1.8"/>
+  <text x="880" y="236" font-size="13" font-weight="700" text-anchor="middle" style="fill:#0f4c8a">PAYMENT DB</text><text x="880" y="253" font-size="11.5" text-anchor="middle" style="fill:#0f4c8a">charge the card</text>
+  <rect x="560" y="150" width="210" height="152" rx="16" fill="#fff4d6" stroke="#b97500" stroke-width="2.5" stroke-dasharray="8 6"/>
+  <text x="665" y="232" font-size="64" font-weight="700" text-anchor="middle" style="fill:#b97500">?</text>
+  <text x="665" y="278" font-size="14" font-weight="700" text-anchor="middle" style="fill:#7a5000">What belongs here?</text>
+  <path d="M530 226H556M774 226H800" stroke="#b97500" stroke-width="2.4" stroke-dasharray="4 4"/>
+  <text x="74" y="352" class="c">Two independent systems. They share no memory, no transaction and no database.</text>
+  <rect x="50" y="402" width="540" height="168" rx="16" fill="#e5f4ea" stroke="#2b7a4b" stroke-width="1.5"/>
+  <text x="74" y="432" class="k" style="fill:#1f5c38">WHAT THE BUSINESS EXPECTS</text>
+  <text x="74" y="472" font-size="30" font-weight="700" style="fill:#1f5c38">Both, or none.</text>
+  <text x="74" y="504" font-size="14" style="fill:#1f5c38">If the order exists, the payment must exist.</text>
+  <text x="74" y="527" font-size="14" style="fill:#1f5c38">If the payment fails, the order must not exist.</text>
+  <rect x="610" y="402" width="540" height="168" rx="16" fill="#ffffff" stroke="#d5cec2" stroke-width="1.5"/>
+  <text x="634" y="432" class="k">THE ANSWER OF MOST ENGINEERS</text>
+  <text x="634" y="468" font-size="19" font-weight="700">"Use a distributed transaction."</text>
+  <text x="634" y="498" font-size="13.5" style="fill:#4a4239">A local transaction gives all-or-nothing in one database.</text>
+  <text x="634" y="519" font-size="13.5" style="fill:#4a4239">So make the same thing for two databases:</text>
+  <text x="634" y="540" font-size="13.5" style="fill:#4a4239">two-phase commit (2PC), also named an XA transaction.</text>
+</svg>

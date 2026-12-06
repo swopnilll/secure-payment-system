@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600" role="img" aria-label="Why two-phase commit fails in production, in four problems. One, latency: all wait for the slowest participant. When the payment needed 3 seconds, a different customer for the same product waited 2,497 ms. Two, the coordinator is a single point of failure: after it stopped, the locks were still held after 5 seconds and after a restart of the database. Three, a network partition: for a participant this looks the same as a crash, because no decision arrives. Four, the blocking radius: with one stuck order, 0 of 20 orders for the same product were done, and 20 of 20 for a different product. The cause is the same: the participants wait with their locks held.">
+  <style>
+    text { font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", sans-serif; fill: #231c16; }
+    .m { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; }
+    .t { font-size: 17px; font-weight: 700; }
+    .c { font-size: 13.5px; fill: #4a4239; }
+    .k { font-size: 11.5px; font-weight: 700; letter-spacing: .07em; fill: #6d635a; }
+    .b { font-size: 14px; font-weight: 700; text-anchor: middle; }
+    .p { font-size: 12.5px; text-anchor: middle; }
+    .ln { font-size: 15px; font-weight: 700; }
+    .cd { font-size: 12px; fill: #efe7dd; }
+    .pulse { transform-box: fill-box; transform-origin: center; animation: pulse 1.8s ease-in-out infinite; }
+    .march { stroke-dasharray: 8 7; animation: march 1s linear infinite; }
+    .zz { animation: zz 2.4s ease-in-out infinite; }
+    @keyframes pulse { 50% { transform: scale(1.3); opacity: .4; } }
+    @keyframes march { to { stroke-dashoffset: -15; } }
+    @keyframes zz { 0%, 100% { opacity: .25; } 50% { opacity: 1; } }
+    @media (prefers-reduced-motion: reduce) { .pulse, .march, .zz { animation: none; } }
+  </style>
+  <defs>
+    <marker id="ink" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#231c16"/></marker>
+    <marker id="ok" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#2b7a4b"/></marker>
+    <marker id="bad" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#c0283a"/></marker>
+  </defs>
+  <rect width="1200" height="600" fill="#ffffff"/>
+  <text x="50" y="50" font-size="23" font-weight="700">Why two-phase commit fails in production</text>
+
+  <text x="50" y="92" class="c" font-size="15">Production is slow and not reliable, and it fails in ways that you did not plan for. These four problems have the same cause.</text>
+  <rect x="50" y="110" width="262" height="372" rx="16" fill="#ffffff" stroke="#2b7a4b" stroke-width="1.5"/>
+  <circle cx="82" cy="138" r="14" fill="#2b7a4b"/><text x="82" y="143" class="b" style="fill:#ffffff">1</text><text x="104" y="144" font-size="16" font-weight="700" style="fill:#1f5c38">Latency</text>
+  <text x="70" y="168" font-size="12.5" style="fill:#4a4239">All wait for the slowest</text>
+  <text x="70" y="185" font-size="12.5" style="fill:#4a4239">participant.</text>
+  <g transform="translate(0 4)"><path d="M70 206v50a42 10 0 0 0 84 0v-50" fill="#e5f4ea" stroke="#2b7a4b" stroke-width="1.8"/><ellipse cx="112" cy="206" rx="42" ry="10" fill="#e5f4ea" stroke="#2b7a4b" stroke-width="1.8"/>
+  <text x="112" y="241" font-size="13" font-weight="700" text-anchor="middle" style="fill:#1f5c38">Order</text>
+  <path d="M208 206v50a42 10 0 0 0 84 0v-50" fill="#e6f1fb" stroke="#1668b8" stroke-width="1.8"/><ellipse cx="250" cy="206" rx="42" ry="10" fill="#e6f1fb" stroke="#1668b8" stroke-width="1.8"/>
+  <text x="250" y="241" font-size="13" font-weight="700" text-anchor="middle" style="fill:#0f4c8a">Payment</text>
+  <path d="M173 220h16M173 244h16M175 220c0 9 12 15 12 24M187 220c0 9 -12 15 -12 24" fill="none" stroke="#b97500" stroke-width="2.2" stroke-linecap="round"/><path d="M158 232h10M194 232h10" stroke="#b97500" stroke-width="2" stroke-dasharray="3 3"/></g>
+  <path d="M70 300H292" stroke="#d5cec2" stroke-width="1.2"/>
+  <text x="70" y="322" class="k" style="fill:#8f1c2a">MEASURED</text>
+  <text x="70" y="344" font-size="12.5">The payment needed 3 s.</text>
+  <text x="70" y="362" font-size="12.5">A different customer for the</text>
+  <text x="70" y="380" font-size="12.5">same product waited 2,497 ms.</text>
+  <rect x="64" y="412" width="234" height="56" rx="10" fill="#e5f4ea" stroke="#2b7a4b" stroke-width="1.3"/>
+  <text x="181" y="436" font-size="12.5" font-weight="700" text-anchor="middle" style="fill:#1f5c38">A slow dependency makes a slow</text>
+  <text x="181" y="454" font-size="12.5" font-weight="700" text-anchor="middle" style="fill:#1f5c38">system.</text>
+  <rect x="329" y="110" width="262" height="372" rx="16" fill="#ffffff" stroke="#c0283a" stroke-width="1.5"/>
+  <circle cx="361" cy="138" r="14" fill="#c0283a"/><text x="361" y="143" class="b" style="fill:#ffffff">2</text><text x="383" y="144" font-size="16" font-weight="700" style="fill:#8f1c2a">The coordinator</text>
+  <text x="349" y="168" font-size="12.5" style="fill:#4a4239">One machine knows the</text>
+  <text x="349" y="185" font-size="12.5" style="fill:#4a4239">decision. It is a single point</text>
+  <text x="349" y="202" font-size="12.5" style="fill:#4a4239">of failure.</text>
+  <g transform="translate(0 14)"><rect x="405" y="204" width="110" height="34" rx="8" fill="#f0eaff" stroke="#6d3fd1" stroke-width="1.5"/><text x="460" y="226" font-size="12" font-weight="700" text-anchor="middle" style="fill:#4c2a9c">Coordinator</text><circle cx="519" cy="204" r="11" fill="#fdeaec" stroke="#c0283a" stroke-width="1.6"/><path d="M515.5 200.5l7 7M522.5 200.5l-7 7" stroke="#c0283a" stroke-width="2" stroke-linecap="round"/><g transform="translate(369 244)"><path d="M4 9v-6a7 7 0 0 1 14 0v6" fill="none" stroke="#b97500" stroke-width="2.6" stroke-linecap="round"/><rect x="0" y="9" width="22" height="17" rx="4" fill="#b97500"/></g><g transform="translate(529 244)"><path d="M4 9v-6a7 7 0 0 1 14 0v6" fill="none" stroke="#b97500" stroke-width="2.6" stroke-linecap="round"/><rect x="0" y="9" width="22" height="17" rx="4" fill="#b97500"/></g><text x="460" y="264" font-size="11.5" text-anchor="middle" style="fill:#7a5000">what now?</text></g>
+  <path d="M349 300H571" stroke="#d5cec2" stroke-width="1.2"/>
+  <text x="349" y="322" class="k" style="fill:#8f1c2a">MEASURED</text>
+  <text x="349" y="344" font-size="12.5">Locks held after 5 seconds,</text>
+  <text x="349" y="362" font-size="12.5">and after a restart of the</text>
+  <text x="349" y="380" font-size="12.5">database server.</text>
+  <rect x="343" y="412" width="234" height="56" rx="10" fill="#fdeaec" stroke="#c0283a" stroke-width="1.3"/>
+  <text x="460" y="436" font-size="12.5" font-weight="700" text-anchor="middle" style="fill:#8f1c2a">One crash stops all the</text>
+  <text x="460" y="454" font-size="12.5" font-weight="700" text-anchor="middle" style="fill:#8f1c2a">participants.</text>
+  <rect x="608" y="110" width="262" height="372" rx="16" fill="#ffffff" stroke="#b97500" stroke-width="1.5"/>
+  <circle cx="640" cy="138" r="14" fill="#b97500"/><text x="640" y="143" class="b" style="fill:#ffffff">3</text><text x="662" y="144" font-size="16" font-weight="700" style="fill:#7a5000">A network partition</text>
+  <text x="628" y="168" font-size="12.5" style="fill:#4a4239">The machines are healthy.</text>
+  <text x="628" y="185" font-size="12.5" style="fill:#4a4239">Only the connection is gone.</text>
+  <g transform="translate(0 4)"><path d="M628 206v50a42 10 0 0 0 84 0v-50" fill="#e5f4ea" stroke="#2b7a4b" stroke-width="1.8"/><ellipse cx="670" cy="206" rx="42" ry="10" fill="#e5f4ea" stroke="#2b7a4b" stroke-width="1.8"/>
+  <text x="670" y="241" font-size="13" font-weight="700" text-anchor="middle" style="fill:#1f5c38">Order</text>
+  <path d="M766 206v50a42 10 0 0 0 84 0v-50" fill="#e6f1fb" stroke="#1668b8" stroke-width="1.8"/><ellipse cx="808" cy="206" rx="42" ry="10" fill="#e6f1fb" stroke="#1668b8" stroke-width="1.8"/>
+  <text x="808" y="241" font-size="13" font-weight="700" text-anchor="middle" style="fill:#0f4c8a">Payment</text>
+  <path d="M739 190l-8 22h14l-10 26" fill="none" stroke="#c0283a" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/></g>
+  <path d="M628 300H850" stroke="#d5cec2" stroke-width="1.2"/>
+  <text x="628" y="322" class="k" style="fill:#6d635a">NOT MEASURED HERE</text>
+  <text x="628" y="344" font-size="12.5">For a participant, this looks</text>
+  <text x="628" y="362" font-size="12.5">the same as a crash: no</text>
+  <text x="628" y="380" font-size="12.5">decision arrives.</text>
+  <rect x="622" y="412" width="234" height="56" rx="10" fill="#fff4d6" stroke="#b97500" stroke-width="1.3"/>
+  <text x="739" y="436" font-size="12.5" font-weight="700" text-anchor="middle" style="fill:#7a5000">A timeout cannot tell you the</text>
+  <text x="739" y="454" font-size="12.5" font-weight="700" text-anchor="middle" style="fill:#7a5000">decision.</text>
+  <rect x="887" y="110" width="262" height="372" rx="16" fill="#ffffff" stroke="#1668b8" stroke-width="1.5"/>
+  <circle cx="919" cy="138" r="14" fill="#1668b8"/><text x="919" y="143" class="b" style="fill:#ffffff">4</text><text x="941" y="144" font-size="16" font-weight="700" style="fill:#0f4c8a">The blocking radius</text>
+  <text x="907" y="168" font-size="12.5" style="fill:#4a4239">One stuck order blocks all</text>
+  <text x="907" y="185" font-size="12.5" style="fill:#4a4239">the others that need the</text>
+  <text x="907" y="202" font-size="12.5" style="fill:#4a4239">same rows.</text>
+  <g transform="translate(0 14)"><g transform="translate(923 212)"><path d="M4 9v-6a7 7 0 0 1 14 0v6" fill="none" stroke="#c0283a" stroke-width="2.6" stroke-linecap="round"/><rect x="0" y="9" width="22" height="17" rx="4" fill="#c0283a"/></g><g opacity="1"><circle cx="971" cy="223" r="5" fill="#b97500"/><path d="M963 242a8 9 0 0 1 16 0z" fill="#b97500"/></g><g opacity="0.9"><circle cx="995" cy="223" r="5" fill="#b97500"/><path d="M987 242a8 9 0 0 1 16 0z" fill="#b97500"/></g><g opacity="0.8"><circle cx="1019" cy="223" r="5" fill="#b97500"/><path d="M1011 242a8 9 0 0 1 16 0z" fill="#b97500"/></g><g opacity="0.7"><circle cx="1043" cy="223" r="5" fill="#b97500"/><path d="M1035 242a8 9 0 0 1 16 0z" fill="#b97500"/></g><g opacity="0.6"><circle cx="1067" cy="223" r="5" fill="#b97500"/><path d="M1059 242a8 9 0 0 1 16 0z" fill="#b97500"/></g><g opacity="0.5"><circle cx="1091" cy="223" r="5" fill="#b97500"/><path d="M1083 242a8 9 0 0 1 16 0z" fill="#b97500"/></g><g opacity="0.3999999999999999"><circle cx="1115" cy="223" r="5" fill="#b97500"/><path d="M1107 242a8 9 0 0 1 16 0z" fill="#b97500"/></g></g>
+  <path d="M907 300H1129" stroke="#d5cec2" stroke-width="1.2"/>
+  <text x="907" y="322" class="k" style="fill:#8f1c2a">MEASURED</text>
+  <text x="907" y="344" font-size="12.5">Same product: 0 of 20 orders</text>
+  <text x="907" y="362" font-size="12.5">done. Different product:</text>
+  <text x="907" y="380" font-size="12.5">20 of 20 done in 52 ms.</text>
+  <rect x="901" y="412" width="234" height="56" rx="10" fill="#e6f1fb" stroke="#1668b8" stroke-width="1.3"/>
+  <text x="1018" y="436" font-size="12.5" font-weight="700" text-anchor="middle" style="fill:#0f4c8a">The damage is larger than one</text>
+  <text x="1018" y="454" font-size="12.5" font-weight="700" text-anchor="middle" style="fill:#0f4c8a">order.</text>
+  <rect x="50" y="496" width="1100" height="78" rx="16" fill="#f0eaff" stroke="#6d3fd1" stroke-width="1.5"/>
+  <text x="74" y="526" class="k" style="fill:#4c2a9c">THE SAME CAUSE IN ALL FOUR</text>
+  <text x="74" y="553" font-size="15.5" style="fill:#4c2a9c" font-weight="700">Two-phase commit makes the participants wait with their locks held. A thing that waits can block, and a block can spread.</text>
+</svg>

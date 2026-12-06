@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600" role="img" aria-label="The moment where two-phase commit stops. The coordinator asks the order database and the payment database to prepare. Both vote yes and keep their locks. Then the coordinator stops before it sends commit. Each database voted yes and is locked. It cannot commit alone and it cannot roll back alone, because only the coordinator knew the decision. Measured: an order for the same product got an error after 2 seconds, the lock was still there 5 seconds later and after a restart of the database, and it became free only after a person typed COMMIT PREPARED.">
+  <style>
+    text { font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", sans-serif; fill: #231c16; }
+    .m { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; }
+    .t { font-size: 17px; font-weight: 700; }
+    .c { font-size: 13.5px; fill: #4a4239; }
+    .k { font-size: 11.5px; font-weight: 700; letter-spacing: .07em; fill: #6d635a; }
+    .b { font-size: 14px; font-weight: 700; text-anchor: middle; }
+    .p { font-size: 12.5px; text-anchor: middle; }
+    .ln { font-size: 15px; font-weight: 700; }
+    .cd { font-size: 12px; fill: #efe7dd; }
+    .pulse { transform-box: fill-box; transform-origin: center; animation: pulse 1.8s ease-in-out infinite; }
+    .march { stroke-dasharray: 8 7; animation: march 1s linear infinite; }
+    .zz { animation: zz 2.4s ease-in-out infinite; }
+    @keyframes pulse { 50% { transform: scale(1.3); opacity: .4; } }
+    @keyframes march { to { stroke-dashoffset: -15; } }
+    @keyframes zz { 0%, 100% { opacity: .25; } 50% { opacity: 1; } }
+    @media (prefers-reduced-motion: reduce) { .pulse, .march, .zz { animation: none; } }
+  </style>
+  <defs>
+    <marker id="ink" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#231c16"/></marker>
+    <marker id="ok" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#2b7a4b"/></marker>
+    <marker id="bad" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#c0283a"/></marker>
+  </defs>
+  <rect width="1200" height="600" fill="#ffffff"/>
+  <text x="50" y="50" font-size="23" font-weight="700">The one moment where two-phase commit stops</text>
+
+  <rect x="58" y="84" width="124" height="34" rx="9" fill="#e5f4ea" stroke="#2b7a4b" stroke-width="1.5"/><text x="120" y="106" font-size="12.5" font-weight="700" text-anchor="middle" style="fill:#1f5c38">Order DB</text><rect x="298" y="84" width="124" height="34" rx="9" fill="#f0eaff" stroke="#6d3fd1" stroke-width="1.5"/><text x="360" y="106" font-size="12.5" font-weight="700" text-anchor="middle" style="fill:#4c2a9c">Coordinator</text><rect x="538" y="84" width="124" height="34" rx="9" fill="#e6f1fb" stroke="#1668b8" stroke-width="1.5"/><text x="600" y="106" font-size="12.5" font-weight="700" text-anchor="middle" style="fill:#0f4c8a">Payment DB</text><path d="M120 118V470M600 118V470" stroke="#d5cec2" stroke-width="2" stroke-dasharray="4 6"/>
+  <path d="M360 118V292" stroke="#d5cec2" stroke-width="2" stroke-dasharray="4 6"/>
+  <circle cx="34" cy="162" r="11" fill="#2b7a4b"/><text x="34" y="167" class="b" style="fill:#ffffff">1</text><path d="M352 162H128" fill="none" stroke="#231c16" stroke-width="2" marker-end="url(#ink)"/><path d="M368 162H592" fill="none" stroke="#231c16" stroke-width="2" marker-end="url(#ink)"/>
+  <text x="240" y="155" font-size="11.5" font-weight="700" text-anchor="middle" style="fill:#231c16">prepare?</text><text x="480" y="155" font-size="11.5" font-weight="700" text-anchor="middle" style="fill:#231c16">prepare?</text>
+  <circle cx="34" cy="210" r="11" fill="#2b7a4b"/><text x="34" y="215" class="b" style="fill:#ffffff">2</text><path d="M128 210H352" fill="none" stroke="#2b7a4b" stroke-width="2" marker-end="url(#ok)"/><path d="M592 210H368" fill="none" stroke="#2b7a4b" stroke-width="2" marker-end="url(#ok)"/>
+  <text x="240" y="203" font-size="11.5" font-weight="700" text-anchor="middle" style="fill:#2b7a4b">YES</text><text x="480" y="203" font-size="11.5" font-weight="700" text-anchor="middle" style="fill:#2b7a4b">YES</text>
+  <text x="360" y="246" font-size="11.5" text-anchor="middle" style="fill:#6d635a">all votes are in</text>
+  <circle cx="34" cy="300" r="11" fill="#c0283a"/><text x="34" y="305" class="b" style="fill:#ffffff">3</text><path d="M316 300H128" fill="none" stroke="#c0283a" stroke-width="2" stroke-dasharray="6 5" opacity=".55"/><path d="M404 300H592" fill="none" stroke="#c0283a" stroke-width="2" stroke-dasharray="6 5" opacity=".55"/>
+  <text x="224" y="291" font-size="11.5" font-weight="700" text-anchor="middle" style="fill:#8f1c2a">COMMIT, not sent</text><text x="496" y="291" font-size="11.5" font-weight="700" text-anchor="middle" style="fill:#8f1c2a">COMMIT, not sent</text>
+  <circle cx="360" cy="300" r="30" fill="#c0283a" class="pulse" opacity=".25"/><circle cx="360" cy="300" r="24" fill="#c0283a"/>
+  <path d="M351 291l18 18M369 291l-18 18" stroke="#ffffff" stroke-width="3.5" stroke-linecap="round"/>
+  <text x="360" y="346" font-size="13" font-weight="700" text-anchor="middle" style="fill:#8f1c2a">the coordinator stops</text>
+  <circle cx="34" cy="418" r="11" fill="#b97500"/><text x="34" y="423" class="b" style="fill:#ffffff">4</text><rect x="56" y="372" width="216" height="92" rx="12" fill="#fff4d6" stroke="#b97500" stroke-width="1.8"/>
+  <g transform="translate(68 386)"><path d="M4 9v-6a7 7 0 0 1 14 0v6" fill="none" stroke="#b97500" stroke-width="2.6" stroke-linecap="round"/><rect x="0" y="9" width="22" height="17" rx="4" fill="#b97500"/></g>
+  <text x="102" y="398" font-size="13" font-weight="700" style="fill:#7a5000">Voted YES. Locked.</text>
+  <text x="68" y="424" font-size="12" style="fill:#7a5000">Waits for the decision.</text>
+  <text x="68" y="444" font-size="12" font-weight="700" style="fill:#8f1c2a">Cannot commit or roll back.</text>
+  <rect x="448" y="372" width="216" height="92" rx="12" fill="#fff4d6" stroke="#b97500" stroke-width="1.8"/>
+  <g transform="translate(460 386)"><path d="M4 9v-6a7 7 0 0 1 14 0v6" fill="none" stroke="#b97500" stroke-width="2.6" stroke-linecap="round"/><rect x="0" y="9" width="22" height="17" rx="4" fill="#b97500"/></g>
+  <text x="494" y="398" font-size="13" font-weight="700" style="fill:#7a5000">Voted YES. Locked.</text>
+  <text x="460" y="424" font-size="12" style="fill:#7a5000">Waits for the decision.</text>
+  <text x="460" y="444" font-size="12" font-weight="700" style="fill:#8f1c2a">Cannot commit or roll back.</text>
+  <path d="M352 406h16M352 430h16M354 406c0 9 12 15 12 24M366 406c0 9 -12 15 -12 24" fill="none" stroke="#b97500" stroke-width="2.2" stroke-linecap="round"/><text x="360" y="452" font-size="11.5" text-anchor="middle" style="fill:#7a5000">how long?</text>
+  <rect x="690" y="84" width="460" height="190" rx="16" fill="#ffffff" stroke="#d5cec2" stroke-width="1.5"/>
+  <text x="714" y="114" class="k" style="fill:#4c2a9c">WHY THEY CANNOT DECIDE ALONE</text>
+  <text x="714" y="142" font-size="13.5">Only the coordinator knew the decision.</text>
+  <text x="714" y="163" font-size="13.5">To commit alone is dangerous: the other</text>
+  <text x="714" y="184" font-size="13.5">database possibly rolled back.</text>
+  <text x="714" y="205" font-size="13.5">To roll back alone is dangerous: the</text>
+  <text x="714" y="226" font-size="13.5">coordinator possibly decided COMMIT.</text>
+  <text x="714" y="247" font-size="13.5">So the safe thing is to do nothing.</text>
+  <rect x="690" y="288" width="460" height="182" rx="16" fill="#fdeaec" stroke="#c0283a" stroke-width="1.5"/>
+  <text x="714" y="318" class="k" style="fill:#8f1c2a">MEASURED, WITH THE COORDINATOR KILLED</text>
+  <circle cx="719" cy="341" r="4" fill="#c0283a"/><text x="734" y="346" font-size="13.5" style="fill:#8f1c2a">Order for the same product: no answer, error after 2 s</text>
+  <circle cx="719" cy="367" r="4" fill="#c0283a"/><text x="734" y="372" font-size="13.5" style="fill:#8f1c2a">5 seconds later: still locked</text>
+  <circle cx="719" cy="393" r="4" fill="#c0283a"/><text x="734" y="398" font-size="13.5" style="fill:#8f1c2a">After a restart of the database: still locked</text>
+  <circle cx="719" cy="419" r="4" fill="#c0283a"/><text x="734" y="424" font-size="13.5" style="fill:#8f1c2a">Free only after a person typed COMMIT PREPARED</text>
+  <text x="714" y="454" font-size="12.5" font-weight="700" style="fill:#8f1c2a">No data was wrong. Nothing could continue.</text>
+  <rect x="50" y="486" width="1100" height="88" rx="16" fill="#231c16"/>
+  <text x="74" y="516" class="k" style="fill:#e8c97a">THE THING TO LOOK FOR</text>
+  <text x="74" y="542" font-size="16.5" font-weight="700" style="fill:#ffffff">Do not only ask "how does it work?". Ask "where can it stop?"</text>
+  <text x="74" y="563" font-size="13.5" style="fill:#efe7dd">A distributed system can fail with no wrong data, only because each part waits for a different part.</text>
+</svg>

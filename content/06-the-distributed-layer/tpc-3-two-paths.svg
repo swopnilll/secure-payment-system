@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600" role="img" aria-label="The two paths of two-phase commit, measured on two PostgreSQL databases. Left: all vote yes. The coordinator asks the order database and the payment database to prepare, both answer yes, the coordinator sends commit, and both commit. At the end there is 1 order and 1 payment. Right: the payment database votes no because the amount is over the limit. The coordinator sends abort, and both roll back. At the end there is no new order and no new payment.">
+  <style>
+    text { font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", sans-serif; fill: #231c16; }
+    .m { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; }
+    .t { font-size: 17px; font-weight: 700; }
+    .c { font-size: 13.5px; fill: #4a4239; }
+    .k { font-size: 11.5px; font-weight: 700; letter-spacing: .07em; fill: #6d635a; }
+    .b { font-size: 14px; font-weight: 700; text-anchor: middle; }
+    .p { font-size: 12.5px; text-anchor: middle; }
+    .ln { font-size: 15px; font-weight: 700; }
+    .cd { font-size: 12px; fill: #efe7dd; }
+    .pulse { transform-box: fill-box; transform-origin: center; animation: pulse 1.8s ease-in-out infinite; }
+    .march { stroke-dasharray: 8 7; animation: march 1s linear infinite; }
+    .zz { animation: zz 2.4s ease-in-out infinite; }
+    @keyframes pulse { 50% { transform: scale(1.3); opacity: .4; } }
+    @keyframes march { to { stroke-dashoffset: -15; } }
+    @keyframes zz { 0%, 100% { opacity: .25; } 50% { opacity: 1; } }
+    @media (prefers-reduced-motion: reduce) { .pulse, .march, .zz { animation: none; } }
+  </style>
+  <defs>
+    <marker id="ink" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#231c16"/></marker>
+    <marker id="ok" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#2b7a4b"/></marker>
+    <marker id="bad" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#c0283a"/></marker>
+  </defs>
+  <rect width="1200" height="600" fill="#ffffff"/>
+  <text x="50" y="50" font-size="23" font-weight="700">The promise: all commit, or all roll back</text>
+
+  <rect x="50" y="84" width="540" height="486" rx="16" fill="#ffffff" stroke="#d5cec2" stroke-width="1.5"/>
+  <text x="74" y="114" class="k" style="fill:#1f5c38">ALL VOTE YES: AN ORDER OF $80</text>
+  <rect x="78" y="132" width="124" height="34" rx="9" fill="#e5f4ea" stroke="#2b7a4b" stroke-width="1.5"/><text x="140" y="154" font-size="12.5" font-weight="700" text-anchor="middle" style="fill:#1f5c38">Order DB</text><rect x="258" y="132" width="124" height="34" rx="9" fill="#f0eaff" stroke="#6d3fd1" stroke-width="1.5"/><text x="320" y="154" font-size="12.5" font-weight="700" text-anchor="middle" style="fill:#4c2a9c">Coordinator</text><rect x="438" y="132" width="124" height="34" rx="9" fill="#e6f1fb" stroke="#1668b8" stroke-width="1.5"/><text x="500" y="154" font-size="12.5" font-weight="700" text-anchor="middle" style="fill:#0f4c8a">Payment DB</text><path d="M140 166V400M500 166V400" stroke="#d5cec2" stroke-width="2" stroke-dasharray="4 6"/>
+  <path d="M320 166V400" stroke="#d5cec2" stroke-width="2" stroke-dasharray="4 6"/>
+  <text x="80" y="196" class="k">PHASE 1</text><path d="M312 214H148" fill="none" stroke="#231c16" stroke-width="2" marker-end="url(#ink)"/><path d="M328 214H492" fill="none" stroke="#231c16" stroke-width="2" marker-end="url(#ink)"/>
+  <text x="230" y="207" font-size="11.5" font-weight="700" text-anchor="middle" style="fill:#231c16">prepare?</text><text x="410" y="207" font-size="11.5" font-weight="700" text-anchor="middle" style="fill:#231c16">prepare?</text>
+  <path d="M148 262H312" fill="none" stroke="#2b7a4b" stroke-width="2" marker-end="url(#ok)"/><path d="M492 262H328" fill="none" stroke="#2b7a4b" stroke-width="2" marker-end="url(#ok)"/>
+  <text x="230" y="255" font-size="11.5" font-weight="700" text-anchor="middle" style="fill:#2b7a4b">YES</text><text x="410" y="255" font-size="11.5" font-weight="700" text-anchor="middle" style="fill:#2b7a4b">YES</text>
+  <g transform="translate(129 228)"><path d="M4 9v-6a7 7 0 0 1 14 0v6" fill="none" stroke="#b97500" stroke-width="2.6" stroke-linecap="round"/><rect x="0" y="9" width="22" height="17" rx="4" fill="#b97500"/></g><g transform="translate(489 228)"><path d="M4 9v-6a7 7 0 0 1 14 0v6" fill="none" stroke="#b97500" stroke-width="2.6" stroke-linecap="round"/><rect x="0" y="9" width="22" height="17" rx="4" fill="#b97500"/></g><path d="M74 290H566" stroke="#d5cec2" stroke-width="1.2"/><text x="80" y="312" class="k">PHASE 2</text><path d="M312 334H148" fill="none" stroke="#2b7a4b" stroke-width="2" marker-end="url(#ok)"/><path d="M328 334H492" fill="none" stroke="#2b7a4b" stroke-width="2" marker-end="url(#ok)"/>
+  <text x="230" y="327" font-size="11.5" font-weight="700" text-anchor="middle" style="fill:#2b7a4b">COMMIT</text><text x="410" y="327" font-size="11.5" font-weight="700" text-anchor="middle" style="fill:#2b7a4b">COMMIT</text>
+  <text x="140" y="378" font-size="12" font-weight="700" text-anchor="middle" style="fill:#1f5c38">commits</text><text x="500" y="378" font-size="12" font-weight="700" text-anchor="middle" style="fill:#1f5c38">commits</text>
+  <text x="320" y="378" font-size="12" text-anchor="middle" style="fill:#6d635a">locks released</text>
+  <rect x="74" y="418" width="492" height="130" rx="12" fill="#e5f4ea" stroke="#2b7a4b" stroke-width="1.5"/>
+  <text x="94" y="444" class="k" style="fill:#1f5c38">MEASURED</text>
+  <text x="94" y="468" class="m" font-size="12.5" style="fill:#1f5c38">11 ms  order DB votes YES</text>
+  <text x="94" y="487" class="m" font-size="12.5" style="fill:#1f5c38">22 ms  payment DB votes YES</text>
+  <text x="94" y="506" class="m" font-size="12.5" style="fill:#1f5c38">25 ms  COMMIT sent to the two databases</text>
+  <text x="94" y="536" font-size="13" font-weight="700" style="fill:#1f5c38">At the end: 1 order, 1 payment.</text>
+  <rect x="610" y="84" width="540" height="486" rx="16" fill="#ffffff" stroke="#d5cec2" stroke-width="1.5"/>
+  <text x="634" y="114" class="k" style="fill:#8f1c2a">ONE VOTES NO: AN ORDER OF $900</text>
+  <rect x="638" y="132" width="124" height="34" rx="9" fill="#e5f4ea" stroke="#2b7a4b" stroke-width="1.5"/><text x="700" y="154" font-size="12.5" font-weight="700" text-anchor="middle" style="fill:#1f5c38">Order DB</text><rect x="818" y="132" width="124" height="34" rx="9" fill="#f0eaff" stroke="#6d3fd1" stroke-width="1.5"/><text x="880" y="154" font-size="12.5" font-weight="700" text-anchor="middle" style="fill:#4c2a9c">Coordinator</text><rect x="998" y="132" width="124" height="34" rx="9" fill="#e6f1fb" stroke="#1668b8" stroke-width="1.5"/><text x="1060" y="154" font-size="12.5" font-weight="700" text-anchor="middle" style="fill:#0f4c8a">Payment DB</text><path d="M700 166V400M1060 166V400" stroke="#d5cec2" stroke-width="2" stroke-dasharray="4 6"/>
+  <path d="M880 166V400" stroke="#d5cec2" stroke-width="2" stroke-dasharray="4 6"/>
+  <text x="640" y="196" class="k">PHASE 1</text><path d="M872 214H708" fill="none" stroke="#231c16" stroke-width="2" marker-end="url(#ink)"/><path d="M888 214H1052" fill="none" stroke="#231c16" stroke-width="2" marker-end="url(#ink)"/>
+  <text x="790" y="207" font-size="11.5" font-weight="700" text-anchor="middle" style="fill:#231c16">prepare?</text><text x="970" y="207" font-size="11.5" font-weight="700" text-anchor="middle" style="fill:#231c16">prepare?</text>
+  <path d="M708 262H872" fill="none" stroke="#2b7a4b" stroke-width="2" marker-end="url(#ok)"/><path d="M1052 262H888" fill="none" stroke="#c0283a" stroke-width="2" marker-end="url(#bad)"/>
+  <text x="790" y="255" font-size="11.5" font-weight="700" text-anchor="middle" style="fill:#2b7a4b">YES</text><text x="970" y="255" font-size="11.5" font-weight="700" text-anchor="middle" style="fill:#c0283a">NO</text>
+  <g transform="translate(689 228)"><path d="M4 9v-6a7 7 0 0 1 14 0v6" fill="none" stroke="#b97500" stroke-width="2.6" stroke-linecap="round"/><rect x="0" y="9" width="22" height="17" rx="4" fill="#b97500"/></g><path d="M634 290H1126" stroke="#d5cec2" stroke-width="1.2"/><text x="640" y="312" class="k">PHASE 2</text><path d="M872 334H708" fill="none" stroke="#c0283a" stroke-width="2" marker-end="url(#bad)"/><path d="M888 334H1052" fill="none" stroke="#c0283a" stroke-width="2" marker-end="url(#bad)"/>
+  <text x="790" y="327" font-size="11.5" font-weight="700" text-anchor="middle" style="fill:#c0283a">ABORT</text><text x="970" y="327" font-size="11.5" font-weight="700" text-anchor="middle" style="fill:#c0283a">ABORT</text>
+  <text x="700" y="378" font-size="12" font-weight="700" text-anchor="middle" style="fill:#8f1c2a">rolls back</text><text x="1060" y="378" font-size="12" font-weight="700" text-anchor="middle" style="fill:#8f1c2a">rolls back</text>
+  <text x="880" y="378" font-size="12" text-anchor="middle" style="fill:#6d635a">locks released</text>
+  <rect x="634" y="418" width="492" height="130" rx="12" fill="#fdeaec" stroke="#c0283a" stroke-width="1.5"/>
+  <text x="654" y="444" class="k" style="fill:#8f1c2a">MEASURED</text>
+  <text x="654" y="468" class="m" font-size="12.5" style="fill:#8f1c2a">2 ms  order DB votes YES</text>
+  <text x="654" y="487" class="m" font-size="12.5" style="fill:#8f1c2a">4 ms  payment DB votes NO: over the limit</text>
+  <text x="654" y="506" class="m" font-size="12.5" style="fill:#8f1c2a">5 ms  ABORT sent to the two databases</text>
+  <text x="654" y="536" font-size="13" font-weight="700" style="fill:#8f1c2a">At the end: no new order, no new payment.</text>
+</svg>
