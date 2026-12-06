@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600" role="img" aria-label="One checkout click in two worlds. Before: one application and one database. Create the order, charge the card and reserve the stock are inside one transaction between BEGIN and COMMIT, and a failure removes all the writes. Now: the order service, the payment service and the inventory service each have a database. No shared transaction connects them. The order and the payment are committed, then the inventory service stops. Each database is correct, but the business operation is not: the customer paid and nothing is reserved.">
+  <style>
+    text { font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", sans-serif; fill: #231c16; }
+    .m { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; }
+    .t { font-size: 17px; font-weight: 700; }
+    .c { font-size: 13.5px; fill: #4a4239; }
+    .k { font-size: 11.5px; font-weight: 700; letter-spacing: .07em; fill: #6d635a; }
+    .b { font-size: 14px; font-weight: 700; text-anchor: middle; }
+    .p { font-size: 12.5px; text-anchor: middle; }
+    .ln { font-size: 15px; font-weight: 700; }
+    .cd { font-size: 12px; fill: #efe7dd; }
+    .pulse { transform-box: fill-box; transform-origin: center; animation: pulse 1.8s ease-in-out infinite; }
+    .march { stroke-dasharray: 8 7; animation: march 1s linear infinite; }
+    .zz { animation: zz 2.4s ease-in-out infinite; }
+    @keyframes pulse { 50% { transform: scale(1.3); opacity: .4; } }
+    @keyframes march { to { stroke-dashoffset: -15; } }
+    @keyframes zz { 0%, 100% { opacity: .25; } 50% { opacity: 1; } }
+    @media (prefers-reduced-motion: reduce) { .pulse, .march, .zz { animation: none; } }
+  </style>
+  <defs>
+    <marker id="ink" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#231c16"/></marker>
+    <marker id="ok" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#2b7a4b"/></marker>
+    <marker id="bad" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#c0283a"/></marker>
+  </defs>
+  <rect width="1200" height="600" fill="#ffffff"/>
+  <text x="50" y="50" font-size="23" font-weight="700">One click, two worlds</text>
+
+  <g opacity="1"><circle cx="560" cy="89" r="5" fill="#231c16"/><path d="M552 108a8 9 0 0 1 16 0z" fill="#231c16"/></g><rect x="590" y="78" width="130" height="36" rx="10" fill="#e5f4ea" stroke="#2b7a4b" stroke-width="1.8"/><text x="655" y="101" font-size="14" font-weight="700" text-anchor="middle" style="fill:#1f5c38">Checkout</text>
+  <text x="740" y="101" class="c">one click, in the two worlds</text>
+  <rect x="50" y="136" width="500" height="434" rx="16" fill="#ffffff" stroke="#d5cec2" stroke-width="1.5"/>
+  <text x="74" y="166" class="k">BEFORE: ONE APPLICATION, ONE DATABASE</text>
+  <rect x="74" y="184" width="250" height="296" rx="12" fill="none" stroke="#1668b8" stroke-width="1.8" stroke-dasharray="7 6"/>
+  <text x="199" y="210" class="m" font-size="13" font-weight="700" text-anchor="middle" style="fill:#0f4c8a">BEGIN</text>
+  <text x="199" y="466" class="m" font-size="13" font-weight="700" text-anchor="middle" style="fill:#0f4c8a">COMMIT</text>
+  <rect x="94" y="224" width="210" height="48" rx="10" fill="#e6f1fb" stroke="#1668b8" stroke-width="1.8"/><text x="199" y="253" font-size="14" font-weight="700" text-anchor="middle" style="fill:#0f4c8a">Create the order</text>
+  <path d="M199 274L199 294" stroke="#231c16" stroke-width="2" fill="none" marker-end="url(#ink)" />
+  <rect x="94" y="298" width="210" height="48" rx="10" fill="#e6f1fb" stroke="#1668b8" stroke-width="1.8"/><text x="199" y="327" font-size="14" font-weight="700" text-anchor="middle" style="fill:#0f4c8a">Charge the card</text>
+  <path d="M199 348L199 368" stroke="#231c16" stroke-width="2" fill="none" marker-end="url(#ink)" />
+  <rect x="94" y="372" width="210" height="48" rx="10" fill="#e6f1fb" stroke="#1668b8" stroke-width="1.8"/><text x="199" y="401" font-size="14" font-weight="700" text-anchor="middle" style="fill:#0f4c8a">Reserve the stock</text>
+  <path d="M395 300v54a35 7 0 0 0 70 0v-54" fill="#e6f1fb" stroke="#1668b8" stroke-width="1.8"/><ellipse cx="430" cy="300" rx="35" ry="7" fill="#ffffff" stroke="#1668b8" stroke-width="1.8"/><text x="430" y="390" class="p" font-weight="700">one database</text>
+  <text x="74" y="512" font-size="14">A step fails before COMMIT? The database removes all the writes.</text>
+  <text x="74" y="535" font-size="14">One database. One transaction. One source of truth.</text>
+  <rect x="570" y="136" width="580" height="434" rx="16" fill="#ffffff" stroke="#d5cec2" stroke-width="1.5"/>
+  <text x="594" y="166" class="k">NOW: ONE DATABASE FOR EACH SERVICE</text>
+  <rect x="594" y="186" width="164" height="52" rx="10" fill="#e5f4ea" stroke="#2b7a4b" stroke-width="1.8"/><text x="676" y="217" font-size="14" font-weight="700" text-anchor="middle" style="fill:#1f5c38">Order service</text>
+  <path d="M676 238v22" stroke="#2b7a4b" stroke-width="1.8"/><path d="M648 268v40a28 7 0 0 0 56 0v-40" fill="#e5f4ea" stroke="#2b7a4b" stroke-width="1.8"/><ellipse cx="676" cy="268" rx="28" ry="7" fill="#ffffff" stroke="#2b7a4b" stroke-width="1.8"/><circle cx="650" cy="346" r="9" fill="#2b7a4b"/><path d="M646.22 346.18l2.6999999999999997 2.6999999999999997l4.95 -5.58" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><text x="666" y="351" font-size="13.5" font-weight="700" style="fill:#1f5c38">committed</text>
+  <rect x="778" y="186" width="164" height="52" rx="10" fill="#e5f4ea" stroke="#2b7a4b" stroke-width="1.8"/><text x="860" y="217" font-size="14" font-weight="700" text-anchor="middle" style="fill:#1f5c38">Payment service</text>
+  <path d="M860 238v22" stroke="#2b7a4b" stroke-width="1.8"/><path d="M832 268v40a28 7 0 0 0 56 0v-40" fill="#e5f4ea" stroke="#2b7a4b" stroke-width="1.8"/><ellipse cx="860" cy="268" rx="28" ry="7" fill="#ffffff" stroke="#2b7a4b" stroke-width="1.8"/><circle cx="834" cy="346" r="9" fill="#2b7a4b"/><path d="M830.22 346.18l2.6999999999999997 2.6999999999999997l4.95 -5.58" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><text x="850" y="351" font-size="13.5" font-weight="700" style="fill:#1f5c38">committed</text>
+  <rect x="962" y="186" width="164" height="52" rx="10" fill="#fdeaec" stroke="#c0283a" stroke-width="1.8"/><text x="1044" y="217" font-size="14" font-weight="700" text-anchor="middle" style="fill:#8f1c2a">Inventory service</text>
+  <path d="M1044 238v22" stroke="#c0283a" stroke-width="1.8"/><path d="M1016 268v40a28 7 0 0 0 56 0v-40" fill="#fdeaec" stroke="#c0283a" stroke-width="1.8"/><ellipse cx="1044" cy="268" rx="28" ry="7" fill="#ffffff" stroke="#c0283a" stroke-width="1.8"/><circle cx="1018" cy="346" r="9" fill="#fdeaec" stroke="#c0283a" stroke-width="1.6"/><path d="M1014.5 342.5l7 7M1021.5 342.5l-7 7" stroke="#c0283a" stroke-width="2" stroke-linecap="round"/><text x="1034" y="351" font-size="13.5" font-weight="700" style="fill:#8f1c2a">stopped</text>
+  <path d="M594 380H1126" stroke="#c0283a" stroke-width="2" stroke-dasharray="7 6"/>
+  <text x="860" y="406" font-size="15" font-weight="700" text-anchor="middle" style="fill:#8f1c2a">no shared transaction connects them</text>
+  <rect x="594" y="426" width="532" height="124" rx="16" fill="#fdeaec" stroke="#c0283a" stroke-width="1.5"/>
+  <text x="614" y="454" font-size="14" style="fill:#8f1c2a">The order is created. The customer is charged.</text>
+  <text x="614" y="477" font-size="14" style="fill:#8f1c2a">Then the inventory service stops, before it reserves the stock.</text>
+  <text x="614" y="510" font-size="14" font-weight="700" style="fill:#8f1c2a">Each database is correct. The business operation is not.</text>
+  <text x="614" y="532" font-size="13" style="fill:#8f1c2a">The customer paid, and nothing is reserved.</text>
+</svg>

@@ -368,5 +368,6 @@ So the real question is:
 > If each service can commit only its own local transaction, how do you make
 > a business action of many steps feel atomic?
 
-The answer that large distributed systems use is the **saga pattern**. The
-next lesson explains it.
+The answer that large distributed systems use is the **saga pattern**.
+[The next lesson](/learn/the-distributed-layer/the-saga-pattern) explains
+it.

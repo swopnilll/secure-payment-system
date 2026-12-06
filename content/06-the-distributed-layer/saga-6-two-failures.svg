@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600" role="img" aria-label="Two kinds of failure in a saga. Failure 1: the inventory service is down. The saga waits. There is 1 order, 1 payment, 0 reservations and 0 shipments, and the event PaymentProcessed stays in the outbox. When the service comes back, the relay sends the event again and all four counts are 1. A technical failure is a delay, and a retry repairs it. Failure 2: the item has no stock. The inventory database refuses the reservation and the answer will not change. After 2 more tries the state is the same: 1 order, 1 payment, 0 reservations, 0 shipments. A business failure is final. The customer paid and no ROLLBACK can remove the payment. The saga needs a new operation that reverses the charge. That is compensation.">
+  <style>
+    text { font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", sans-serif; fill: #231c16; }
+    .m { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; }
+    .t { font-size: 17px; font-weight: 700; }
+    .c { font-size: 13.5px; fill: #4a4239; }
+    .k { font-size: 11.5px; font-weight: 700; letter-spacing: .07em; fill: #6d635a; }
+    .b { font-size: 14px; font-weight: 700; text-anchor: middle; }
+    .p { font-size: 12.5px; text-anchor: middle; }
+    .ln { font-size: 15px; font-weight: 700; }
+    .cd { font-size: 12px; fill: #efe7dd; }
+    .pulse { transform-box: fill-box; transform-origin: center; animation: pulse 1.8s ease-in-out infinite; }
+    .march { stroke-dasharray: 8 7; animation: march 1s linear infinite; }
+    .zz { animation: zz 2.4s ease-in-out infinite; }
+    @keyframes pulse { 50% { transform: scale(1.3); opacity: .4; } }
+    @keyframes march { to { stroke-dashoffset: -15; } }
+    @keyframes zz { 0%, 100% { opacity: .25; } 50% { opacity: 1; } }
+    @media (prefers-reduced-motion: reduce) { .pulse, .march, .zz { animation: none; } }
+  </style>
+  <defs>
+    <marker id="ink" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#231c16"/></marker>
+    <marker id="ok" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#2b7a4b"/></marker>
+    <marker id="bad" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#c0283a"/></marker>
+  </defs>
+  <rect width="1200" height="600" fill="#ffffff"/>
+  <text x="50" y="50" font-size="23" font-weight="700">Two kinds of failure</text>
+
+  <rect x="50" y="84" width="540" height="396" rx="16" fill="#fff4d6" stroke="#b97500" stroke-width="1.5"/>
+  <text x="74" y="114" class="k" style="fill:#7a5000">FAILURE 1: THE INVENTORY SERVICE IS DOWN</text>
+  <text x="74" y="148" font-size="19" font-weight="700" style="fill:#7a5000">The saga waits.</text>
+  <rect x="74" y="170" width="112" height="50" rx="8" fill="#e5f4ea" stroke="#2b7a4b" stroke-width="1.5"/><text x="130" y="191" font-size="12" text-anchor="middle" style="fill:#1f5c38">orders</text><text x="130" y="211" class="m" font-size="15" font-weight="700" text-anchor="middle" style="fill:#1f5c38">1</text><rect x="196" y="170" width="112" height="50" rx="8" fill="#e5f4ea" stroke="#2b7a4b" stroke-width="1.5"/><text x="252" y="191" font-size="12" text-anchor="middle" style="fill:#1f5c38">payments</text><text x="252" y="211" class="m" font-size="15" font-weight="700" text-anchor="middle" style="fill:#1f5c38">1</text><rect x="318" y="170" width="112" height="50" rx="8" fill="#fff4d6" stroke="#b97500" stroke-width="1.5"/><text x="374" y="191" font-size="12" text-anchor="middle" style="fill:#7a5000">reservations</text><text x="374" y="211" class="m" font-size="15" font-weight="700" text-anchor="middle" style="fill:#7a5000">0</text><rect x="440" y="170" width="112" height="50" rx="8" fill="#fff4d6" stroke="#b97500" stroke-width="1.5"/><text x="496" y="191" font-size="12" text-anchor="middle" style="fill:#7a5000">shipments</text><text x="496" y="211" class="m" font-size="15" font-weight="700" text-anchor="middle" style="fill:#7a5000">0</text>
+  <rect x="81" y="247" width="26" height="18" rx="3" fill="#fff4d6" stroke="#b97500" stroke-width="1.6"/><path d="M81 248l13 10l13 -10" fill="none" stroke="#b97500" stroke-width="1.6"/><text x="120" y="252" font-size="14" style="fill:#7a5000">The event PaymentProcessed stays in the outbox.</text>
+  <text x="120" y="272" font-size="14" style="fill:#7a5000">It is not lost.</text>
+  <text x="74" y="318" font-size="14" font-weight="700" style="fill:#7a5000">The service comes back. The relay sends the event again.</text>
+  <rect x="74" y="336" width="112" height="50" rx="8" fill="#e5f4ea" stroke="#2b7a4b" stroke-width="1.5"/><text x="130" y="357" font-size="12" text-anchor="middle" style="fill:#1f5c38">orders</text><text x="130" y="377" class="m" font-size="15" font-weight="700" text-anchor="middle" style="fill:#1f5c38">1</text><rect x="196" y="336" width="112" height="50" rx="8" fill="#e5f4ea" stroke="#2b7a4b" stroke-width="1.5"/><text x="252" y="357" font-size="12" text-anchor="middle" style="fill:#1f5c38">payments</text><text x="252" y="377" class="m" font-size="15" font-weight="700" text-anchor="middle" style="fill:#1f5c38">1</text><rect x="318" y="336" width="112" height="50" rx="8" fill="#e5f4ea" stroke="#2b7a4b" stroke-width="1.5"/><text x="374" y="357" font-size="12" text-anchor="middle" style="fill:#1f5c38">reservations</text><text x="374" y="377" class="m" font-size="15" font-weight="700" text-anchor="middle" style="fill:#1f5c38">1</text><rect x="440" y="336" width="112" height="50" rx="8" fill="#e5f4ea" stroke="#2b7a4b" stroke-width="1.5"/><text x="496" y="357" font-size="12" text-anchor="middle" style="fill:#1f5c38">shipments</text><text x="496" y="377" class="m" font-size="15" font-weight="700" text-anchor="middle" style="fill:#1f5c38">1</text>
+  <text x="74" y="418" font-size="14" style="fill:#7a5000">A technical failure is a delay. A retry repairs it,</text>
+  <text x="74" y="440" font-size="14" style="fill:#7a5000">because each step is idempotent.</text>
+  <rect x="610" y="84" width="540" height="396" rx="16" fill="#fdeaec" stroke="#c0283a" stroke-width="1.5"/>
+  <text x="634" y="114" class="k" style="fill:#8f1c2a">FAILURE 2: THE ITEM HAS NO STOCK</text>
+  <text x="634" y="148" font-size="19" font-weight="700" style="fill:#8f1c2a">The saga cannot go forward.</text>
+  <rect x="634" y="170" width="112" height="50" rx="8" fill="#e5f4ea" stroke="#2b7a4b" stroke-width="1.5"/><text x="690" y="191" font-size="12" text-anchor="middle" style="fill:#1f5c38">orders</text><text x="690" y="211" class="m" font-size="15" font-weight="700" text-anchor="middle" style="fill:#1f5c38">1</text><rect x="756" y="170" width="112" height="50" rx="8" fill="#e5f4ea" stroke="#2b7a4b" stroke-width="1.5"/><text x="812" y="191" font-size="12" text-anchor="middle" style="fill:#1f5c38">payments</text><text x="812" y="211" class="m" font-size="15" font-weight="700" text-anchor="middle" style="fill:#1f5c38">1</text><rect x="878" y="170" width="112" height="50" rx="8" fill="#fdeaec" stroke="#c0283a" stroke-width="1.5"/><text x="934" y="191" font-size="12" text-anchor="middle" style="fill:#8f1c2a">reservations</text><text x="934" y="211" class="m" font-size="15" font-weight="700" text-anchor="middle" style="fill:#8f1c2a">0</text><rect x="1000" y="170" width="112" height="50" rx="8" fill="#fdeaec" stroke="#c0283a" stroke-width="1.5"/><text x="1056" y="191" font-size="12" text-anchor="middle" style="fill:#8f1c2a">shipments</text><text x="1056" y="211" class="m" font-size="15" font-weight="700" text-anchor="middle" style="fill:#8f1c2a">0</text>
+  <text x="634" y="252" font-size="14" style="fill:#8f1c2a">The inventory database refuses the reservation.</text>
+  <text x="634" y="272" font-size="14" style="fill:#8f1c2a">This answer will not change.</text>
+  <text x="634" y="318" font-size="14" font-weight="700" style="fill:#8f1c2a">After 2 more tries: the same state.</text>
+  <rect x="634" y="336" width="112" height="50" rx="8" fill="#e5f4ea" stroke="#2b7a4b" stroke-width="1.5"/><text x="690" y="357" font-size="12" text-anchor="middle" style="fill:#1f5c38">orders</text><text x="690" y="377" class="m" font-size="15" font-weight="700" text-anchor="middle" style="fill:#1f5c38">1</text><rect x="756" y="336" width="112" height="50" rx="8" fill="#e5f4ea" stroke="#2b7a4b" stroke-width="1.5"/><text x="812" y="357" font-size="12" text-anchor="middle" style="fill:#1f5c38">payments</text><text x="812" y="377" class="m" font-size="15" font-weight="700" text-anchor="middle" style="fill:#1f5c38">1</text><rect x="878" y="336" width="112" height="50" rx="8" fill="#fdeaec" stroke="#c0283a" stroke-width="1.5"/><text x="934" y="357" font-size="12" text-anchor="middle" style="fill:#8f1c2a">reservations</text><text x="934" y="377" class="m" font-size="15" font-weight="700" text-anchor="middle" style="fill:#8f1c2a">0</text><rect x="1000" y="336" width="112" height="50" rx="8" fill="#fdeaec" stroke="#c0283a" stroke-width="1.5"/><text x="1056" y="357" font-size="12" text-anchor="middle" style="fill:#8f1c2a">shipments</text><text x="1056" y="377" class="m" font-size="15" font-weight="700" text-anchor="middle" style="fill:#8f1c2a">0</text>
+  <text x="634" y="418" font-size="14" style="fill:#8f1c2a">A business failure is final. The customer paid, and the</text>
+  <text x="634" y="440" font-size="14" style="fill:#8f1c2a">payment is committed. No ROLLBACK can remove it.</text>
+  <rect x="50" y="498" width="1100" height="72" rx="16" fill="#ffffff" stroke="#d5cec2" stroke-width="1.5"/>
+  <text x="74" y="530" font-size="16" font-weight="700">To go forward is not possible. To go back with ROLLBACK is not possible.</text>
+  <text x="74" y="554" font-size="14" style="fill:#6d635a">The saga needs a third direction: a new operation that reverses the charge. That is compensation.</text>
+</svg>

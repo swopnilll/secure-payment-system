@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600" role="img" aria-label="The constraint of a saga. Each service commits its own work immediately. There is no global lock and no global rollback. One: each step commits on its own, and neither service waits for the other. Two: events connect the steps. A committed step publishes an event and the next service reacts to it. They share information, not a transaction. Three: a failure needs a new idea. Step 1 is committed when step 2 fails, so you cannot roll it back. You must undo it with a new operation, which is compensation. Two-phase commit delays the commit so that it can roll back all of it. A saga commits immediately and recovers with compensation.">
+  <style>
+    text { font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", sans-serif; fill: #231c16; }
+    .m { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; }
+    .t { font-size: 17px; font-weight: 700; }
+    .c { font-size: 13.5px; fill: #4a4239; }
+    .k { font-size: 11.5px; font-weight: 700; letter-spacing: .07em; fill: #6d635a; }
+    .b { font-size: 14px; font-weight: 700; text-anchor: middle; }
+    .p { font-size: 12.5px; text-anchor: middle; }
+    .ln { font-size: 15px; font-weight: 700; }
+    .cd { font-size: 12px; fill: #efe7dd; }
+    .pulse { transform-box: fill-box; transform-origin: center; animation: pulse 1.8s ease-in-out infinite; }
+    .march { stroke-dasharray: 8 7; animation: march 1s linear infinite; }
+    .zz { animation: zz 2.4s ease-in-out infinite; }
+    @keyframes pulse { 50% { transform: scale(1.3); opacity: .4; } }
+    @keyframes march { to { stroke-dashoffset: -15; } }
+    @keyframes zz { 0%, 100% { opacity: .25; } 50% { opacity: 1; } }
+    @media (prefers-reduced-motion: reduce) { .pulse, .march, .zz { animation: none; } }
+  </style>
+  <defs>
+    <marker id="ink" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#231c16"/></marker>
+    <marker id="ok" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#2b7a4b"/></marker>
+    <marker id="bad" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#c0283a"/></marker>
+  </defs>
+  <rect width="1200" height="600" fill="#ffffff"/>
+  <text x="50" y="50" font-size="23" font-weight="700">The constraint</text>
+
+  <rect x="50" y="84" width="1100" height="92" rx="16" fill="#f0eaff" stroke="#6d3fd1" stroke-width="1.5"/>
+  <text x="74" y="114" class="k" style="fill:#4c2a9c">THE CONSTRAINT</text><text x="74" y="140" font-size="17" font-weight="700" style="fill:#4c2a9c">Each service commits its own work immediately. There is no global lock, and there is no global rollback.</text>
+  <rect x="50" y="196" width="354" height="236" rx="16" fill="#e6f1fb" stroke="#1668b8" stroke-width="1.5"/>
+  <circle cx="88" cy="232" r="16" fill="#1668b8"/><text x="88" y="237" class="b" style="fill:#ffffff">1</text><text x="116" y="238" font-size="16.5" font-weight="700" style="fill:#0f4c8a">Each step commits on its own</text>
+  <text x="74" y="282" font-size="14" style="fill:#0f4c8a">The order service commits its order.</text>
+  <text x="74" y="308" font-size="14" style="fill:#0f4c8a">The payment service commits its charge.</text>
+  <text x="74" y="334" font-size="14" style="fill:#0f4c8a">Neither waits for the other one.</text>
+  <rect x="423" y="196" width="354" height="236" rx="16" fill="#fff4d6" stroke="#b97500" stroke-width="1.5"/>
+  <circle cx="461" cy="232" r="16" fill="#b97500"/><text x="461" y="237" class="b" style="fill:#ffffff">2</text><text x="489" y="238" font-size="16.5" font-weight="700" style="fill:#7a5000">Events connect the steps</text>
+  <text x="447" y="282" font-size="14" style="fill:#7a5000">A committed step publishes an event.</text>
+  <text x="447" y="308" font-size="14" style="fill:#7a5000">The next service reacts to it.</text>
+  <text x="447" y="334" font-size="14" style="fill:#7a5000">They share information, not a transaction.</text>
+  <rect x="796" y="196" width="354" height="236" rx="16" fill="#fdeaec" stroke="#c0283a" stroke-width="1.5"/>
+  <circle cx="834" cy="232" r="16" fill="#c0283a"/><text x="834" y="237" class="b" style="fill:#ffffff">3</text><text x="862" y="238" font-size="16.5" font-weight="700" style="fill:#8f1c2a">A failure needs a new idea</text>
+  <text x="820" y="282" font-size="14" style="fill:#8f1c2a">Step 1 is committed when step 2 fails.</text>
+  <text x="820" y="308" font-size="14" style="fill:#8f1c2a">You cannot roll it back.</text>
+  <text x="820" y="334" font-size="14" style="fill:#8f1c2a">You must undo it with a new operation.</text>
+  <path d="M90 372v26a20 7 0 0 0 40 0v-26" fill="#e6f1fb" stroke="#1668b8" stroke-width="1.8"/><ellipse cx="110" cy="372" rx="20" ry="7" fill="#ffffff" stroke="#1668b8" stroke-width="1.8"/><circle cx="128" cy="398" r="8" fill="#2b7a4b"/><path d="M124.64 398.16l2.4 2.4l4.4 -4.96" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M160 372v26a20 7 0 0 0 40 0v-26" fill="#e6f1fb" stroke="#1668b8" stroke-width="1.8"/><ellipse cx="180" cy="372" rx="20" ry="7" fill="#ffffff" stroke="#1668b8" stroke-width="1.8"/><circle cx="198" cy="398" r="8" fill="#2b7a4b"/><path d="M194.64 398.16l2.4 2.4l4.4 -4.96" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><rect x="457" y="377" width="26" height="18" rx="3" fill="#fff4d6" stroke="#b97500" stroke-width="1.6"/><path d="M457 378l13 10l13 -10" fill="none" stroke="#b97500" stroke-width="1.6"/><path d="M492 386L560 386" stroke="#b97500" stroke-width="2" fill="none" marker-end="url(#ink)" />
+  <rect x="575" y="377" width="26" height="18" rx="3" fill="#fff4d6" stroke="#b97500" stroke-width="1.6"/><path d="M575 378l13 10l13 -10" fill="none" stroke="#b97500" stroke-width="1.6"/><text x="820" y="392" font-size="14.5" font-weight="700" style="fill:#8f1c2a">not ROLLBACK: compensation</text>
+  <rect x="50" y="452" width="1100" height="118" rx="16" fill="#ffffff" stroke="#d5cec2" stroke-width="1.5"/>
+  <text x="74" y="482" class="k">THE TRADE IN TWO LINES</text>
+  <text x="74" y="514" font-size="16"><tspan font-weight="700" style="fill:#4c2a9c">Two-phase commit</tspan> delays the commit, so that it can roll back all of it.</text>
+  <text x="74" y="544" font-size="16"><tspan font-weight="700" style="fill:#1f5c38">A saga</tspan> commits immediately, and recovers with compensation.</text>
+</svg>

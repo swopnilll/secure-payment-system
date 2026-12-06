@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600" role="img" aria-label="What a saga is. A customer starts a checkout. The order service creates the order and commits to its own database, then publishes the event OrderCreated. The payment service charges the card, commits, and publishes PaymentProcessed. The inventory service reserves the stock, commits, and publishes InventoryReserved. The shipping service schedules the delivery and commits. Each service commits its own work immediately and nobody waits for all the others. In the test the customer got the answer after 2 ms and the last step committed at 28 ms. A saga is a chain of local commits that together complete one business operation.">
+  <style>
+    text { font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", sans-serif; fill: #231c16; }
+    .m { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; }
+    .t { font-size: 17px; font-weight: 700; }
+    .c { font-size: 13.5px; fill: #4a4239; }
+    .k { font-size: 11.5px; font-weight: 700; letter-spacing: .07em; fill: #6d635a; }
+    .b { font-size: 14px; font-weight: 700; text-anchor: middle; }
+    .p { font-size: 12.5px; text-anchor: middle; }
+    .ln { font-size: 15px; font-weight: 700; }
+    .cd { font-size: 12px; fill: #efe7dd; }
+    .pulse { transform-box: fill-box; transform-origin: center; animation: pulse 1.8s ease-in-out infinite; }
+    .march { stroke-dasharray: 8 7; animation: march 1s linear infinite; }
+    .zz { animation: zz 2.4s ease-in-out infinite; }
+    @keyframes pulse { 50% { transform: scale(1.3); opacity: .4; } }
+    @keyframes march { to { stroke-dashoffset: -15; } }
+    @keyframes zz { 0%, 100% { opacity: .25; } 50% { opacity: 1; } }
+    @media (prefers-reduced-motion: reduce) { .pulse, .march, .zz { animation: none; } }
+  </style>
+  <defs>
+    <marker id="ink" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#231c16"/></marker>
+    <marker id="ok" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#2b7a4b"/></marker>
+    <marker id="bad" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#c0283a"/></marker>
+  </defs>
+  <rect width="1200" height="600" fill="#ffffff"/>
+  <text x="50" y="50" font-size="23" font-weight="700">What is a saga?</text>
+
+  <rect x="50" y="78" width="1100" height="76" rx="16" fill="#e5f4ea" stroke="#2b7a4b" stroke-width="1.5"/>
+  <text x="74" y="110" font-size="15" style="fill:#1f5c38">A saga is a sequence of local transactions. Each service commits its own work immediately,</text>
+  <text x="74" y="134" font-size="15" style="fill:#1f5c38">and then tells the next service with an event or a command. There is no transaction across the services.</text>
+  <g opacity="1"><circle cx="78" cy="243" r="5" fill="#231c16"/><path d="M70 262a8 9 0 0 1 16 0z" fill="#231c16"/></g><text x="78" y="286" class="p">customer</text><path d="M92 250L114 250" stroke="#231c16" stroke-width="2" fill="none" marker-end="url(#ink)" />
+  <rect x="118" y="214" width="190" height="72" rx="10" fill="#e6f1fb" stroke="#1668b8" stroke-width="1.8"/><text x="213" y="247" font-size="14" font-weight="700" text-anchor="middle" style="fill:#0f4c8a">Order service</text><text x="213" y="265" font-size="12" text-anchor="middle" style="fill:#0f4c8a">create the order</text>
+  <path d="M213 286v20" stroke="#1668b8" stroke-width="1.8"/><path d="M185 314v38a28 7 0 0 0 56 0v-38" fill="#e6f1fb" stroke="#1668b8" stroke-width="1.8"/><ellipse cx="213" cy="314" rx="28" ry="7" fill="#ffffff" stroke="#1668b8" stroke-width="1.8"/><circle cx="167" cy="392" r="9" fill="#2b7a4b"/><path d="M163.22 392.18l2.6999999999999997 2.6999999999999997l4.95 -5.58" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><text x="183" y="397" font-size="13.5" font-weight="700" style="fill:#1f5c38">commit</text><text x="247" y="397" class="m" font-size="12.5" style="fill:#6d635a">1 ms</text>
+  <path d="M312 250H382" stroke="#b97500" stroke-width="2" class="march" marker-end="url(#ink)"/><rect x="335" y="217" width="26" height="18" rx="3" fill="#fff4d6" stroke="#b97500" stroke-width="1.6"/><path d="M335 218l13 10l13 -10" fill="none" stroke="#b97500" stroke-width="1.6"/><text x="348" y="200" font-size="12" font-weight="700" text-anchor="middle" style="fill:#7a5000">OrderCreated</text>
+  <rect x="388" y="214" width="190" height="72" rx="10" fill="#e6f1fb" stroke="#1668b8" stroke-width="1.8"/><text x="483" y="247" font-size="14" font-weight="700" text-anchor="middle" style="fill:#0f4c8a">Payment service</text><text x="483" y="265" font-size="12" text-anchor="middle" style="fill:#0f4c8a">charge the card</text>
+  <path d="M483 286v20" stroke="#1668b8" stroke-width="1.8"/><path d="M455 314v38a28 7 0 0 0 56 0v-38" fill="#e6f1fb" stroke="#1668b8" stroke-width="1.8"/><ellipse cx="483" cy="314" rx="28" ry="7" fill="#ffffff" stroke="#1668b8" stroke-width="1.8"/><circle cx="437" cy="392" r="9" fill="#2b7a4b"/><path d="M433.22 392.18l2.6999999999999997 2.6999999999999997l4.95 -5.58" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><text x="453" y="397" font-size="13.5" font-weight="700" style="fill:#1f5c38">commit</text><text x="517" y="397" class="m" font-size="12.5" style="fill:#6d635a">23 ms</text>
+  <path d="M582 250H652" stroke="#b97500" stroke-width="2" class="march" marker-end="url(#ink)"/><rect x="605" y="217" width="26" height="18" rx="3" fill="#fff4d6" stroke="#b97500" stroke-width="1.6"/><path d="M605 218l13 10l13 -10" fill="none" stroke="#b97500" stroke-width="1.6"/><text x="618" y="200" font-size="12" font-weight="700" text-anchor="middle" style="fill:#7a5000">PaymentProcessed</text>
+  <rect x="658" y="214" width="190" height="72" rx="10" fill="#e6f1fb" stroke="#1668b8" stroke-width="1.8"/><text x="753" y="247" font-size="14" font-weight="700" text-anchor="middle" style="fill:#0f4c8a">Inventory service</text><text x="753" y="265" font-size="12" text-anchor="middle" style="fill:#0f4c8a">reserve the stock</text>
+  <path d="M753 286v20" stroke="#1668b8" stroke-width="1.8"/><path d="M725 314v38a28 7 0 0 0 56 0v-38" fill="#e6f1fb" stroke="#1668b8" stroke-width="1.8"/><ellipse cx="753" cy="314" rx="28" ry="7" fill="#ffffff" stroke="#1668b8" stroke-width="1.8"/><circle cx="707" cy="392" r="9" fill="#2b7a4b"/><path d="M703.22 392.18l2.6999999999999997 2.6999999999999997l4.95 -5.58" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><text x="723" y="397" font-size="13.5" font-weight="700" style="fill:#1f5c38">commit</text><text x="787" y="397" class="m" font-size="12.5" style="fill:#6d635a">25 ms</text>
+  <path d="M852 250H922" stroke="#b97500" stroke-width="2" class="march" marker-end="url(#ink)"/><rect x="875" y="217" width="26" height="18" rx="3" fill="#fff4d6" stroke="#b97500" stroke-width="1.6"/><path d="M875 218l13 10l13 -10" fill="none" stroke="#b97500" stroke-width="1.6"/><text x="888" y="200" font-size="12" font-weight="700" text-anchor="middle" style="fill:#7a5000">InventoryReserved</text>
+  <rect x="928" y="214" width="190" height="72" rx="10" fill="#e6f1fb" stroke="#1668b8" stroke-width="1.8"/><text x="1023" y="247" font-size="14" font-weight="700" text-anchor="middle" style="fill:#0f4c8a">Shipping service</text><text x="1023" y="265" font-size="12" text-anchor="middle" style="fill:#0f4c8a">schedule the delivery</text>
+  <path d="M1023 286v20" stroke="#1668b8" stroke-width="1.8"/><path d="M995 314v38a28 7 0 0 0 56 0v-38" fill="#e6f1fb" stroke="#1668b8" stroke-width="1.8"/><ellipse cx="1023" cy="314" rx="28" ry="7" fill="#ffffff" stroke="#1668b8" stroke-width="1.8"/><circle cx="977" cy="392" r="9" fill="#2b7a4b"/><path d="M973.22 392.18l2.6999999999999997 2.6999999999999997l4.95 -5.58" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><text x="993" y="397" font-size="13.5" font-weight="700" style="fill:#1f5c38">commit</text><text x="1057" y="397" class="m" font-size="12.5" style="fill:#6d635a">28 ms</text>
+  <path d="M118 420v12H1118v-12" fill="none" stroke="#2b7a4b" stroke-width="2"/>
+  <text x="618" y="460" font-size="17" font-weight="700" text-anchor="middle" style="fill:#1f5c38">Each service commits its own work immediately. Nobody waits for all the others.</text>
+  <rect x="50" y="484" width="540" height="86" rx="16" fill="#ffffff" stroke="#d5cec2" stroke-width="1.5"/>
+  <text x="74" y="512" class="k">MEASURED, ON FOUR POSTGRESQL DATABASES</text><text x="74" y="536" font-size="13.5">The customer got the answer after 2 ms, when only the order</text>
+  <text x="74" y="556" font-size="13.5">was committed. The last step committed at 28 ms.</text>
+  <rect x="610" y="484" width="540" height="86" rx="16" fill="#fff4d6" stroke="#b97500" stroke-width="1.5"/>
+  <text x="634" y="512" class="k" style="fill:#7a5000">THE IDEA IN ONE LINE</text><text x="634" y="536" font-size="14.5" font-weight="700" style="fill:#7a5000">A saga is a chain of local commits that together</text>
+  <text x="634" y="557" font-size="14.5" font-weight="700" style="fill:#7a5000">complete one business operation.</text>
+</svg>
